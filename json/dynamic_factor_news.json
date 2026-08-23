@@ -1,0 +1,42 @@
+{
+  "impact_target_month": "2026-09",
+  "information_date": "2026-08-21",
+  "label": "predictive release-news effects; not causal contributions",
+  "model_id": "dynamic_factor_mq_v1",
+  "schema_version": "1.0",
+  "updates": [
+    {
+      "forecast (prev)": 1.5534909948150588,
+      "impact": 0.04172124154280919,
+      "impact date": "2026-09",
+      "impacted variable": "gdp_growth_saar",
+      "news": 0.19645459616926608,
+      "observed": 1.749945590984325,
+      "update date": "2026-08",
+      "updated variable": "ai",
+      "weight": 0.21237091091959998
+    },
+    {
+      "forecast (prev)": -0.13709648582474188,
+      "impact": -0.00022490165732905873,
+      "impact date": "2026-09",
+      "impacted variable": "gdp_growth_saar",
+      "news": 0.1370964858247419,
+      "observed": 0.0,
+      "update date": "2026-08",
+      "updated variable": "covid_stringency",
+      "weight": -0.0016404625981191311
+    },
+    {
+      "forecast (prev)": 17.235442230662326,
+      "impact": 0.03277290574146125,
+      "impact date": "2026-09",
+      "impacted variable": "gdp_growth_saar",
+      "news": 1.5580738197752746,
+      "observed": 18.7935160504376,
+      "update date": "2026-08",
+      "updated variable": "equity",
+      "weight": 0.021034244543168167
+    }
+  ]
+}

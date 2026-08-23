@@ -1,0 +1,33 @@
+{
+  "converged": true,
+  "dropped_constant_series": [],
+  "evidence_status": "development_only",
+  "factor_order": 1,
+  "forecast_records": 4,
+  "idiosyncratic_ar1": true,
+  "model_id": "dynamic_factor_mq_v1",
+  "model_version": "1",
+  "modeled_monthly_series": [
+    "pmi_cli_proxy",
+    "trade",
+    "ip",
+    "oil",
+    "ai",
+    "copper",
+    "yield_curve",
+    "usd",
+    "vix",
+    "equity",
+    "em_spread",
+    "retail_sales",
+    "consumer_conf",
+    "business_conf",
+    "covid_stringency"
+  ],
+  "n_factors": 1,
+  "news_updates": 3,
+  "note": "State-space candidate fitted; matched-origin and prospective promotion remain gated.",
+  "publication_eligible": false,
+  "schema_version": "2.0",
+  "state_space_missing_data": true
+}

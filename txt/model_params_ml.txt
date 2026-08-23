@@ -1,6 +1,5 @@
-alpha_enet=0.19030426869585912
-l1_ratio_enet=1.0
-n_factors=3
-r2=0.9186866180062844
-intercept=3.6075211079306495
-weights=pmi:0.9305,trade:0.0762,ip:3.7723,oil:-0.1017,ai:-0.0122,copper:-0.0651,yield_curve:-0.0357,usd:-0.0790,vix:0.0653,equity:-0.3945,em_spread:-0.1044,retail_sales:1.8800,consumer_conf:0.0571,business_conf:-0.0024,covid_stringency:0.2958
+model_id=elastic_net_raw_v2
+feature_representation=raw_quarterly_indicators_only
+alpha=0.8111308307896873
+l1_ratio=0.5
+r2_sse_sst=0.8517013762826349

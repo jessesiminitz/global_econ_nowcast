@@ -1,9 +1,4 @@
+model_id=static_pca_bridge_v1
 n_factors=3
-var_explained=0.6383652129052334
-phi=0.9286874869932124
-sigma_w2=0.1381389008182638
-alpha=3.603861835162477
-beta=F0:2.4403,F1:-3.4012,F2:1.2024
-r2=0.8219016977174475
-weights=pmi:0.3236,trade:1.4043,ip:1.6382,oil:-0.4318,ai:0.0280,copper:-0.1738,yield_curve:-0.0137,usd:-0.2754,vix:0.2510,equity:0.0064,em_spread:0.0427,retail_sales:1.5449,consumer_conf:0.1065,business_conf:0.0475,covid_stringency:-0.1307
-loadings_on_F=pmi:0.7798,trade:0.6342,ip:0.5765,oil:0.5918,ai:0.6208,copper:0.7560,yield_curve:-0.0663,usd:0.6834,vix:0.6739,equity:0.8114,em_spread:0.8109,retail_sales:0.3915,consumer_conf:0.4741,business_conf:0.7663,covid_stringency:-0.0701
+ridge_alpha=20.0
+r2_sse_sst=0.8334968843547595

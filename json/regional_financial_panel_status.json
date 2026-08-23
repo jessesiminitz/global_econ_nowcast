@@ -1,0 +1,150 @@
+{
+  "coverage": {
+    "AU": {
+      "first_reference_month": "2000-04-01",
+      "last_reference_month": "2026-07-01",
+      "last_release_gated_reference_month": "2026-06-01",
+      "observations": 316,
+      "region": "other_advanced",
+      "series_id": "WS_CBPOL/M.AU"
+    },
+    "BR": {
+      "first_reference_month": "2000-04-01",
+      "last_reference_month": "2026-07-01",
+      "last_release_gated_reference_month": "2026-06-01",
+      "observations": 316,
+      "region": "other_emerging",
+      "series_id": "WS_CBPOL/M.BR"
+    },
+    "CA": {
+      "first_reference_month": "2000-04-01",
+      "last_reference_month": "2026-07-01",
+      "last_release_gated_reference_month": "2026-06-01",
+      "observations": 316,
+      "region": "other_advanced",
+      "series_id": "WS_CBPOL/M.CA"
+    },
+    "CN": {
+      "first_reference_month": "2000-04-01",
+      "last_reference_month": "2026-06-01",
+      "last_release_gated_reference_month": "2026-06-01",
+      "observations": 315,
+      "region": "china",
+      "series_id": "WS_CBPOL/M.CN"
+    },
+    "GB": {
+      "first_reference_month": "2000-04-01",
+      "last_reference_month": "2026-07-01",
+      "last_release_gated_reference_month": "2026-06-01",
+      "observations": 316,
+      "region": "other_advanced",
+      "series_id": "WS_CBPOL/M.GB"
+    },
+    "ID": {
+      "first_reference_month": "2005-10-01",
+      "last_reference_month": "2026-06-01",
+      "last_release_gated_reference_month": "2026-06-01",
+      "observations": 249,
+      "region": "other_emerging",
+      "series_id": "WS_CBPOL/M.ID"
+    },
+    "IN": {
+      "first_reference_month": "2000-04-01",
+      "last_reference_month": "2026-06-01",
+      "last_release_gated_reference_month": "2026-06-01",
+      "observations": 315,
+      "region": "india",
+      "series_id": "WS_CBPOL/M.IN"
+    },
+    "JP": {
+      "first_reference_month": "2000-11-01",
+      "last_reference_month": "2026-07-01",
+      "last_release_gated_reference_month": "2026-06-01",
+      "observations": 210,
+      "region": "japan",
+      "series_id": "WS_CBPOL/M.JP"
+    },
+    "KR": {
+      "first_reference_month": "2000-04-01",
+      "last_reference_month": "2026-07-01",
+      "last_release_gated_reference_month": "2026-06-01",
+      "observations": 316,
+      "region": "other_advanced",
+      "series_id": "WS_CBPOL/M.KR"
+    },
+    "MX": {
+      "first_reference_month": "2000-04-01",
+      "last_reference_month": "2026-07-01",
+      "last_release_gated_reference_month": "2026-06-01",
+      "observations": 316,
+      "region": "other_emerging",
+      "series_id": "WS_CBPOL/M.MX"
+    },
+    "TR": {
+      "first_reference_month": "2002-05-01",
+      "last_reference_month": "2026-07-01",
+      "last_release_gated_reference_month": "2026-06-01",
+      "observations": 291,
+      "region": "other_emerging",
+      "series_id": "WS_CBPOL/M.TR"
+    },
+    "US": {
+      "first_reference_month": "2000-04-01",
+      "last_reference_month": "2026-07-01",
+      "last_release_gated_reference_month": "2026-06-01",
+      "observations": 316,
+      "region": "united_states",
+      "series_id": "WS_CBPOL/M.US"
+    },
+    "XM": {
+      "first_reference_month": "2000-04-01",
+      "last_reference_month": "2026-07-01",
+      "last_release_gated_reference_month": "2026-06-01",
+      "observations": 316,
+      "region": "euro_area",
+      "series_id": "WS_CBPOL/M.XM"
+    },
+    "ZA": {
+      "first_reference_month": "2000-04-01",
+      "last_reference_month": "2026-07-01",
+      "last_release_gated_reference_month": "2026-06-01",
+      "observations": 316,
+      "region": "other_emerging",
+      "series_id": "WS_CBPOL/M.ZA"
+    }
+  },
+  "information_date": "2026-08-21",
+  "member_count": 14,
+  "members": [
+    "AU",
+    "BR",
+    "CA",
+    "CN",
+    "GB",
+    "ID",
+    "IN",
+    "JP",
+    "KR",
+    "MX",
+    "TR",
+    "US",
+    "XM",
+    "ZA"
+  ],
+  "regions": [
+    "china",
+    "euro_area",
+    "india",
+    "japan",
+    "other_advanced",
+    "other_emerging",
+    "united_states"
+  ],
+  "release_lag_days": 45,
+  "row_count": 4224,
+  "schema_version": "1.0",
+  "selection_use": "development_challenger_only",
+  "source": "BIS WS_CBPOL",
+  "transform": "sign_flipped_3m_policy_rate_change",
+  "vintage_quality": "release_lag_reconstruction"
+}

@@ -1,0 +1,1 @@
+score_id,target_quarter,model_role,model_id,snapshot_id,prediction,actual,signed_error,absolute_error,squared_error,actual_snapshot_date,target_vintage,component_vintage_quality,score_sha256

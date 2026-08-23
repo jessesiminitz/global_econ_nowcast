@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.0",
+  "model_id": "regional_ppp_aggregate_v1",
+  "status": "development",
+  "target_concept": "quarterly seasonally adjusted real GDP growth, annualized q/q",
+  "target_vintage_quality": "latest_vintage",
+  "weight_concept": "time-varying PPP GDP shares using World Bank constant-price international-dollar aggregates",
+  "regions": {
+    "united_states": {
+      "target": {"status": "verified", "source": "fred", "series_id": "GDPC1", "value_type": "sa_real_level", "transform": "level_to_qoq_saar", "aggregation_eligible": true}
+    },
+    "euro_area": {
+      "target": {"status": "verified", "source": "fred", "series_id": "CLV10MNACB1GQSCAEA20Q", "value_type": "sca_real_level", "transform": "level_to_qoq_saar", "aggregation_eligible": true}
+    },
+    "china": {
+      "target": {
+        "status": "verified",
+        "source": "oecd",
+        "series_id": "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_G20,1.1/Q..CHN...B1GQ......G1.",
+        "value_type": "sa_qoq_growth_percent",
+        "transform": "qoq_rate_to_saar",
+        "aggregation_eligible": true,
+        "caveat": "Latest-vintage OECD/NBS growth rates; the series begins in 2011 Q1."
+      }
+    },
+    "india": {
+      "target": {"status": "verified", "source": "fred", "series_id": "NAEXKP01INQ657S", "value_type": "sa_qoq_growth_percent", "transform": "qoq_rate_to_saar", "aggregation_eligible": true, "caveat": "OECD-main-economic-indicators series mirrored by FRED; latest-vintage period-on-period rate."}
+    },
+    "japan": {
+      "target": {"status": "verified", "source": "fred", "series_id": "JPNRGDPEXP", "value_type": "sa_real_level", "transform": "level_to_qoq_saar", "aggregation_eligible": true}
+    },
+    "other_advanced": {
+      "target": {"status": "verified_derived", "source": "derived", "series_id": "OECD_TOTAL_MINUS_US_EA_JP", "value_type": "ppp_residual_sa_growth", "transform": "ppp_residual_qoq_to_saar", "aggregation_eligible": true, "aggregate": "oecd_total", "components": ["united_states", "euro_area", "japan"], "caveat": "Derived in q/q growth space using t-2 World Bank PPP shares; OECD membership is the advanced-economy proxy."}
+    },
+    "other_emerging": {
+      "target": {"status": "verified_derived", "source": "derived", "series_id": "WORLD_MINUS_OECD_CHINA_INDIA", "value_type": "ppp_residual_sa_growth", "transform": "ppp_residual_qoq_to_saar", "aggregation_eligible": true, "aggregate": "world_total", "components": ["united_states", "euro_area", "japan", "other_advanced", "china", "india"], "caveat": "Accounting residual in q/q growth space using the IMF world aggregate and t-2 World Bank PPP shares; not an independently observed target."}
+    }
+  },
+  "regional_aggregates": {
+    "oecd_total": {
+      "source": "oecd",
+      "series_id": "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_G20,1.1/Q..OECD...B1GQ......G1.",
+      "value_type": "sa_qoq_growth_percent",
+      "transform": "qoq_rate_to_saar"
+    },
+    "world_total": {
+      "source": "imf",
+      "series_id": "IMF.STA,QGDP_WCA,4.0.0/G001.B1GQ_S1_Q.IX.Q",
+      "value_type": "sa_real_index",
+      "transform": "level_to_qoq_saar"
+    }
+  },
+  "ppp_weights": {
+    "source": "worldbank",
+    "indicator": "NY.GDP.MKTP.PP.KD",
+    "components": {
+      "world": "WLD",
+      "oecd": "OED",
+      "united_states": "USA",
+      "euro_area": "EMU",
+      "china": "CHN",
+      "india": "IND",
+      "japan": "JPN"
+    },
+    "classification": "OECD membership is a development proxy for advanced economies; residual groups are exhaustive but do not reproduce IMF classifications.",
+    "historical_availability_rule": "Use the latest annual weight no later than target year minus two.",
+    "vintage_quality": "latest_vintage"
+  },
+  "indicator_blocks": {
+    "status": "initial_cli_panel",
+    "candidate_model_id": "regional_cli_bridge_v1",
+    "source": "oecd",
+    "series_template": "OECD.SDD.STES,DSD_STES@DF_CLI,4.1/{area}.M.LI.IX._Z.AA.IX._Z.H",
+    "description": "Composite leading indicator, amplitude adjusted, long-term average=100",
+    "frequency": "M",
+    "seasonal_adjustment": "SA",
+    "release_lag_days": 45,
+    "vintage_quality": "release_lag_reconstruction",
+    "region_members": {
+      "united_states": ["USA"],
+      "euro_area": ["DEU", "FRA", "ITA", "ESP"],
+      "china": ["CHN"],
+      "india": ["IND"],
+      "japan": ["JPN"],
+      "other_advanced": ["GBR", "CAN", "KOR", "AUS"],
+      "other_emerging": ["BRA", "IDN", "MEX", "TUR", "ZAF"]
+    },
+    "aggregation": "equal_weight_mean_of_member_cli_levels",
+    "coverage_caveat": "Euro area and residual blocks are transparent multi-country proxies, not exhaustive regional aggregates.",
+    "next_set": ["regional financial conditions: provider audit complete; model-ready multi-dimensional block pending"],
+    "development_catalog": "regional_financial_conditions_catalog.json"
+  },
+  "multi_indicator_blocks": {
+    "status": "development_panel_v2",
+    "source": "oecd",
+    "frequency": "M",
+    "vintage_quality": "release_lag_reconstruction",
+    "region_members": {
+      "united_states": ["USA"],
+      "euro_area": ["DEU", "FRA", "ITA", "ESP"],
+      "china": ["CHN"],
+      "india": ["IND"],
+      "japan": ["JPN"],
+      "other_advanced": ["GBR", "CAN", "KOR", "AUS"],
+      "other_emerging": ["BRA", "IDN", "MEX", "TUR", "ZAF"]
+    },
+    "indicators": {
+      "industrial_production": {
+        "series_template": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/{area}.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "description": "Production volume, industry excluding construction, index 2015=100, calendar and seasonally adjusted",
+        "release_lag_days": 45,
+        "supported_members": ["USA", "DEU", "FRA", "ITA", "ESP", "IND", "JPN", "GBR", "CAN", "KOR", "BRA", "MEX", "TUR"]
+      },
+      "retail_activity": {
+        "series_template": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/{area}.M.TOVM.IX.G47.Y._Z._Z.N",
+        "description": "Retail trade volume, index 2015=100, calendar and seasonally adjusted",
+        "release_lag_days": 60,
+        "supported_members": ["USA", "DEU", "FRA", "ITA", "ESP", "JPN", "GBR", "CAN", "KOR", "BRA", "MEX", "TUR", "ZAF"]
+      }
+    },
+    "candidate_specs": {
+      "regional_cli_shrunk_v2": ["cli"],
+      "regional_cli_ip_shrunk_v2": ["cli", "industrial_production"],
+      "regional_cli_ip_retail_shrunk_v2": ["cli", "industrial_production", "retail_activity"]
+    },
+    "ridge_penalty": 20.0,
+    "ar1_blend_weight": 0.25,
+    "coverage_rule": "Use only verified provider-native member series; do not substitute or impute structurally unavailable country indicators."
+  },
+  "publication_blockers": [
+    "regional multi-indicator model selection requires prospective confirmation",
+    "PPP weights and regional GDP histories are latest-vintage reconstructions, not archived vintages",
+    "other-advanced and other-emerging GDP targets are accounting residuals rather than independently observed aggregates"
+  ]
+}

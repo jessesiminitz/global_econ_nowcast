@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "source": "fred",
+  "vintage_mode": "initial_release",
+  "vintage_quality": "true_vintage",
+  "connector": "economic_data_mcp_v0.1",
+  "provider_verification": {
+    "status": "live_verified",
+    "supports_vintages": true,
+    "caveat": "ALFRED is the only true-vintage interface in economic-data MCP v0.1."
+  },
+  "series": {
+    "united_states": {
+      "series_id": "A191RL1Q225SBEA",
+      "description": "Real gross domestic product, percent change from preceding period",
+      "frequency": "Q",
+      "native_unit": "annualized_qoq_growth_percent",
+      "seasonal_adjustment": "SAAR",
+      "transform": "identity_saar",
+      "geographic_match": "exact"
+    },
+    "euro_area": {
+      "series_id": "NAEXKP01EZQ657S",
+      "description": "Real GDP, growth rate from previous period, euro area 19 countries",
+      "frequency": "Q",
+      "native_unit": "qoq_growth_percent",
+      "seasonal_adjustment": "SA",
+      "transform": "qoq_rate_to_saar",
+      "geographic_match": "proxy",
+      "caveat": "Provider series covers EA19 while the live regional target covers EA20; it is retained as a separately identified vintage proxy."
+    },
+    "india": {
+      "series_id": "NAEXKP01INQ657S",
+      "description": "Real GDP, growth rate from previous period, India",
+      "frequency": "Q",
+      "native_unit": "qoq_growth_percent",
+      "seasonal_adjustment": "SA",
+      "transform": "qoq_rate_to_saar",
+      "geographic_match": "exact"
+    },
+    "japan": {
+      "series_id": "NAEXKP01JPQ657S",
+      "description": "Real GDP, growth rate from previous period, Japan",
+      "frequency": "Q",
+      "native_unit": "qoq_growth_percent",
+      "seasonal_adjustment": "SA",
+      "transform": "qoq_rate_to_saar",
+      "geographic_match": "exact"
+    }
+  },
+  "unavailable_regions": {
+    "china": "The configured OECD series has no true-vintage interface in economic-data MCP v0.1.",
+    "other_advanced": "The current target is a derived accounting residual, not a provider-native vintage series.",
+    "other_emerging": "The current target is a derived accounting residual, not a provider-native vintage series."
+  }
+}

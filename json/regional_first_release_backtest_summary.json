@@ -1,0 +1,58 @@
+{
+  "aggregate_blocker": "A seven-region first-release PPP target is unavailable; partial regional vintages cannot be mixed with reconstructed targets.",
+  "aggregate_emitted": false,
+  "candidate_model_id": "regional_cli_ip_retail_shrunk_v2",
+  "comparisons": [
+    {
+      "ar1_mae": 4.994855330150874,
+      "candidate_mae": 4.758192073555642,
+      "candidate_mae_win": true,
+      "evaluation_end": "2023-01-01",
+      "evaluation_start": "2021-01-01",
+      "geographic_match": "proxy",
+      "observations": 9,
+      "region": "euro_area",
+      "relative_mae_improvement_percent": 4.738140365480487
+    },
+    {
+      "ar1_mae": 13.082743650295145,
+      "candidate_mae": 12.134466476848555,
+      "candidate_mae_win": true,
+      "evaluation_end": "2026-01-01",
+      "evaluation_start": "2021-01-01",
+      "geographic_match": "exact",
+      "observations": 21,
+      "region": "india",
+      "relative_mae_improvement_percent": 7.248305086412028
+    },
+    {
+      "ar1_mae": 2.079170050897701,
+      "candidate_mae": 2.049519936831254,
+      "candidate_mae_win": true,
+      "evaluation_end": "2026-01-01",
+      "evaluation_start": "2021-01-01",
+      "geographic_match": "exact",
+      "observations": 21,
+      "region": "japan",
+      "relative_mae_improvement_percent": 1.426055269199622
+    },
+    {
+      "ar1_mae": 1.6045360995329974,
+      "candidate_mae": 1.7330015943132007,
+      "candidate_mae_win": false,
+      "evaluation_end": "2026-01-01",
+      "evaluation_start": "2021-01-01",
+      "geographic_match": "exact",
+      "observations": 21,
+      "region": "united_states",
+      "relative_mae_improvement_percent": -8.00639479645197
+    }
+  ],
+  "exact_match_rows": 63,
+  "proxy_rows": 9,
+  "rows": 72,
+  "schema_version": "1.0",
+  "selection_use": "sensitivity_only_frozen_model_no_retuning",
+  "target_vintage": "first_release",
+  "vintage_quality": "true_vintage"
+}

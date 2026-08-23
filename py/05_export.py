@@ -1,38 +1,9 @@
-"""
-Export both models' decompositions (per 04_backtest.py for the winner flag)
-and render, for EACH model separately (never mixed — a DFM chart shows only
-DFM drivers and the DFM's own fit; same for elastic net):
+"""Export governed predictive-attribution data, charts, and dashboard JSON.
 
-  1. decomposition_dfm[_2022].png              - DFM stacked-bar decomposition
-                                                  (all indicators), full + 2022-on.
-  2. decomposition_elastic_net[_2022].png       - same, elastic net.
-  3. decomposition_dfm_bucketed[_2022].png      - DFM decomposition with
-                                                  indicators grouped into 5
-                                                  categories instead of 22
-                                                  individual bars.
-  4. decomposition_elastic_net_bucketed[_2022].png - same, elastic net.
-  5. validation_fit[_2022].png                  - actual vs. BOTH models'
-                                                  fitted/forecast values (the
-                                                  one chart that's explicitly
-                                                  a model comparison).
-  6. decomposition_export.json                  - last 48 quarters of the
-                                                  winning model's decomposition,
-                                                  feeds the React dashboard.
-
-Color/layout follows a Kieran-Healy/Tufte-style approach (see the `dataviz`
-skill): categorical hues assigned in a fixed order from a CVD-validated
-8-slot palette (never eyeballed/cycled), a neutral (non-categorical) color
-for the residual since it isn't a real driver, minimal chart chrome
-(off-white surface, hairline recessive gridlines, muted axis ink, no
-top/right border), and — since 22 individual indicators is well past the
-~8 hues a categorical palette can carry — the "bucketed" charts are the
-accessible, validated view (5 categories, straight from the palette); the
-detailed 22-indicator charts shade each indicator within its category's hue
-family (organized, but not independently CVD-validated the way the 5-bucket
-view is).
-
-Usage (from the repo root):
-    python3 py/05_export.py
+The static PCA bridge and raw-indicator elastic net are rendered separately.
+The registry-selected display model remains a research candidate until every
+publication gate passes. JSON output is strict: missing optional metadata is
+serialized as ``null`` and non-finite numeric estimates are rejected.
 """
 import colorsys
 import json
@@ -61,17 +32,18 @@ AXIS = "#c3c2b7"
 # gates in both light and dark mode; a prefix of an already-validated
 # ordered sequence only drops pairs, so using the first 5 slots is covered.)
 CATEGORIES = [
-    ("Core Activity", ["pmi", "trade", "ip", "retail_sales", "consumer_conf", "business_conf", "jobless_claims"], "#2a78d6"),
+    ("Core Activity", ["pmi", "pmi_cli_proxy", "pmi_spliced_legacy", "trade", "ip", "retail_sales", "consumer_conf", "business_conf", "jobless_claims"], "#2a78d6"),
     ("Financial Conditions", ["fin", "vix", "credit", "yield_curve", "usd", "equity", "bank_equity", "lending_standards", "em_spread"], "#eb6834"),
     ("Commodities & Tech", ["oil", "copper", "ai"], "#1baf7a"),
     ("GFC Credit Cycle", ["housing", "leverage"], "#eda100"),
     ("COVID Stringency", ["covid_stringency"], "#e87ba4"),
 ]
-RESIDUAL_COLOR = INK_MUTED  # not a real driver, so it doesn't spend a categorical slot
+RESIDUAL_COLOR = INK_MUTED
 
 INDICATOR_LABELS = {
     "pmi": "Composite PMI", "trade": "Trade volumes", "ip": "Industrial production",
-    "oil": "Oil price shock", "fin": "Financial conditions", "ai": "AI / tech capex",
+    "pmi_cli_proxy": "OECD CLI (separate proxy)", "pmi_spliced_legacy": "Legacy PMI/CLI splice",
+    "oil": "Oil price signal", "fin": "Financial conditions", "ai": "Semiconductor equity expectations",
     "copper": "Copper (Dr. Copper)", "yield_curve": "Yield curve (10y-2y)",
     "usd": "USD index (easing = +)", "credit": "Credit spreads (HY OAS)",
     "vix": "VIX (calm = +)", "equity": "Equity market performance",
@@ -80,6 +52,33 @@ INDICATOR_LABELS = {
     "leverage": "Leverage / credit-to-GDP", "jobless_claims": "Jobless claims (falling = +)",
     "retail_sales": "Retail sales", "consumer_conf": "Consumer confidence",
     "business_conf": "Business confidence", "covid_stringency": "COVID stringency (less strict = +)",
+}
+
+INDICATOR_DESCRIPTIONS = {
+    "pmi": "Global composite purchasing-managers survey; a timely broad activity signal.",
+    "pmi_cli_proxy": "OECD Composite Leading Indicator; a turning-point proxy kept distinct from PMI.",
+    "pmi_spliced_legacy": "Archived development-only splice of global PMI and OECD CLI histories.",
+    "trade": "World merchandise trade volume, expressed as three-month annualized growth.",
+    "ip": "World industrial production, expressed as three-month annualized growth.",
+    "oil": "Brent crude price signal, transformed to year-over-year growth.",
+    "fin": "Broad financial-conditions signal, signed so easier conditions are positive.",
+    "ai": "Philadelphia Semiconductor Index equity signal; expectations proxy, not direct AI capital spending.",
+    "copper": "Global copper-price signal, transformed to year-over-year growth.",
+    "yield_curve": "US 10-year minus 2-year Treasury yield spread, averaged monthly.",
+    "usd": "Broad trade-weighted US dollar signal, signed so easier dollar conditions are positive.",
+    "credit": "High-yield option-adjusted spread signal, signed so tighter spreads are positive.",
+    "vix": "CBOE volatility signal, signed so calmer market conditions are positive.",
+    "equity": "S&P 500 year-over-year performance as a global risk-asset proxy.",
+    "bank_equity": "Bank equity-market performance as a financial-sector expectations signal.",
+    "lending_standards": "Bank lending standards, signed so easier standards are positive.",
+    "em_spread": "JPMorgan emerging-market sovereign spread signal, signed so tighter spreads are positive.",
+    "housing": "House-price growth as a housing-cycle signal.",
+    "leverage": "Private-credit-to-GDP signal as a leverage-cycle proxy.",
+    "jobless_claims": "Initial unemployment claims, signed so falling claims are positive.",
+    "retail_sales": "OECD retail-sales volume, expressed as three-month annualized growth.",
+    "consumer_conf": "OECD consumer-confidence index, seasonally adjusted and demeaned.",
+    "business_conf": "OECD business-confidence index, seasonally adjusted and demeaned.",
+    "covid_stringency": "Cross-country policy-stringency average, signed so fewer restrictions are positive.",
 }
 ALL_COLS_ORDER = list(INDICATOR_LABELS.keys())
 
@@ -145,19 +144,26 @@ def add_bucket_sums(records, cols_present):
     return out
 
 
-if os.path.exists(JSON / "backtest_summary.json"):
-    with open(JSON / "backtest_summary.json") as f:
-        winner = json.load(f)["winner"]
-else:
-    winner = "dfm"
-    print("[note] backtest_summary.json not found (run 04_backtest.py first) — defaulting to the DFM baseline.")
+required = [JSON / "backtest_summary.json", JSON / "model_registry.json"]
+missing_required = [str(path) for path in required if not path.exists()]
+if missing_required:
+    raise RuntimeError(f"publication blocked: missing evaluation artifacts {missing_required}")
+with open(JSON / "backtest_summary.json") as f:
+    evaluation = json.load(f)
+with open(JSON / "model_registry.json") as f:
+    registry = json.load(f)
+display_model = registry.get("display_model")
+if not display_model:
+    raise RuntimeError("publication blocked: model registry has no research display model")
 
-dfm_c = pd.read_csv(CSV / "quarterly_decomposition.csv", index_col=0, parse_dates=True)
-ml_c = None
-if os.path.exists(CSV / "quarterly_decomposition_ml.csv"):
-    ml_c = pd.read_csv(CSV / "quarterly_decomposition_ml.csv", index_col=0, parse_dates=True)
-winner_frame = dfm_c if winner == "dfm" else ml_c
-print(f"Winning model: {winner}")
+static_c = pd.read_csv(CSV / "quarterly_decomposition_static_pca.csv", index_col=0, parse_dates=True)
+ml_c = pd.read_csv(CSV / "quarterly_decomposition_elastic_net.csv", index_col=0, parse_dates=True)
+frames_by_id = {"static_pca_bridge_v1": static_c, "elastic_net_raw_v2": ml_c}
+if display_model not in frames_by_id:
+    raise RuntimeError(f"publication blocked: decomposition missing for {display_model}")
+display_frame = frames_by_id[display_model]
+publication_status = "research_candidate" if not registry["publication_gate"]["passed"] else "production"
+print(f"Display model: {display_model} ({publication_status})")
 
 
 def _nz(v):
@@ -165,6 +171,11 @@ def _nz(v):
     bare `NaN` token for float('nan'), which is not valid JSON and breaks
     JS's JSON.parse, so forecast rows' actual/residual must go through this."""
     return None if pd.isna(v) else round(float(v), 3)
+
+
+def _text_or_none(v):
+    """Normalize missing pandas scalar metadata to strict JSON null."""
+    return None if v is None or pd.isna(v) else str(v)
 
 
 def _split_forecast(frame):
@@ -185,30 +196,30 @@ def _style_axes(ax):
     ax.set_axisbelow(True)
 
 
-def plot_validation(dfm_frame, ml_frame, out_path, title_suffix=""):
+def plot_validation(static_frame, ml_frame, out_path, title_suffix=""):
     """Actual vs. BOTH models' fitted values — the one chart that's
     explicitly a model comparison, forecast segment visually distinct."""
-    dfm_hist, dfm_fore = _split_forecast(dfm_frame)
+    static_hist, static_fore = _split_forecast(static_frame)
     fig, ax = plt.subplots(figsize=(11, 4.2), dpi=150)
     fig.patch.set_facecolor(SURFACE)
-    ax.plot(dfm_frame.index, dfm_frame["actual"], color=INK_PRIMARY, lw=2, label="Actual (model panel)")
-    ax.plot(dfm_hist.index, dfm_hist["fitted"], color="#eb6834", lw=2, ls="--", label="DFM baseline fit")
+    ax.plot(static_frame.index, static_frame["actual"], color=INK_PRIMARY, lw=2, label="Latest revised GDP")
+    ax.plot(static_hist.index, static_hist["fitted"], color="#eb6834", lw=2, ls="--", label="Static PCA bridge fit")
     # Forecast segment: connect from the last historical point so the line
     # reads continuously, but render it visually distinct (lighter, dotted).
-    dfm_bridge = pd.concat([dfm_hist.iloc[[-1]], dfm_fore]) if len(dfm_fore) and len(dfm_hist) else dfm_fore
-    ax.plot(dfm_bridge.index, dfm_bridge["fitted"], color="#eb6834", lw=2, ls=":", alpha=0.7,
-            label="DFM forecast (next 4Q)")
+    static_bridge = pd.concat([static_hist.iloc[[-1]], static_fore]) if len(static_fore) and len(static_hist) else static_fore
+    ax.plot(static_bridge.index, static_bridge["fitted"], color="#eb6834", lw=2, ls=":", alpha=0.7,
+            label="Static PCA bridge estimates")
     if ml_frame is not None:
         ml_hist, ml_fore = _split_forecast(ml_frame)
-        ax.plot(ml_hist.index, ml_hist["fitted"], color="#2a78d6", lw=2, ls="-.", label="Elastic-net / factor-ML fit")
+        ax.plot(ml_hist.index, ml_hist["fitted"], color="#2a78d6", lw=2, ls="-.", label="Raw-indicator elastic-net fit")
         ml_bridge = pd.concat([ml_hist.iloc[[-1]], ml_fore]) if len(ml_fore) and len(ml_hist) else ml_fore
         ax.plot(ml_bridge.index, ml_bridge["fitted"], color="#2a78d6", lw=2, ls=":", alpha=0.7,
-                label="Elastic-net forecast (next 4Q)")
-    if len(dfm_fore):
-        ax.axvspan(dfm_bridge.index[0], dfm_frame.index[-1], color=INK_MUTED, alpha=0.08, zorder=0)
-        ax.axvline(dfm_bridge.index[0], color=INK_MUTED, lw=0.8, ls="--")
+                label="Elastic-net estimates")
+    if len(static_fore):
+        ax.axvspan(static_bridge.index[0], static_frame.index[-1], color=INK_MUTED, alpha=0.08, zorder=0)
+        ax.axvline(static_bridge.index[0], color=INK_MUTED, lw=0.8, ls="--")
     ax.axhline(0, color=AXIS, lw=0.8)
-    ax.set_title(f"Global GDP growth (annualized): actual vs. model fit  (winner: {winner}){title_suffix}")
+    ax.set_title(f"Global GDP growth: latest-vintage development fit · display model is a research candidate{title_suffix}")
     ax.set_ylabel("%, annualized q/q")
     legend = ax.legend(frameon=False, fontsize=8, labelcolor=INK_SECONDARY)
     _style_axes(ax)
@@ -223,19 +234,40 @@ def make_records(frame, cols_order):
     df2.index = df2.index.strftime("%Y-%m")
     records = []
     for idx, row in df2.iterrows():
-        records.append({
+        raw_months = row.get("months_available_by_series")
+        if pd.isna(raw_months):
+            months_available = None
+        elif isinstance(raw_months, str):
+            months_available = json.loads(raw_months)
+        else:
+            months_available = raw_months
+        record = {
             "q": idx,
             **{k: round(float(row[k]), 3) for k in cols_order},
             "trend": round(float(row["trend"]), 3),
             "fitted": round(float(row["fitted"]), 3),
             "actual": _nz(row["actual"]),
             "residual": _nz(row["residual"]),
+            "estimate_type": row.get("estimate_type", "backcast"),
             "is_forecast": bool(row.get("is_forecast", False)),
-        })
+            "information_date": _text_or_none(row.get("information_date")),
+            "horizon_months": _nz(row.get("horizon_months")),
+            "coverage_ratio": _nz(row.get("coverage_ratio")),
+            "months_available_by_series": months_available,
+            "vintage_quality": _text_or_none(row.get("vintage_quality")),
+            "target_vintage": _text_or_none(row.get("target_vintage")),
+            "lower_80": _nz(row.get("lower_80")), "upper_80": _nz(row.get("upper_80")),
+            "lower_95": _nz(row.get("lower_95")), "upper_95": _nz(row.get("upper_95")),
+            "model_id": _text_or_none(row.get("model_id")) or display_model,
+        }
+        growth_source = record["actual"] if record["actual"] is not None else record["fitted"]
+        record["growth_qoq"] = round(((1 + growth_source / 100) ** 0.25 - 1) * 100, 3)
+        record["growth_yoy"] = None
+        records.append(record)
     return records
 
 
-def plot_decomposition(records, drivers, out_path, model_label, is_winner, model_color, title_suffix=""):
+def plot_decomposition(records, drivers, out_path, model_label, is_display_model, model_color, title_suffix=""):
     """
     Stacked-bar driver decomposition for ONE model only — `drivers` is
     whatever set of (key, label, color) triples that model's own chart
@@ -312,7 +344,7 @@ def plot_decomposition(records, drivers, out_path, model_label, is_winner, model
         first_forecast_x = x[is_forecast][0]
         ax.axvline(first_forecast_x - 0.5, color=INK_MUTED, lw=0.8, ls="--")
         ax.axvspan(first_forecast_x - 0.5, x[-1] + 0.5, color=INK_MUTED, alpha=0.06, zorder=0)
-        ax.text(first_forecast_x - 0.5, ax.get_ylim()[1], " forecast →", fontsize=8,
+        ax.text(first_forecast_x - 0.5, ax.get_ylim()[1], " estimates →", fontsize=8,
                 color=INK_SECONDARY, va="top", ha="left", style="italic")
 
     ax.axhline(trend[0], color=INK_SECONDARY, lw=1.2, ls="--", zorder=2,
@@ -324,8 +356,9 @@ def plot_decomposition(records, drivers, out_path, model_label, is_winner, model
         rotation=45, ha="right", fontsize=8,
     )
     ax.set_ylabel("%, annualized q/q (bars deviate from long-term trend)")
-    ax.set_title(f"Global GDP growth: {model_label} driver decomposition by quarter  "
-                 f"({'winner' if is_winner else 'challenger'}; * = forecast){title_suffix}")
+    role = "research display model" if is_display_model else "development benchmark"
+    ax.set_title(f"Global GDP growth: {model_label} model-implied predictive attribution  "
+                 f"({role}; * = unreleased estimate){title_suffix}")
     ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), frameon=False, fontsize=8, labelcolor=INK_SECONDARY)
     _style_axes(ax)
     fig.tight_layout()
@@ -335,19 +368,63 @@ def plot_decomposition(records, drivers, out_path, model_label, is_winner, model
 
 
 # ---- full-history + zoomed validation chart (the one model-comparison chart) ----
-plot_validation(dfm_c, ml_c, PNG / "validation_fit.png")
-dfm_zoom_frame = dfm_c[dfm_c.index >= ZOOM_START]
+plot_validation(static_c, ml_c, PNG / "validation_fit.png")
+static_zoom_frame = static_c[static_c.index >= ZOOM_START]
 ml_zoom_frame = ml_c[ml_c.index >= ZOOM_START] if ml_c is not None else None
-plot_validation(dfm_zoom_frame, ml_zoom_frame, PNG / "validation_fit_2022.png", title_suffix=" · 2022 onward")
+plot_validation(static_zoom_frame, ml_zoom_frame, PNG / "validation_fit_2022.png", title_suffix=" · 2022 onward")
 
 # ---- JSON export (last 48 quarters, plus the forecast quarters already
 #      appended at the tail by 02_estimate_dfm.py/03_estimate_ml.py) for the
 #      front-end chart — winning model only ----
-cols_order = [c for c in ALL_COLS_ORDER if c in winner_frame.columns]
-records_48 = make_records(winner_frame.tail(48), cols_order)
+cols_order = [c for c in ALL_COLS_ORDER if c in display_frame.columns]
+records_48 = make_records(display_frame.tail(48), cols_order)
+implied_levels = []
+level = 100.0
+for i, record in enumerate(records_48):
+    level *= 1 + record["growth_qoq"] / 100
+    implied_levels.append(level)
+    if i >= 4:
+        record["growth_yoy"] = round((level / implied_levels[i - 4] - 1) * 100, 3)
+
+with open(JSON / "series_catalog.json") as f:
+    series_catalog = json.load(f)["series"]
+with open(JSON / "target_metadata.json") as f:
+    target_metadata = json.load(f)
+
+attribution_metadata = {}
+for series_id in cols_order:
+    spec = series_catalog[series_id]
+    attribution_metadata[series_id] = {
+        "label": INDICATOR_LABELS[series_id],
+        "description": INDICATOR_DESCRIPTIONS[series_id],
+        "source": spec["source"],
+        "provider_series_id": spec["provider_series_id"],
+        "frequency": spec["frequency"],
+        "unit": spec["unit"],
+        "seasonal_adjustment": spec["seasonal_adjustment"],
+        "geographic_coverage": spec["geographic_coverage"],
+        "transform_version": spec["transform_version"],
+    }
 
 with open(JSON / "decomposition_export.json", "w") as f:
-    json.dump(records_48, f, indent=2)
+    json.dump({
+        "schema_version": "2.0",
+        "publication_status": publication_status,
+        "model_id": display_model,
+        "information_date": records_48[-1].get("information_date"),
+        "panel_label": "Global activity with global/US financial proxies",
+        "vintage_quality": evaluation["vintage_quality"],
+        "target_vintage": evaluation["evaluated_target"],
+        "prospective_test": registry["models"][display_model],
+        "benchmark_comparison": {
+            "best_naive_benchmark": evaluation["best_naive_benchmark"],
+            "qualifying_champion": evaluation["qualifying_champion"],
+        },
+        "chart_start": "2021-01",
+        "attribution_metadata": attribution_metadata,
+        "target_metadata": target_metadata,
+        "records": records_48,
+    }, f, indent=2, allow_nan=False)
 
 print(f"exported {len(records_48)} quarters to decomposition_export.json")
 print(json.dumps(records_48[-1], indent=2))
@@ -359,15 +436,15 @@ print(json.dumps(records_48[-1], indent=2))
 # Same two hues plot_validation() uses for these models, so a reader moving
 # between validation_fit.png and a decomposition chart sees consistent colors.
 MODEL_FRAMES = [
-    ("dfm", "DFM", dfm_c, "#eb6834"),
-    ("elastic_net", "elastic-net/factor-ML", ml_c, "#2a78d6"),
+    ("static_pca", "Static PCA bridge", static_c, "#eb6834", "static_pca_bridge_v1"),
+    ("elastic_net_raw", "Raw-indicator elastic net", ml_c, "#2a78d6", "elastic_net_raw_v2"),
 ]
 
-for model_key, model_label, frame, model_color in MODEL_FRAMES:
+for model_key, model_label, frame, model_color, model_id in MODEL_FRAMES:
     if frame is None:
         print(f"[note] no decomposition available for {model_key} — skipping its charts.")
         continue
-    is_winner = (model_key == winner)
+    is_display_model = model_id == display_model
     cols_present = [c for c in ALL_COLS_ORDER if c in frame.columns]
     detailed_drivers = build_detailed_drivers(cols_present)
     bucket_drivers = build_bucket_drivers(cols_present)
@@ -378,6 +455,6 @@ for model_key, model_label, frame, model_color in MODEL_FRAMES:
         recs_bucketed = add_bucket_sums(recs, cols_present)
 
         plot_decomposition(recs, detailed_drivers, PNG / f"decomposition_{model_key}{suffix}.png",
-                            model_label, is_winner, model_color, title_suffix)
+                            model_label, is_display_model, model_color, title_suffix)
         plot_decomposition(recs_bucketed, bucket_drivers, PNG / f"decomposition_{model_key}_bucketed{suffix}.png",
-                            model_label, is_winner, model_color, title_suffix)
+                            model_label, is_display_model, model_color, title_suffix)

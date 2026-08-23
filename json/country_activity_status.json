@@ -1,0 +1,584 @@
+{
+  "backtest_rows": 384,
+  "caveat": "Country targets are true FRED/ALFRED initial releases, while indicator availability uses reconstructed provider lags. These drilldowns do not enter the regional PPP accounting model.",
+  "comparisons": [
+    {
+      "ar1_mae": 2.0719544096599845,
+      "candidate_mae": 2.180473701435171,
+      "candidate_mae_win": false,
+      "country_code": "AUS",
+      "country_name": "Australia",
+      "development_status": "benchmark_only",
+      "observations": 21,
+      "relative_mae_improvement_percent": -5.237532798465142
+    },
+    {
+      "ar1_mae": 2.7251813933103484,
+      "candidate_mae": 2.5066550603091584,
+      "candidate_mae_win": true,
+      "country_code": "BRA",
+      "country_name": "Brazil",
+      "development_status": "passes_ar1_benchmark",
+      "observations": 21,
+      "relative_mae_improvement_percent": 8.018781191505948
+    },
+    {
+      "ar1_mae": 2.400590956828962,
+      "candidate_mae": 2.1223206337790104,
+      "candidate_mae_win": true,
+      "country_code": "CAN",
+      "country_name": "Canada",
+      "development_status": "passes_ar1_benchmark",
+      "observations": 22,
+      "relative_mae_improvement_percent": 11.591742535660064
+    },
+    {
+      "ar1_mae": 1.9257798485930793,
+      "candidate_mae": 1.9485112860079128,
+      "candidate_mae_win": false,
+      "country_code": "CHE",
+      "country_name": "Switzerland",
+      "development_status": "benchmark_only",
+      "observations": 21,
+      "relative_mae_improvement_percent": -1.1803757024168922
+    },
+    {
+      "ar1_mae": 3.723159469950257,
+      "candidate_mae": 3.7577312798823344,
+      "candidate_mae_win": false,
+      "country_code": "CHL",
+      "country_name": "Chile",
+      "development_status": "benchmark_only",
+      "observations": 21,
+      "relative_mae_improvement_percent": -0.928561083969348
+    },
+    {
+      "ar1_mae": 1.4384572306879249,
+      "candidate_mae": 1.1397838451995512,
+      "candidate_mae_win": true,
+      "country_code": "CZE",
+      "country_name": "Czechia",
+      "development_status": "passes_ar1_benchmark",
+      "observations": 22,
+      "relative_mae_improvement_percent": 20.763452615517576
+    },
+    {
+      "ar1_mae": 3.9119957836753168,
+      "candidate_mae": 4.201251354815973,
+      "candidate_mae_win": false,
+      "country_code": "DNK",
+      "country_name": "Denmark",
+      "development_status": "benchmark_only",
+      "observations": 21,
+      "relative_mae_improvement_percent": -7.394066536260451
+    },
+    {
+      "ar1_mae": 6.25755512146991,
+      "candidate_mae": 5.804906285832712,
+      "candidate_mae_win": true,
+      "country_code": "GBR",
+      "country_name": "United Kingdom",
+      "development_status": "passes_ar1_benchmark",
+      "observations": 21,
+      "relative_mae_improvement_percent": 7.233637208949903
+    },
+    {
+      "ar1_mae": 4.517974669748289,
+      "candidate_mae": 4.400949197053006,
+      "candidate_mae_win": true,
+      "country_code": "HUN",
+      "country_name": "Hungary",
+      "development_status": "passes_ar1_benchmark",
+      "observations": 22,
+      "relative_mae_improvement_percent": 2.590219761055092
+    },
+    {
+      "ar1_mae": 1.8836154099529576,
+      "candidate_mae": 1.8829605461420391,
+      "candidate_mae_win": true,
+      "country_code": "IDN",
+      "country_name": "Indonesia",
+      "development_status": "passes_ar1_benchmark",
+      "observations": 21,
+      "relative_mae_improvement_percent": 0.03476632265048519
+    },
+    {
+      "ar1_mae": 6.079874476857914,
+      "candidate_mae": 6.043077919541113,
+      "candidate_mae_win": true,
+      "country_code": "ISR",
+      "country_name": "Israel",
+      "development_status": "passes_ar1_benchmark",
+      "observations": 21,
+      "relative_mae_improvement_percent": 0.6052190297161847
+    },
+    {
+      "ar1_mae": 1.8392837259374686,
+      "candidate_mae": 1.8097754182689576,
+      "candidate_mae_win": true,
+      "country_code": "KOR",
+      "country_name": "South Korea",
+      "development_status": "passes_ar1_benchmark",
+      "observations": 22,
+      "relative_mae_improvement_percent": 1.6043369085686237
+    },
+    {
+      "ar1_mae": 4.243980660970592,
+      "candidate_mae": 3.9342488911114657,
+      "candidate_mae_win": true,
+      "country_code": "MEX",
+      "country_name": "Mexico",
+      "development_status": "passes_ar1_benchmark",
+      "observations": 22,
+      "relative_mae_improvement_percent": 7.298142819253347
+    },
+    {
+      "ar1_mae": 3.981620177390139,
+      "candidate_mae": 3.957814893302396,
+      "candidate_mae_win": true,
+      "country_code": "NOR",
+      "country_name": "Norway",
+      "development_status": "passes_ar1_benchmark",
+      "observations": 21,
+      "relative_mae_improvement_percent": 0.5978793312059911
+    },
+    {
+      "ar1_mae": 4.548364672451375,
+      "candidate_mae": 4.447506868335945,
+      "candidate_mae_win": true,
+      "country_code": "POL",
+      "country_name": "Poland",
+      "development_status": "passes_ar1_benchmark",
+      "observations": 21,
+      "relative_mae_improvement_percent": 2.217452015804874
+    },
+    {
+      "ar1_mae": 2.7979565238906083,
+      "candidate_mae": 2.8599540205650134,
+      "candidate_mae_win": false,
+      "country_code": "SWE",
+      "country_name": "Sweden",
+      "development_status": "benchmark_only",
+      "observations": 22,
+      "relative_mae_improvement_percent": -2.215813439023577
+    },
+    {
+      "ar1_mae": 6.4550676284598625,
+      "candidate_mae": 5.801546476023723,
+      "candidate_mae_win": true,
+      "country_code": "TUR",
+      "country_name": "T\u00fcrkiye",
+      "development_status": "passes_ar1_benchmark",
+      "observations": 21,
+      "relative_mae_improvement_percent": 10.124156554995935
+    },
+    {
+      "ar1_mae": 5.2628780938955275,
+      "candidate_mae": 4.863134960991054,
+      "candidate_mae_win": true,
+      "country_code": "ZAF",
+      "country_name": "South Africa",
+      "development_status": "passes_ar1_benchmark",
+      "observations": 21,
+      "relative_mae_improvement_percent": 7.595523319609849
+    }
+  ],
+  "country_count": 18,
+  "discovered_countries": [
+    "AUS",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHL",
+    "COL",
+    "CZE",
+    "DNK",
+    "GBR",
+    "HUN",
+    "IDN",
+    "ISL",
+    "ISR",
+    "KOR",
+    "MEX",
+    "NOR",
+    "POL",
+    "SWE",
+    "TUR",
+    "ZAF"
+  ],
+  "eligible_countries": [
+    "AUS",
+    "BRA",
+    "CAN",
+    "CHE",
+    "CHL",
+    "CZE",
+    "DNK",
+    "GBR",
+    "HUN",
+    "IDN",
+    "ISR",
+    "KOR",
+    "MEX",
+    "NOR",
+    "POL",
+    "SWE",
+    "TUR",
+    "ZAF"
+  ],
+  "excluded_countries": {
+    "COL": "Insufficient pre-2021 GDP history for the 20-quarter ridge design.",
+    "CRI": "No verified OECD CLI, production, or retail activity series.",
+    "ISL": "Verified activity series ends before the evaluation window.",
+    "NZL": "No verified OECD CLI, production, or retail activity series."
+  },
+  "forecast_rows": 72,
+  "frozen_shadow_forecasts_changed": false,
+  "governance": {
+    "benchmark_only_count": 5,
+    "benchmark_only_countries": [
+      "AUS",
+      "CHE",
+      "CHL",
+      "DNK",
+      "SWE"
+    ],
+    "dashboard_rule": "All eligible models remain visible; benchmark-only countries are explicitly labeled and are not promoted.",
+    "passing_count": 13,
+    "passing_countries": [
+      "BRA",
+      "CAN",
+      "CZE",
+      "GBR",
+      "HUN",
+      "IDN",
+      "ISR",
+      "KOR",
+      "MEX",
+      "NOR",
+      "POL",
+      "TUR",
+      "ZAF"
+    ],
+    "promotion_rule": "Candidate MAE must be strictly below matched-origin AR(1) MAE."
+  },
+  "information_date": "2026-08-21",
+  "metadata": {
+    "AUS": {
+      "country_name": "Australia",
+      "feature_types": [
+        "cli"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_CLI,4.1/AUS.M.LI.IX._Z.AA.IX._Z.H"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-01-01",
+      "target_series_id": "NAEXKP01AUQ657S",
+      "target_source": "fred",
+      "target_start": "2013-01-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "BRA": {
+      "country_name": "Brazil",
+      "feature_types": [
+        "cli",
+        "industrial_production",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_CLI,4.1/BRA.M.LI.IX._Z.AA.IX._Z.H",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/BRA.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/BRA.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_emerging",
+      "target_end": "2026-01-01",
+      "target_series_id": "NAEXKP01BRQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "CAN": {
+      "country_name": "Canada",
+      "feature_types": [
+        "cli",
+        "industrial_production",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_CLI,4.1/CAN.M.LI.IX._Z.AA.IX._Z.H",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/CAN.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/CAN.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-04-01",
+      "target_series_id": "NAEXKP01CAQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "CHE": {
+      "country_name": "Switzerland",
+      "feature_types": [
+        "industrial_production",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/CHE.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/CHE.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-01-01",
+      "target_series_id": "NAEXKP01CHQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "CHL": {
+      "country_name": "Chile",
+      "feature_types": [
+        "industrial_production"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/CHL.M.PRVM.IX.BTE.Y._Z._Z.N"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-01-01",
+      "target_series_id": "NAEXKP01CLQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "CZE": {
+      "country_name": "Czechia",
+      "feature_types": [
+        "industrial_production",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/CZE.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/CZE.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-04-01",
+      "target_series_id": "NAEXKP01CZQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "DNK": {
+      "country_name": "Denmark",
+      "feature_types": [
+        "industrial_production",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/DNK.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/DNK.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-01-01",
+      "target_series_id": "NAEXKP01DKQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "GBR": {
+      "country_name": "United Kingdom",
+      "feature_types": [
+        "cli",
+        "industrial_production",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_CLI,4.1/GBR.M.LI.IX._Z.AA.IX._Z.H",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/GBR.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/GBR.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-01-01",
+      "target_series_id": "NAEXKP01GBQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "HUN": {
+      "country_name": "Hungary",
+      "feature_types": [
+        "industrial_production",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/HUN.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/HUN.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-04-01",
+      "target_series_id": "NAEXKP01HUQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "IDN": {
+      "country_name": "Indonesia",
+      "feature_types": [
+        "cli"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_CLI,4.1/IDN.M.LI.IX._Z.AA.IX._Z.H"
+      ],
+      "parent_region": "other_emerging",
+      "target_end": "2026-01-01",
+      "target_series_id": "NAEXKP01IDQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "ISR": {
+      "country_name": "Israel",
+      "feature_types": [
+        "industrial_production",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/ISR.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/ISR.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-01-01",
+      "target_series_id": "NAEXKP01ILQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "KOR": {
+      "country_name": "South Korea",
+      "feature_types": [
+        "cli",
+        "industrial_production",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_CLI,4.1/KOR.M.LI.IX._Z.AA.IX._Z.H",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/KOR.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/KOR.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-04-01",
+      "target_series_id": "NAEXKP01KRQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "MEX": {
+      "country_name": "Mexico",
+      "feature_types": [
+        "cli",
+        "industrial_production",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_CLI,4.1/MEX.M.LI.IX._Z.AA.IX._Z.H",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/MEX.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/MEX.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-04-01",
+      "target_series_id": "NAEXKP01MXQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "NOR": {
+      "country_name": "Norway",
+      "feature_types": [
+        "industrial_production",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/NOR.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/NOR.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-01-01",
+      "target_series_id": "NAEXKP01NOQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "POL": {
+      "country_name": "Poland",
+      "feature_types": [
+        "industrial_production",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/POL.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/POL.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-01-01",
+      "target_series_id": "NAEXKP01PLQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "SWE": {
+      "country_name": "Sweden",
+      "feature_types": [
+        "industrial_production",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/SWE.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/SWE.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-04-01",
+      "target_series_id": "NAEXKP01SEQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "TUR": {
+      "country_name": "T\u00fcrkiye",
+      "feature_types": [
+        "cli",
+        "industrial_production",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_CLI,4.1/TUR.M.LI.IX._Z.AA.IX._Z.H",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/TUR.M.PRVM.IX.BTE.Y._Z._Z.N",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/TUR.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_advanced",
+      "target_end": "2026-01-01",
+      "target_series_id": "NAEXKP01TRQ657S",
+      "target_source": "fred",
+      "target_start": "2013-01-01",
+      "target_vintage_quality": "true_vintage"
+    },
+    "ZAF": {
+      "country_name": "South Africa",
+      "feature_types": [
+        "cli",
+        "retail_activity"
+      ],
+      "indicator_series": [
+        "OECD.SDD.STES,DSD_STES@DF_CLI,4.1/ZAF.M.LI.IX._Z.AA.IX._Z.H",
+        "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/ZAF.M.TOVM.IX.G47.Y._Z._Z.N"
+      ],
+      "parent_region": "other_emerging",
+      "target_end": "2026-01-01",
+      "target_series_id": "NAEXKP01ZAQ657S",
+      "target_source": "fred",
+      "target_start": "2013-04-01",
+      "target_vintage_quality": "true_vintage"
+    }
+  },
+  "model_id": "country_activity_shrunk_development_v2",
+  "regional_aggregation_changed": false,
+  "schema_version": "1.0",
+  "selection_use": "development_dashboard_drilldown_only"
+}

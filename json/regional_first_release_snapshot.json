@@ -1,0 +1,1401 @@
+{
+  "schema_version": "1.0",
+  "source": "fred",
+  "vintage_mode": "initial_release",
+  "information_date": "2026-08-21",
+  "fetched_at": "2026-08-22T19:23:18.685621+00:00",
+  "connector": "economic_data_mcp_v0.1",
+  "series": {
+    "A191RL1Q225SBEA": {
+      "source": "fred",
+      "series_id": "A191RL1Q225SBEA",
+      "vintage_mode": "initial_release",
+      "vintage_quality": "true_vintage",
+      "fetched_at": "2026-08-22T19:23:18.685621+00:00",
+      "count_total": 48,
+      "observations": [
+        {
+          "reference_period": "2014-07-01",
+          "value": 3.5,
+          "release_date": "2014-10-30",
+          "vintage_date": "2014-10-30",
+          "realtime_end": "2014-11-24"
+        },
+        {
+          "reference_period": "2014-10-01",
+          "value": 2.6,
+          "release_date": "2015-01-30",
+          "vintage_date": "2015-01-30",
+          "realtime_end": "2015-02-26"
+        },
+        {
+          "reference_period": "2015-01-01",
+          "value": 0.2,
+          "release_date": "2015-04-29",
+          "vintage_date": "2015-04-29",
+          "realtime_end": "2015-05-28"
+        },
+        {
+          "reference_period": "2015-04-01",
+          "value": 2.3,
+          "release_date": "2015-07-30",
+          "vintage_date": "2015-07-30",
+          "realtime_end": "2015-08-26"
+        },
+        {
+          "reference_period": "2015-07-01",
+          "value": 1.5,
+          "release_date": "2015-10-29",
+          "vintage_date": "2015-10-29",
+          "realtime_end": "2015-11-23"
+        },
+        {
+          "reference_period": "2015-10-01",
+          "value": 0.7,
+          "release_date": "2016-01-29",
+          "vintage_date": "2016-01-29",
+          "realtime_end": "2016-02-25"
+        },
+        {
+          "reference_period": "2016-01-01",
+          "value": 0.5,
+          "release_date": "2016-04-28",
+          "vintage_date": "2016-04-28",
+          "realtime_end": "2016-05-26"
+        },
+        {
+          "reference_period": "2016-04-01",
+          "value": 1.2,
+          "release_date": "2016-07-29",
+          "vintage_date": "2016-07-29",
+          "realtime_end": "2016-08-25"
+        },
+        {
+          "reference_period": "2016-07-01",
+          "value": 2.9,
+          "release_date": "2016-10-28",
+          "vintage_date": "2016-10-28",
+          "realtime_end": "2016-11-28"
+        },
+        {
+          "reference_period": "2016-10-01",
+          "value": 1.9,
+          "release_date": "2017-01-27",
+          "vintage_date": "2017-01-27",
+          "realtime_end": "2017-03-29"
+        },
+        {
+          "reference_period": "2017-01-01",
+          "value": 0.7,
+          "release_date": "2017-04-28",
+          "vintage_date": "2017-04-28",
+          "realtime_end": "2017-05-25"
+        },
+        {
+          "reference_period": "2017-04-01",
+          "value": 2.6,
+          "release_date": "2017-07-28",
+          "vintage_date": "2017-07-28",
+          "realtime_end": "2017-08-29"
+        },
+        {
+          "reference_period": "2017-07-01",
+          "value": 3,
+          "release_date": "2017-10-27",
+          "vintage_date": "2017-10-27",
+          "realtime_end": "2017-11-28"
+        },
+        {
+          "reference_period": "2017-10-01",
+          "value": 2.6,
+          "release_date": "2018-01-26",
+          "vintage_date": "2018-01-26",
+          "realtime_end": "2018-02-27"
+        },
+        {
+          "reference_period": "2018-01-01",
+          "value": 2.3,
+          "release_date": "2018-04-27",
+          "vintage_date": "2018-04-27",
+          "realtime_end": "2018-05-29"
+        },
+        {
+          "reference_period": "2018-04-01",
+          "value": 4.1,
+          "release_date": "2018-07-27",
+          "vintage_date": "2018-07-27",
+          "realtime_end": "2018-08-28"
+        },
+        {
+          "reference_period": "2018-07-01",
+          "value": 3.5,
+          "release_date": "2018-10-26",
+          "vintage_date": "2018-10-26",
+          "realtime_end": "2018-12-20"
+        },
+        {
+          "reference_period": "2018-10-01",
+          "value": 2.6,
+          "release_date": "2019-02-28",
+          "vintage_date": "2019-02-28",
+          "realtime_end": "2019-03-27"
+        },
+        {
+          "reference_period": "2019-01-01",
+          "value": 3.2,
+          "release_date": "2019-04-26",
+          "vintage_date": "2019-04-26",
+          "realtime_end": "2019-05-29"
+        },
+        {
+          "reference_period": "2019-04-01",
+          "value": 2.1,
+          "release_date": "2019-07-26",
+          "vintage_date": "2019-07-26",
+          "realtime_end": "2019-08-28"
+        },
+        {
+          "reference_period": "2019-07-01",
+          "value": 1.9,
+          "release_date": "2019-10-30",
+          "vintage_date": "2019-10-30",
+          "realtime_end": "2019-11-26"
+        },
+        {
+          "reference_period": "2019-10-01",
+          "value": 2.1,
+          "release_date": "2020-01-30",
+          "vintage_date": "2020-01-30",
+          "realtime_end": "2020-07-29"
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": -4.8,
+          "release_date": "2020-04-29",
+          "vintage_date": "2020-04-29",
+          "realtime_end": "2020-05-27"
+        },
+        {
+          "reference_period": "2020-04-01",
+          "value": -32.9,
+          "release_date": "2020-07-30",
+          "vintage_date": "2020-07-30",
+          "realtime_end": "2020-08-26"
+        },
+        {
+          "reference_period": "2020-07-01",
+          "value": 33.1,
+          "release_date": "2020-10-29",
+          "vintage_date": "2020-10-29",
+          "realtime_end": "2020-12-21"
+        },
+        {
+          "reference_period": "2020-10-01",
+          "value": 4,
+          "release_date": "2021-01-28",
+          "vintage_date": "2021-01-28",
+          "realtime_end": "2021-02-24"
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 6.4,
+          "release_date": "2021-04-29",
+          "vintage_date": "2021-04-29",
+          "realtime_end": "2021-07-28"
+        },
+        {
+          "reference_period": "2021-04-01",
+          "value": 6.5,
+          "release_date": "2021-07-29",
+          "vintage_date": "2021-07-29",
+          "realtime_end": "2021-08-25"
+        },
+        {
+          "reference_period": "2021-07-01",
+          "value": 2,
+          "release_date": "2021-10-28",
+          "vintage_date": "2021-10-28",
+          "realtime_end": "2021-11-23"
+        },
+        {
+          "reference_period": "2021-10-01",
+          "value": 6.9,
+          "release_date": "2022-01-27",
+          "vintage_date": "2022-01-27",
+          "realtime_end": "2022-02-23"
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": -1.4,
+          "release_date": "2022-04-28",
+          "vintage_date": "2022-04-28",
+          "realtime_end": "2022-05-25"
+        },
+        {
+          "reference_period": "2022-04-01",
+          "value": -0.9,
+          "release_date": "2022-07-28",
+          "vintage_date": "2022-07-28",
+          "realtime_end": "2022-08-24"
+        },
+        {
+          "reference_period": "2022-07-01",
+          "value": 2.6,
+          "release_date": "2022-10-27",
+          "vintage_date": "2022-10-27",
+          "realtime_end": "2022-11-29"
+        },
+        {
+          "reference_period": "2022-10-01",
+          "value": 2.9,
+          "release_date": "2023-01-26",
+          "vintage_date": "2023-01-26",
+          "realtime_end": "2023-02-22"
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 1.1,
+          "release_date": "2023-04-27",
+          "vintage_date": "2023-04-27",
+          "realtime_end": "2023-05-24"
+        },
+        {
+          "reference_period": "2023-04-01",
+          "value": 2.4,
+          "release_date": "2023-07-27",
+          "vintage_date": "2023-07-27",
+          "realtime_end": "2023-08-29"
+        },
+        {
+          "reference_period": "2023-07-01",
+          "value": 4.9,
+          "release_date": "2023-10-26",
+          "vintage_date": "2023-10-26",
+          "realtime_end": "2023-11-28"
+        },
+        {
+          "reference_period": "2023-10-01",
+          "value": 3.3,
+          "release_date": "2024-01-25",
+          "vintage_date": "2024-01-25",
+          "realtime_end": "2024-02-27"
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 1.6,
+          "release_date": "2024-04-25",
+          "vintage_date": "2024-04-25",
+          "realtime_end": "2024-05-29"
+        },
+        {
+          "reference_period": "2024-04-01",
+          "value": 2.8,
+          "release_date": "2024-07-25",
+          "vintage_date": "2024-07-25",
+          "realtime_end": "2024-08-28"
+        },
+        {
+          "reference_period": "2024-07-01",
+          "value": 2.8,
+          "release_date": "2024-10-30",
+          "vintage_date": "2024-10-30",
+          "realtime_end": "2024-12-18"
+        },
+        {
+          "reference_period": "2024-10-01",
+          "value": 2.3,
+          "release_date": "2025-01-30",
+          "vintage_date": "2025-01-30",
+          "realtime_end": "2025-03-26"
+        },
+        {
+          "reference_period": "2025-01-01",
+          "value": -0.3,
+          "release_date": "2025-04-30",
+          "vintage_date": "2025-04-30",
+          "realtime_end": "2025-05-28"
+        },
+        {
+          "reference_period": "2025-04-01",
+          "value": 3,
+          "release_date": "2025-07-30",
+          "vintage_date": "2025-07-30",
+          "realtime_end": "2025-08-27"
+        },
+        {
+          "reference_period": "2025-07-01",
+          "value": 4.3,
+          "release_date": "2025-12-23",
+          "vintage_date": "2025-12-23",
+          "realtime_end": "2026-01-21"
+        },
+        {
+          "reference_period": "2025-10-01",
+          "value": 1.4,
+          "release_date": "2026-02-20",
+          "vintage_date": "2026-02-20",
+          "realtime_end": "2026-03-12"
+        },
+        {
+          "reference_period": "2026-01-01",
+          "value": 2,
+          "release_date": "2026-04-30",
+          "vintage_date": "2026-04-30",
+          "realtime_end": "2026-05-27"
+        },
+        {
+          "reference_period": "2026-04-01",
+          "value": 1.5,
+          "release_date": "2026-07-30",
+          "vintage_date": "2026-07-30",
+          "realtime_end": "9999-12-31"
+        }
+      ]
+    },
+    "NAEXKP01EZQ657S": {
+      "source": "fred",
+      "series_id": "NAEXKP01EZQ657S",
+      "vintage_mode": "initial_release",
+      "vintage_quality": "true_vintage",
+      "fetched_at": "2026-08-22T19:23:18.625374+00:00",
+      "count_total": 40,
+      "observations": [
+        {
+          "reference_period": "2013-04-01",
+          "value": 0.299999981150352,
+          "release_date": "2013-08-21",
+          "vintage_date": "2013-08-21",
+          "realtime_end": "2013-09-30"
+        },
+        {
+          "reference_period": "2013-07-01",
+          "value": 0.0900216131807231,
+          "release_date": "2013-12-02",
+          "vintage_date": "2013-12-02",
+          "realtime_end": "2014-01-06"
+        },
+        {
+          "reference_period": "2013-10-01",
+          "value": 0.263272579915636,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2014-01-01",
+          "value": 0.42194974819681,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2014-04-01",
+          "value": 0.130899761796014,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2014-07-01",
+          "value": 0.436161133577546,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2014-10-01",
+          "value": 0.494463040968171,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2015-01-01",
+          "value": 0.74519584267314,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2015-04-01",
+          "value": 0.320072248655793,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2015-07-01",
+          "value": 0.44406775353769,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2015-10-01",
+          "value": 0.459572222572042,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2016-01-01",
+          "value": 0.499600314765562,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2016-04-01",
+          "value": 0.34159205977844,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2016-07-01",
+          "value": 0.422922502616692,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2016-10-01",
+          "value": 0.649927939366449,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2017-01-01",
+          "value": 0.620953212884036,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2017-04-01",
+          "value": 0.686734601337787,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2017-07-01",
+          "value": 0.606500650163443,
+          "release_date": "2018-01-02",
+          "vintage_date": "2018-01-02",
+          "realtime_end": "2018-03-08"
+        },
+        {
+          "reference_period": "2017-10-01",
+          "value": 0.601577397708272,
+          "release_date": "2018-03-09",
+          "vintage_date": "2018-03-09",
+          "realtime_end": "2018-04-15"
+        },
+        {
+          "reference_period": "2018-01-01",
+          "value": 0.415129912222551,
+          "release_date": "2018-05-03",
+          "vintage_date": "2018-05-03",
+          "realtime_end": "2018-05-16"
+        },
+        {
+          "reference_period": "2018-04-01",
+          "value": 0.345809844319745,
+          "release_date": "2018-07-31",
+          "vintage_date": "2018-07-31",
+          "realtime_end": "2018-08-15"
+        },
+        {
+          "reference_period": "2018-07-01",
+          "value": 0.155370190025093,
+          "release_date": "2018-12-17",
+          "vintage_date": "2018-12-17",
+          "realtime_end": "2019-01-14"
+        },
+        {
+          "reference_period": "2018-10-01",
+          "value": 0.223665019730243,
+          "release_date": "2019-02-13",
+          "vintage_date": "2019-02-13",
+          "realtime_end": "2019-03-12"
+        },
+        {
+          "reference_period": "2019-01-01",
+          "value": 0.392671376718982,
+          "release_date": "2019-06-14",
+          "vintage_date": "2019-06-14",
+          "realtime_end": "2019-07-10"
+        },
+        {
+          "reference_period": "2019-04-01",
+          "value": 0.199999995857072,
+          "release_date": "2019-07-11",
+          "vintage_date": "2019-07-11",
+          "realtime_end": "2019-09-10"
+        },
+        {
+          "reference_period": "2019-07-01",
+          "value": 0.234663251960765,
+          "release_date": "2019-12-12",
+          "vintage_date": "2019-12-12",
+          "realtime_end": "2020-02-11"
+        },
+        {
+          "reference_period": "2019-10-01",
+          "value": 0.0936781905866544,
+          "release_date": "2020-02-12",
+          "vintage_date": "2020-02-12",
+          "realtime_end": "2020-03-10"
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": -3.82633282666141,
+          "release_date": "2020-05-14",
+          "vintage_date": "2020-05-14",
+          "realtime_end": "2020-06-10"
+        },
+        {
+          "reference_period": "2020-04-01",
+          "value": -12.1094090718439,
+          "release_date": "2020-08-11",
+          "vintage_date": "2020-08-11",
+          "realtime_end": "2020-10-08"
+        },
+        {
+          "reference_period": "2020-07-01",
+          "value": 12.6660605824067,
+          "release_date": "2020-11-10",
+          "vintage_date": "2020-11-10",
+          "realtime_end": "2020-12-08"
+        },
+        {
+          "reference_period": "2020-10-01",
+          "value": -0.697576218056701,
+          "release_date": "2021-02-12",
+          "vintage_date": "2021-02-12",
+          "realtime_end": "2021-03-09"
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": -0.622968623180116,
+          "release_date": "2021-05-12",
+          "vintage_date": "2021-05-12",
+          "realtime_end": "2021-06-09"
+        },
+        {
+          "reference_period": "2021-04-01",
+          "value": 2.02472446857488,
+          "release_date": "2021-08-12",
+          "vintage_date": "2021-08-12",
+          "realtime_end": "2021-09-14"
+        },
+        {
+          "reference_period": "2021-07-01",
+          "value": 2.19371440132132,
+          "release_date": "2021-12-10",
+          "vintage_date": "2021-12-10",
+          "realtime_end": "2022-02-10"
+        },
+        {
+          "reference_period": "2021-10-01",
+          "value": 0.294477447785528,
+          "release_date": "2022-02-11",
+          "vintage_date": "2022-02-11",
+          "realtime_end": "2022-03-09"
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 0.189098983283824,
+          "release_date": "2022-05-11",
+          "vintage_date": "2022-05-11",
+          "realtime_end": "2022-06-13"
+        },
+        {
+          "reference_period": "2022-04-01",
+          "value": 0.688446149,
+          "release_date": "2022-08-10",
+          "vintage_date": "2022-08-10",
+          "realtime_end": "2022-09-13"
+        },
+        {
+          "reference_period": "2022-07-01",
+          "value": 0.183987198426253,
+          "release_date": "2022-11-11",
+          "vintage_date": "2022-11-11",
+          "realtime_end": "2022-12-09"
+        },
+        {
+          "reference_period": "2022-10-01",
+          "value": 0.118372672384177,
+          "release_date": "2023-02-13",
+          "vintage_date": "2023-02-13",
+          "realtime_end": "2023-03-08"
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 0.0842812999254203,
+          "release_date": "2023-05-10",
+          "vintage_date": "2023-05-10",
+          "realtime_end": "2023-06-12"
+        }
+      ]
+    },
+    "NAEXKP01INQ657S": {
+      "source": "fred",
+      "series_id": "NAEXKP01INQ657S",
+      "vintage_mode": "initial_release",
+      "vintage_quality": "true_vintage",
+      "fetched_at": "2026-08-22T19:23:18.623418+00:00",
+      "count_total": 53,
+      "observations": [
+        {
+          "reference_period": "2013-01-01",
+          "value": 0.480335314585509,
+          "release_date": "2013-07-01",
+          "vintage_date": "2013-07-01",
+          "realtime_end": "2013-09-02"
+        },
+        {
+          "reference_period": "2013-04-01",
+          "value": 0.562645709178689,
+          "release_date": "2013-09-03",
+          "vintage_date": "2013-09-03",
+          "realtime_end": "2013-09-30"
+        },
+        {
+          "reference_period": "2013-07-01",
+          "value": 1.93430243248646,
+          "release_date": "2014-01-07",
+          "vintage_date": "2014-01-07",
+          "realtime_end": "2014-03-31"
+        },
+        {
+          "reference_period": "2013-10-01",
+          "value": 0.961059771140431,
+          "release_date": "2014-04-01",
+          "vintage_date": "2014-04-01",
+          "realtime_end": "2014-11-30"
+        },
+        {
+          "reference_period": "2014-01-01",
+          "value": 1.78734784890065,
+          "release_date": "2014-12-01",
+          "vintage_date": "2014-12-01",
+          "realtime_end": "2015-08-02"
+        },
+        {
+          "reference_period": "2014-04-01",
+          "value": 1.33703005050509,
+          "release_date": "2014-12-01",
+          "vintage_date": "2014-12-01",
+          "realtime_end": "2015-08-02"
+        },
+        {
+          "reference_period": "2014-07-01",
+          "value": 1.5182881576696,
+          "release_date": "2014-12-01",
+          "vintage_date": "2014-12-01",
+          "realtime_end": "2015-08-02"
+        },
+        {
+          "reference_period": "2014-10-01",
+          "value": 1.36,
+          "release_date": "2015-08-03",
+          "vintage_date": "2015-08-03",
+          "realtime_end": "2015-08-31"
+        },
+        {
+          "reference_period": "2015-01-01",
+          "value": 2.06,
+          "release_date": "2015-08-03",
+          "vintage_date": "2015-08-03",
+          "realtime_end": "2015-08-31"
+        },
+        {
+          "reference_period": "2015-04-01",
+          "value": 1.6,
+          "release_date": "2015-09-01",
+          "vintage_date": "2015-09-01",
+          "realtime_end": "2016-02-29"
+        },
+        {
+          "reference_period": "2015-07-01",
+          "value": 1.81,
+          "release_date": "2016-03-01",
+          "vintage_date": "2016-03-01",
+          "realtime_end": "2016-05-31"
+        },
+        {
+          "reference_period": "2015-10-01",
+          "value": 1.69,
+          "release_date": "2016-03-01",
+          "vintage_date": "2016-03-01",
+          "realtime_end": "2016-05-31"
+        },
+        {
+          "reference_period": "2016-01-01",
+          "value": 2.11,
+          "release_date": "2016-06-01",
+          "vintage_date": "2016-06-01",
+          "realtime_end": "2016-08-31"
+        },
+        {
+          "reference_period": "2016-04-01",
+          "value": 1.45,
+          "release_date": "2016-09-01",
+          "vintage_date": "2016-09-01",
+          "realtime_end": "2016-11-30"
+        },
+        {
+          "reference_period": "2016-07-01",
+          "value": 1.78,
+          "release_date": "2016-12-01",
+          "vintage_date": "2016-12-01",
+          "realtime_end": "2017-04-02"
+        },
+        {
+          "reference_period": "2016-10-01",
+          "value": 1.58,
+          "release_date": "2017-04-03",
+          "vintage_date": "2017-04-03",
+          "realtime_end": "2017-05-31"
+        },
+        {
+          "reference_period": "2017-01-01",
+          "value": 1.48,
+          "release_date": "2017-06-01",
+          "vintage_date": "2017-06-01",
+          "realtime_end": "2017-10-31"
+        },
+        {
+          "reference_period": "2017-04-01",
+          "value": 1.37,
+          "release_date": "2017-11-01",
+          "vintage_date": "2017-11-01",
+          "realtime_end": "2017-11-30"
+        },
+        {
+          "reference_period": "2017-07-01",
+          "value": 1.64,
+          "release_date": "2017-12-01",
+          "vintage_date": "2017-12-01",
+          "realtime_end": "2018-01-01"
+        },
+        {
+          "reference_period": "2017-10-01",
+          "value": 1.77807040302849,
+          "release_date": "2018-03-09",
+          "vintage_date": "2018-03-09",
+          "realtime_end": "2018-06-04"
+        },
+        {
+          "reference_period": "2018-01-01",
+          "value": 1.91737662122226,
+          "release_date": "2018-06-05",
+          "vintage_date": "2018-06-05",
+          "realtime_end": "2018-09-12"
+        },
+        {
+          "reference_period": "2018-04-01",
+          "value": 1.9495810081121,
+          "release_date": "2018-09-13",
+          "vintage_date": "2018-09-13",
+          "realtime_end": "2019-03-12"
+        },
+        {
+          "reference_period": "2018-07-01",
+          "value": 1.48940482236658,
+          "release_date": "2019-03-13",
+          "vintage_date": "2019-03-13",
+          "realtime_end": "2019-06-13"
+        },
+        {
+          "reference_period": "2018-10-01",
+          "value": 1.6007538451917,
+          "release_date": "2019-03-13",
+          "vintage_date": "2019-03-13",
+          "realtime_end": "2019-06-13"
+        },
+        {
+          "reference_period": "2019-01-01",
+          "value": 1.39794729951493,
+          "release_date": "2019-06-14",
+          "vintage_date": "2019-06-14",
+          "realtime_end": "2019-09-10"
+        },
+        {
+          "reference_period": "2019-04-01",
+          "value": 1.04901270125574,
+          "release_date": "2019-09-11",
+          "vintage_date": "2019-09-11",
+          "realtime_end": "2019-12-11"
+        },
+        {
+          "reference_period": "2019-07-01",
+          "value": 1.05531976307688,
+          "release_date": "2019-12-12",
+          "vintage_date": "2019-12-12",
+          "realtime_end": "2020-03-10"
+        },
+        {
+          "reference_period": "2019-10-01",
+          "value": 1.10298984788025,
+          "release_date": "2020-03-11",
+          "vintage_date": "2020-03-11",
+          "realtime_end": "2020-06-10"
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 0.658939586877879,
+          "release_date": "2020-06-11",
+          "vintage_date": "2020-06-11",
+          "realtime_end": "2021-01-18"
+        },
+        {
+          "reference_period": "2020-04-01",
+          "value": -25.2480979854535,
+          "release_date": "2020-09-10",
+          "vintage_date": "2020-09-10",
+          "realtime_end": "2021-03-09"
+        },
+        {
+          "reference_period": "2020-07-01",
+          "value": 21.9401480359037,
+          "release_date": "2021-01-19",
+          "vintage_date": "2021-01-19",
+          "realtime_end": "2021-03-09"
+        },
+        {
+          "reference_period": "2020-10-01",
+          "value": 7.94429159192442,
+          "release_date": "2021-03-10",
+          "vintage_date": "2021-03-10",
+          "realtime_end": "2021-06-09"
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 2.1122451407288,
+          "release_date": "2021-06-10",
+          "vintage_date": "2021-06-10",
+          "realtime_end": "2021-09-14"
+        },
+        {
+          "reference_period": "2021-04-01",
+          "value": -10.1850742316014,
+          "release_date": "2021-09-15",
+          "vintage_date": "2021-09-15",
+          "realtime_end": "2021-12-09"
+        },
+        {
+          "reference_period": "2021-07-01",
+          "value": 12.6865992668322,
+          "release_date": "2021-12-10",
+          "vintage_date": "2021-12-10",
+          "realtime_end": "2022-04-13"
+        },
+        {
+          "reference_period": "2021-10-01",
+          "value": 1.83959830391557,
+          "release_date": "2022-04-14",
+          "vintage_date": "2022-04-14",
+          "realtime_end": "2022-06-13"
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 0.754993167225416,
+          "release_date": "2022-06-14",
+          "vintage_date": "2022-06-14",
+          "realtime_end": "2022-08-09"
+        },
+        {
+          "reference_period": "2022-04-01",
+          "value": -1.43197670404166,
+          "release_date": "2022-09-14",
+          "vintage_date": "2022-09-14",
+          "realtime_end": "2022-12-09"
+        },
+        {
+          "reference_period": "2022-07-01",
+          "value": 0.755695835412465,
+          "release_date": "2022-12-10",
+          "vintage_date": "2022-12-10",
+          "realtime_end": "2023-04-06"
+        },
+        {
+          "reference_period": "2022-10-01",
+          "value": 0.69168802668332,
+          "release_date": "2023-04-07",
+          "vintage_date": "2023-04-07",
+          "realtime_end": "2023-06-12"
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 1.92170418085815,
+          "release_date": "2023-06-13",
+          "vintage_date": "2023-06-13",
+          "realtime_end": "2023-09-08"
+        },
+        {
+          "reference_period": "2023-04-01",
+          "value": 1.87568185500336,
+          "release_date": "2023-09-09",
+          "vintage_date": "2023-09-09",
+          "realtime_end": "2023-12-08"
+        },
+        {
+          "reference_period": "2023-07-01",
+          "value": 1.73614453475022,
+          "release_date": "2023-12-09",
+          "vintage_date": "2023-12-09",
+          "realtime_end": "2024-04-09"
+        },
+        {
+          "reference_period": "2023-10-01",
+          "value": 2.053949465557636,
+          "release_date": "2024-04-10",
+          "vintage_date": "2024-04-10",
+          "realtime_end": "2024-06-16"
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 1.8916126515677472,
+          "release_date": "2024-06-17",
+          "vintage_date": "2024-06-17",
+          "realtime_end": "2024-09-15"
+        },
+        {
+          "reference_period": "2024-04-01",
+          "value": 1.2781837527486368,
+          "release_date": "2024-09-16",
+          "vintage_date": "2024-09-16",
+          "realtime_end": "2024-12-15"
+        },
+        {
+          "reference_period": "2024-07-01",
+          "value": 1.1370583907820606,
+          "release_date": "2024-12-16",
+          "vintage_date": "2024-12-16",
+          "realtime_end": "2025-03-16"
+        },
+        {
+          "reference_period": "2024-10-01",
+          "value": 1.6370824115458145,
+          "release_date": "2025-03-17",
+          "vintage_date": "2025-03-17",
+          "realtime_end": "2025-06-15"
+        },
+        {
+          "reference_period": "2025-01-01",
+          "value": 2.0489347180131494,
+          "release_date": "2025-06-16",
+          "vintage_date": "2025-06-16",
+          "realtime_end": "2025-09-14"
+        },
+        {
+          "reference_period": "2025-04-01",
+          "value": 1.708210263696443,
+          "release_date": "2025-09-15",
+          "vintage_date": "2025-09-15",
+          "realtime_end": "2025-12-14"
+        },
+        {
+          "reference_period": "2025-07-01",
+          "value": 1.9614893481538365,
+          "release_date": "2025-12-15",
+          "vintage_date": "2025-12-15",
+          "realtime_end": "2026-02-15"
+        },
+        {
+          "reference_period": "2025-10-01",
+          "value": 1.8208824889,
+          "release_date": "2026-06-15",
+          "vintage_date": "2026-06-15",
+          "realtime_end": "9999-12-31"
+        },
+        {
+          "reference_period": "2026-01-01",
+          "value": 1.8946472427,
+          "release_date": "2026-06-15",
+          "vintage_date": "2026-06-15",
+          "realtime_end": "9999-12-31"
+        }
+      ]
+    },
+    "NAEXKP01JPQ657S": {
+      "source": "fred",
+      "series_id": "NAEXKP01JPQ657S",
+      "vintage_mode": "initial_release",
+      "vintage_quality": "true_vintage",
+      "fetched_at": "2026-08-22T19:23:18.682617+00:00",
+      "count_total": 52,
+      "observations": [
+        {
+          "reference_period": "2013-04-01",
+          "value": 0.632422956819396,
+          "release_date": "2013-08-21",
+          "vintage_date": "2013-08-21",
+          "realtime_end": "2013-09-30"
+        },
+        {
+          "reference_period": "2013-07-01",
+          "value": 0.467761686413548,
+          "release_date": "2013-12-02",
+          "vintage_date": "2013-12-02",
+          "realtime_end": "2014-01-06"
+        },
+        {
+          "reference_period": "2013-10-01",
+          "value": 0.260830685980904,
+          "release_date": "2014-03-11",
+          "vintage_date": "2014-03-11",
+          "realtime_end": "2014-03-31"
+        },
+        {
+          "reference_period": "2014-01-01",
+          "value": 1.47044402948624,
+          "release_date": "2014-10-01",
+          "vintage_date": "2014-10-01",
+          "realtime_end": "2014-11-30"
+        },
+        {
+          "reference_period": "2014-04-01",
+          "value": -1.8188493014052,
+          "release_date": "2014-10-01",
+          "vintage_date": "2014-10-01",
+          "realtime_end": "2014-11-30"
+        },
+        {
+          "reference_period": "2014-07-01",
+          "value": -0.41367469336776,
+          "release_date": "2014-12-01",
+          "vintage_date": "2014-12-01",
+          "realtime_end": "2015-01-01"
+        },
+        {
+          "reference_period": "2014-10-01",
+          "value": 0.555185682528579,
+          "release_date": "2015-03-02",
+          "vintage_date": "2015-03-02",
+          "realtime_end": "2015-03-31"
+        },
+        {
+          "reference_period": "2015-01-01",
+          "value": 0.6,
+          "release_date": "2015-06-01",
+          "vintage_date": "2015-06-01",
+          "realtime_end": "2015-06-30"
+        },
+        {
+          "reference_period": "2015-04-01",
+          "value": -0.4,
+          "release_date": "2015-09-01",
+          "vintage_date": "2015-09-01",
+          "realtime_end": "2015-09-30"
+        },
+        {
+          "reference_period": "2015-07-01",
+          "value": -0.19,
+          "release_date": "2015-12-01",
+          "vintage_date": "2015-12-01",
+          "realtime_end": "2016-01-03"
+        },
+        {
+          "reference_period": "2015-10-01",
+          "value": -0.35,
+          "release_date": "2016-03-01",
+          "vintage_date": "2016-03-01",
+          "realtime_end": "2016-03-31"
+        },
+        {
+          "reference_period": "2016-01-01",
+          "value": 0.42,
+          "release_date": "2016-06-01",
+          "vintage_date": "2016-06-01",
+          "realtime_end": "2016-06-30"
+        },
+        {
+          "reference_period": "2016-04-01",
+          "value": 0.05,
+          "release_date": "2016-09-01",
+          "vintage_date": "2016-09-01",
+          "realtime_end": "2016-10-02"
+        },
+        {
+          "reference_period": "2016-07-01",
+          "value": 0.54,
+          "release_date": "2016-12-01",
+          "vintage_date": "2016-12-01",
+          "realtime_end": "2017-01-02"
+        },
+        {
+          "reference_period": "2016-10-01",
+          "value": 0.24,
+          "release_date": "2017-03-01",
+          "vintage_date": "2017-03-01",
+          "realtime_end": "2017-04-02"
+        },
+        {
+          "reference_period": "2017-01-01",
+          "value": 0.25,
+          "release_date": "2017-06-01",
+          "vintage_date": "2017-06-01",
+          "realtime_end": "2017-08-31"
+        },
+        {
+          "reference_period": "2017-04-01",
+          "value": 0.98,
+          "release_date": "2017-09-01",
+          "vintage_date": "2017-09-01",
+          "realtime_end": "2017-10-01"
+        },
+        {
+          "reference_period": "2017-07-01",
+          "value": 0.34,
+          "release_date": "2017-12-01",
+          "vintage_date": "2017-12-01",
+          "realtime_end": "2018-01-01"
+        },
+        {
+          "reference_period": "2017-10-01",
+          "value": 0.40049236561427,
+          "release_date": "2018-03-09",
+          "vintage_date": "2018-03-09",
+          "realtime_end": "2018-05-15"
+        },
+        {
+          "reference_period": "2018-01-01",
+          "value": -0.155195131750113,
+          "release_date": "2018-05-16",
+          "vintage_date": "2018-05-16",
+          "realtime_end": "2018-06-07"
+        },
+        {
+          "reference_period": "2018-04-01",
+          "value": 0.462996890425699,
+          "release_date": "2018-08-16",
+          "vintage_date": "2018-08-16",
+          "realtime_end": "2018-09-04"
+        },
+        {
+          "reference_period": "2018-07-01",
+          "value": -0.294848659609701,
+          "release_date": "2018-12-17",
+          "vintage_date": "2018-12-17",
+          "realtime_end": "2019-01-14"
+        },
+        {
+          "reference_period": "2018-10-01",
+          "value": 0.475450361214292,
+          "release_date": "2019-03-13",
+          "vintage_date": "2019-03-13",
+          "realtime_end": "2019-06-13"
+        },
+        {
+          "reference_period": "2019-01-01",
+          "value": 0.518905080924547,
+          "release_date": "2019-06-14",
+          "vintage_date": "2019-06-14",
+          "realtime_end": "2019-07-10"
+        },
+        {
+          "reference_period": "2019-04-01",
+          "value": 0.335141742948802,
+          "release_date": "2019-09-11",
+          "vintage_date": "2019-09-11",
+          "realtime_end": "2019-12-11"
+        },
+        {
+          "reference_period": "2019-07-01",
+          "value": 0.0592438654753606,
+          "release_date": "2019-12-12",
+          "vintage_date": "2019-12-12",
+          "realtime_end": "2020-01-14"
+        },
+        {
+          "reference_period": "2019-10-01",
+          "value": -1.81302443190464,
+          "release_date": "2020-03-11",
+          "vintage_date": "2020-03-11",
+          "realtime_end": "2020-06-10"
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": -0.565167894776486,
+          "release_date": "2020-06-11",
+          "vintage_date": "2020-06-11",
+          "realtime_end": "2020-08-10"
+        },
+        {
+          "reference_period": "2020-04-01",
+          "value": -7.81722381566888,
+          "release_date": "2020-09-10",
+          "vintage_date": "2020-09-10",
+          "realtime_end": "2020-10-08"
+        },
+        {
+          "reference_period": "2020-07-01",
+          "value": 4.95697538074157,
+          "release_date": "2020-12-09",
+          "vintage_date": "2020-12-09",
+          "realtime_end": "2021-01-18"
+        },
+        {
+          "reference_period": "2020-10-01",
+          "value": 3.03814219830754,
+          "release_date": "2021-03-10",
+          "vintage_date": "2021-03-10",
+          "realtime_end": "2021-04-13"
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": -1.00134419895696,
+          "release_date": "2021-06-10",
+          "vintage_date": "2021-06-10",
+          "realtime_end": "2021-10-12"
+        },
+        {
+          "reference_period": "2021-04-01",
+          "value": 0.46655693093654,
+          "release_date": "2021-10-13",
+          "vintage_date": "2021-10-13",
+          "realtime_end": "2021-12-09"
+        },
+        {
+          "reference_period": "2021-07-01",
+          "value": -0.90268232300593,
+          "release_date": "2021-12-10",
+          "vintage_date": "2021-12-10",
+          "realtime_end": "2022-03-09"
+        },
+        {
+          "reference_period": "2021-10-01",
+          "value": 1.32155152327276,
+          "release_date": "2022-03-10",
+          "vintage_date": "2022-03-10",
+          "realtime_end": "2022-04-13"
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": -0.126389487242018,
+          "release_date": "2022-06-14",
+          "vintage_date": "2022-06-14",
+          "realtime_end": "2022-08-09"
+        },
+        {
+          "reference_period": "2022-04-01",
+          "value": 0.861347346071644,
+          "release_date": "2022-09-14",
+          "vintage_date": "2022-09-14",
+          "realtime_end": "2022-12-09"
+        },
+        {
+          "reference_period": "2022-07-01",
+          "value": -0.307578155789129,
+          "release_date": "2022-12-10",
+          "vintage_date": "2022-12-10",
+          "realtime_end": "2023-01-10"
+        },
+        {
+          "reference_period": "2022-10-01",
+          "value": 0.158015249441106,
+          "release_date": "2023-03-09",
+          "vintage_date": "2023-03-09",
+          "realtime_end": "2023-04-06"
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 0.39380842593488,
+          "release_date": "2023-06-13",
+          "vintage_date": "2023-06-13",
+          "realtime_end": "2023-07-06"
+        },
+        {
+          "reference_period": "2023-04-01",
+          "value": 1.47777412014997,
+          "release_date": "2023-09-09",
+          "vintage_date": "2023-09-09",
+          "realtime_end": "2023-10-06"
+        },
+        {
+          "reference_period": "2023-07-01",
+          "value": -0.53743046490524,
+          "release_date": "2023-12-09",
+          "vintage_date": "2023-12-09",
+          "realtime_end": "2024-01-10"
+        },
+        {
+          "reference_period": "2023-10-01",
+          "value": 0.0943755674451893,
+          "release_date": "2024-04-10",
+          "vintage_date": "2024-04-10",
+          "realtime_end": "2024-06-16"
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": -0.4632045461387294,
+          "release_date": "2024-06-17",
+          "vintage_date": "2024-06-17",
+          "realtime_end": "2024-09-15"
+        },
+        {
+          "reference_period": "2024-04-01",
+          "value": 0.7073645823971771,
+          "release_date": "2024-09-16",
+          "vintage_date": "2024-09-16",
+          "realtime_end": "2024-11-14"
+        },
+        {
+          "reference_period": "2024-07-01",
+          "value": 0.2246913163742028,
+          "release_date": "2024-11-15",
+          "vintage_date": "2024-11-15",
+          "realtime_end": "2024-12-15"
+        },
+        {
+          "reference_period": "2024-10-01",
+          "value": 0.5561413620050606,
+          "release_date": "2025-03-17",
+          "vintage_date": "2025-03-17",
+          "realtime_end": "2025-06-15"
+        },
+        {
+          "reference_period": "2025-01-01",
+          "value": -0.0398742678888657,
+          "release_date": "2025-06-16",
+          "vintage_date": "2025-06-16",
+          "realtime_end": "2025-09-14"
+        },
+        {
+          "reference_period": "2025-04-01",
+          "value": 0.5369118668123545,
+          "release_date": "2025-09-15",
+          "vintage_date": "2025-09-15",
+          "realtime_end": "2025-11-16"
+        },
+        {
+          "reference_period": "2025-07-01",
+          "value": -0.4424541157217622,
+          "release_date": "2025-11-17",
+          "vintage_date": "2025-11-17",
+          "realtime_end": "2025-12-14"
+        },
+        {
+          "reference_period": "2025-10-01",
+          "value": 0.326513038399301,
+          "release_date": "2026-03-16",
+          "vintage_date": "2026-03-16",
+          "realtime_end": "2026-06-14"
+        },
+        {
+          "reference_period": "2026-01-01",
+          "value": 0.4526321206,
+          "release_date": "2026-06-15",
+          "vintage_date": "2026-06-15",
+          "realtime_end": "2026-07-15"
+        }
+      ]
+    }
+  }
+}

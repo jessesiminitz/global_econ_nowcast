@@ -1,0 +1,26 @@
+{
+  "archive_version": "prototype_v1",
+  "evidence_label": "latest-vintage development hindcast",
+  "repository_commit": "a3914913caea5e90c186de779134fdcfdd248253",
+  "review_date": "2026-08-21",
+  "validated_real_time": false,
+  "artifacts": {
+    "csv/panel_monthly.csv": "6672ad3481f7bccdb6d5bd78ca3890fd0193a06bb679afef6cbb7aed07fb9e69",
+    "csv/gdp_quarterly.csv": "0e16335f80c5c6f4bcc8990c3db65a3e7df4cd5bb733befa270f6a00edeebec9",
+    "csv/backtest_report.csv": "3cf4b4a3828ea9b908c879c2029166a2810390fe4e09ceaad60718c06aa17cd7",
+    "json/backtest_summary.json": "1ce8c4049701a7c090cb128b9ca6f62f904abab0a06b290bcb3719cba9168145",
+    "json/decomposition_export.json": "ae366c82bb9473586fa3b36ea1c62b25c8097b59e5cd418cd46ac047882d3cec",
+    "txt/model_params.txt": "0d454f46abedff931356b4c0ff36093feb22acf59d834c92c685a104cc2411ca",
+    "txt/model_params_ml.txt": "fc6e31ad85c5ac6736467b84a967b998185f7dc22618de5898bc71b2fea6889a",
+    "ECONOMIC_METHODOLOGY_REVIEW.md": "d2306d107809759c209bd8ee23b97abbdebca309f5239e2ff8c5fc82604c90f0",
+    "html/dashboard.html": "32db3bddee43db9695827920157f2736bff66e89c908093cc015828a238e59b6",
+    "pdf/global_gdp_nowcast.pdf": "97be771b8f681ebc7dfdc5771b46626267ef7c04de609d856242c5712ea5ca09"
+  },
+  "limitations": [
+    "latest-vintage input histories",
+    "complete target-quarter monthly information in backtest",
+    "historical record reused for model and cap selection",
+    "static PCA bridge mislabeled as a DFM",
+    "elastic-net PCA leakage and redundant feature representation"
+  ]
+}

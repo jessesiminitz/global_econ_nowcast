@@ -1,0 +1,196 @@
+{
+  "backtest_rows": 42,
+  "china": {
+    "reason": "FRED catalog discovery returned annual growth series only; no compatible quarterly seasonally adjusted real-GDP first-release series was found.",
+    "status": "unavailable"
+  },
+  "classification_mismatch": "Mexico and Turkey are assigned here because the accounting target defines other advanced as the OECD residual. This differs from the model's indicator proxy membership and is reported as a specification mismatch.",
+  "comparisons": [
+    {
+      "ar1_mae": 2.058010377485862,
+      "candidate_mae": 1.90669215158534,
+      "candidate_mae_win": true,
+      "coverage_passed_all_quarters": true,
+      "coverage_threshold": 0.8,
+      "evaluation_end": "2026-01-01",
+      "evaluation_start": "2021-01-01",
+      "maximum_coverage_threshold": 1.05,
+      "maximum_ppp_coverage": 1.0201450822581528,
+      "minimum_ppp_coverage": 1.018679841586522,
+      "observations": 21,
+      "region": "other_advanced",
+      "relative_mae_improvement_percent": 7.352646398478214
+    },
+    {
+      "ar1_mae": 1.4104331678978692,
+      "candidate_mae": 1.635382577955881,
+      "candidate_mae_win": false,
+      "coverage_passed_all_quarters": false,
+      "coverage_threshold": 0.8,
+      "evaluation_end": "2026-01-01",
+      "evaluation_start": "2021-01-01",
+      "maximum_coverage_threshold": 1.05,
+      "maximum_ppp_coverage": 0.1765662248400198,
+      "minimum_ppp_coverage": 0.17486726275344097,
+      "observations": 21,
+      "region": "other_emerging",
+      "relative_mae_improvement_percent": -15.948959169279876
+    }
+  ],
+  "complete_seven_region_target": false,
+  "country_first_release_rows": 1150,
+  "coverage": [
+    {
+      "coverage_passed": true,
+      "maximum_ppp_coverage": 1.05,
+      "member_ppp_total": 21586648918754.234,
+      "minimum_ppp_coverage": 0.8,
+      "ppp_coverage_ratio": 1.0188431407,
+      "region": "other_advanced",
+      "region_ppp_denominator": 21187411542870.5,
+      "vintage_quality": "latest_vintage",
+      "weight_year": 2019
+    },
+    {
+      "coverage_passed": false,
+      "maximum_ppp_coverage": 1.05,
+      "member_ppp_total": 8069667475089.763,
+      "minimum_ppp_coverage": 0.8,
+      "ppp_coverage_ratio": 0.1755393428,
+      "region": "other_emerging",
+      "region_ppp_denominator": 45970705758190.305,
+      "vintage_quality": "latest_vintage",
+      "weight_year": 2019
+    },
+    {
+      "coverage_passed": true,
+      "maximum_ppp_coverage": 1.05,
+      "member_ppp_total": 20691373943902.67,
+      "minimum_ppp_coverage": 0.8,
+      "ppp_coverage_ratio": 1.0186798416,
+      "region": "other_advanced",
+      "region_ppp_denominator": 20311949936770.438,
+      "vintage_quality": "latest_vintage",
+      "weight_year": 2020
+    },
+    {
+      "coverage_passed": false,
+      "maximum_ppp_coverage": 1.05,
+      "member_ppp_total": 7822616201427.975,
+      "minimum_ppp_coverage": 0.8,
+      "ppp_coverage_ratio": 0.1760028658,
+      "region": "other_emerging",
+      "region_ppp_denominator": 44445959249971.3,
+      "vintage_quality": "latest_vintage",
+      "weight_year": 2020
+    },
+    {
+      "coverage_passed": true,
+      "maximum_ppp_coverage": 1.05,
+      "member_ppp_total": 22135266117152.19,
+      "minimum_ppp_coverage": 0.8,
+      "ppp_coverage_ratio": 1.0192509619,
+      "region": "other_advanced",
+      "region_ppp_denominator": 21717189332085.617,
+      "vintage_quality": "latest_vintage",
+      "weight_year": 2021
+    },
+    {
+      "coverage_passed": false,
+      "maximum_ppp_coverage": 1.05,
+      "member_ppp_total": 8159868483259.513,
+      "minimum_ppp_coverage": 0.8,
+      "ppp_coverage_ratio": 0.1748672628,
+      "region": "other_emerging",
+      "region_ppp_denominator": 46663213884492.2,
+      "vintage_quality": "latest_vintage",
+      "weight_year": 2021
+    },
+    {
+      "coverage_passed": true,
+      "maximum_ppp_coverage": 1.05,
+      "member_ppp_total": 23085541060215.05,
+      "minimum_ppp_coverage": 0.8,
+      "ppp_coverage_ratio": 1.0194909022,
+      "region": "other_advanced",
+      "region_ppp_denominator": 22644185455436.44,
+      "vintage_quality": "latest_vintage",
+      "weight_year": 2022
+    },
+    {
+      "coverage_passed": false,
+      "maximum_ppp_coverage": 1.05,
+      "member_ppp_total": 8478829767815.533,
+      "minimum_ppp_coverage": 0.8,
+      "ppp_coverage_ratio": 0.1754704201,
+      "region": "other_emerging",
+      "region_ppp_denominator": 48320564584967.09,
+      "vintage_quality": "latest_vintage",
+      "weight_year": 2022
+    },
+    {
+      "coverage_passed": true,
+      "maximum_ppp_coverage": 1.05,
+      "member_ppp_total": 23512426173157.223,
+      "minimum_ppp_coverage": 0.8,
+      "ppp_coverage_ratio": 1.0197601038,
+      "region": "other_advanced",
+      "region_ppp_denominator": 23056820997277.8,
+      "vintage_quality": "latest_vintage",
+      "weight_year": 2023
+    },
+    {
+      "coverage_passed": false,
+      "maximum_ppp_coverage": 1.05,
+      "member_ppp_total": 8799958630331.742,
+      "minimum_ppp_coverage": 0.8,
+      "ppp_coverage_ratio": 0.1764459716,
+      "region": "other_emerging",
+      "region_ppp_denominator": 49873389301345.9,
+      "vintage_quality": "latest_vintage",
+      "weight_year": 2023
+    },
+    {
+      "coverage_passed": true,
+      "maximum_ppp_coverage": 1.05,
+      "member_ppp_total": 23950392100903.43,
+      "minimum_ppp_coverage": 0.8,
+      "ppp_coverage_ratio": 1.0201450823,
+      "region": "other_advanced",
+      "region_ppp_denominator": 23477437197352.156,
+      "vintage_quality": "latest_vintage",
+      "weight_year": 2024
+    },
+    {
+      "coverage_passed": false,
+      "maximum_ppp_coverage": 1.05,
+      "member_ppp_total": 9138894915032.463,
+      "minimum_ppp_coverage": 0.8,
+      "ppp_coverage_ratio": 0.1765662248,
+      "region": "other_emerging",
+      "region_ppp_denominator": 51759020862075.3,
+      "vintage_quality": "latest_vintage",
+      "weight_year": 2024
+    }
+  ],
+  "eligible_for_ppp_aggregate_scoring": false,
+  "excluded_series": {
+    "RUS": "True-vintage quarterly growth ends in 2021 Q3 and does not span the 2021 Q1-2026 Q1 evaluation window."
+  },
+  "group_proxy_rows": 42,
+  "information_date": "2026-08-21",
+  "inputs": {
+    "catalog_sha256": "dc7a237621a947c6d676cb6bfd110dfe3b06b72f389eaa8fc029b9bb94ea491e",
+    "ppp_snapshot_sha256": "16121b3c209171a333513a5a8c6ba12a06e744b81de2a3de276704e3da9f045a",
+    "vintage_snapshot_sha256": "172607890ccdb95170c7d00819423545665b3326c457de05f01f9499e688741b"
+  },
+  "maximum_ppp_coverage": 1.05,
+  "minimum_ppp_coverage": 0.8,
+  "publication_blockers": [
+    "FRED catalog discovery returned annual growth series only; no compatible quarterly seasonally adjusted real-GDP first-release series was found.",
+    "Other emerging country vintages fail the 80%-105% PPP reconciliation band.",
+    "Country first releases use latest-vintage t-2 PPP weights."
+  ],
+  "schema_version": "1.0",
+  "selection_use": "sensitivity_only_frozen_model_no_retuning"
+}

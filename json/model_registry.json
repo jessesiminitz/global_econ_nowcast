@@ -1,0 +1,44 @@
+{
+  "display_model": "static_pca_bridge_v1",
+  "models": {
+    "dynamic_factor_mq_v1": {
+      "role": "ragged_edge_candidate",
+      "state": "development",
+      "validated": false
+    },
+    "elastic_net_raw_v2": {
+      "completed_first_release_quarters": 0,
+      "prospective_start_quarter": null,
+      "required_first_release_quarters": 8,
+      "role": "challenger",
+      "specification_frozen_on": null,
+      "state": "development",
+      "validated": false
+    },
+    "regional_ppp_aggregate_v1": {
+      "role": "bottom_up_candidate",
+      "state": "development",
+      "validated": false
+    },
+    "static_pca_bridge_v1": {
+      "completed_first_release_quarters": 0,
+      "prospective_start_quarter": "2026-04-01",
+      "required_first_release_quarters": 8,
+      "role": "research_candidate",
+      "specification_frozen_on": "2026-08-21",
+      "state": "shadow",
+      "validated": false
+    }
+  },
+  "production_model": null,
+  "publication_gate": {
+    "asof_filtering": true,
+    "beats_benchmark_with_uncertainty": false,
+    "interval_coverage_reported": true,
+    "passed": false,
+    "prospective_quarters_complete": false,
+    "target_provenance": true
+  },
+  "schema_version": "2.0",
+  "selection_status": "development_only"
+}

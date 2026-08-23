@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "information_date": "2026-08-21",
+  "minimum_ppp_coverage": 0.8,
+  "maximum_ppp_coverage": 1.05,
+  "weight_lag_years": 2,
+  "gdp_source": "fred",
+  "ppp_source": "worldbank",
+  "ppp_indicator": "NY.GDP.MKTP.PP.KD",
+  "country_series": {
+    "GBR": "NAEXKP01GBQ657S",
+    "CAN": "NAEXKP01CAQ657S",
+    "KOR": "NAEXKP01KRQ657S",
+    "AUS": "NAEXKP01AUQ657S",
+    "MEX": "NAEXKP01MXQ657S",
+    "TUR": "NAEXKP01TRQ657S",
+    "BRA": "NAEXKP01BRQ657S",
+    "IDN": "NAEXKP01IDQ657S",
+    "ZAF": "NAEXKP01ZAQ657S",
+    "POL": "NAEXKP01PLQ657S",
+    "SWE": "NAEXKP01SEQ657S",
+    "NOR": "NAEXKP01NOQ657S",
+    "DNK": "NAEXKP01DKQ657S",
+    "CZE": "NAEXKP01CZQ657S",
+    "HUN": "NAEXKP01HUQ657S",
+    "CHE": "NAEXKP01CHQ657S",
+    "NZL": "NAEXKP01NZQ657S",
+    "ISR": "NAEXKP01ILQ657S",
+    "CHL": "NAEXKP01CLQ657S",
+    "COL": "COLNAEXKP01GPSAQ",
+    "CRI": "CRINAEXKP01GPSAQ",
+    "ISL": "NAEXKP01ISQ657S",
+    "RUS": "NAEXKP01RUQ657S"
+  },
+  "groups": {
+    "other_advanced": {
+      "members": ["GBR", "CAN", "KOR", "AUS", "MEX", "TUR", "POL", "SWE", "NOR", "DNK", "CZE", "HUN", "CHE", "NZL", "ISR", "CHL", "COL", "CRI", "ISL"],
+      "denominator": "OED - USA - EMU - JPN",
+      "classification_note": "Mexico and Turkey are assigned here because the accounting target defines other advanced as the OECD residual. This differs from the model's indicator proxy membership and is reported as a specification mismatch."
+    },
+    "other_emerging": {
+      "members": ["BRA", "IDN", "ZAF"],
+      "denominator": "WLD - OED - CHN - IND",
+      "classification_note": "Only verified non-OECD country vintages from the existing indicator proxy are included; the block is intentionally non-exhaustive."
+    }
+  },
+  "excluded_series": {
+    "RUS": "True-vintage quarterly growth ends in 2021 Q3 and does not span the 2021 Q1-2026 Q1 evaluation window."
+  },
+  "china": {
+    "status": "unavailable",
+    "reason": "FRED catalog discovery returned annual growth series only; no compatible quarterly seasonally adjusted real-GDP first-release series was found."
+  }
+}

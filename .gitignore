@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
+.DS_Store
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal

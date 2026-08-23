@@ -1,283 +1,252 @@
-# Global GDP Dynamic Factor Model — pipeline
+# Global GDP research nowcast
 
-Files are organized by type — `py/` (scripts), `csv/`, `json/`, `png/`
-(charts), `txt/` (model params) — see [Files](#files) below. Every script
-resolves these folders relative to its own location (`py/paths.py`), so run
-from the repo root or from inside `py/`, either works.
+This repository estimates PPP-weighted world real GDP growth from a monthly
+global-activity panel. It is a governed **research system**, not yet a validated
+real-time forecasting product. The current historical inputs are reconstructed
+from latest histories and conservative release lags; archived first-release GDP
+targets are not yet available.
 
-Run this on a machine with internet access, from the repo root:
+## Model identities
 
-```
-pip install requests pandas numpy scipy scikit-learn openpyxl yfinance matplotlib pytest
-echo "HAVER_API_KEY=your_key_here" > .env   # required, see below
-export FRED_API_KEY=your_key_here           # optional, used only as a fallback if Haver is unreachable
-python3 py/01_build_panel_real.py   # csv/panel_monthly.csv + csv/gdp_quarterly.csv
-python3 py/02_estimate_dfm.py       # DFM baseline -> csv/quarterly_decomposition.csv
-python3 py/03_estimate_ml.py        # elastic-net/factor-ML challenger -> csv/quarterly_decomposition_ml.csv
-python3 py/04_backtest.py           # rolling out-of-sample comparison -> json/backtest_summary.json
-python3 py/05_export.py             # png/*.png charts + json/decomposition_export.json
-```
+- `static_pca_bridge_v1`: ridge-regularized static PCA bridge benchmark.
+- `elastic_net_raw_v2`: raw quarterly indicators with fold-local imputation,
+  scaling, and time-series parameter selection.
+- `dynamic_factor_mq_v1`: genuine mixed-frequency state-space model using
+  Statsmodels `DynamicFactorMQ`, including ragged-edge missing observations and
+  predictive release-news effects.
+- `regional_ppp_aggregate_v1`: seven-block bottom-up PPP benchmark using
+  regional target-only AR(1) forecasts; development comparison only.
+- `regional_cli_bridge_v1`: release-gated OECD composite-leading-indicator
+  challenger; rejected after its matched-origin regional backtest.
+- `regional_cli_ip_retail_shrunk_v2`: strongly shrunk regional CLI, industrial
+  production, and retail bridge; selected development regional forecast after
+  passing the post-2020 matched-origin gate. The top-down model is unchanged.
 
-### Running tests
+The static PCA bridge is not called a dynamic factor model. Predictive
+attributions are algebraic model effects, not causal or national-accounts
+contributions.
 
-```
-pytest tests/
-```
+## Reproducible workflow
 
-`tests/` covers `py/model_lib.py` — the shared `fit_dfm`/`fit_elastic_net`/
-`forecast_quarters` logic every other script depends on — against a small
-fixed synthetic panel (`tests/conftest.py`), not the real Haver-pulled data
-(that needs network access and drifts every re-pull, which would make tests
-flaky). It locks in the mechanisms behind this project's own accuracy fixes
-so a future change can't silently reintroduce them: the decomposition's
-additivity (bars must sum to the fitted line, for both models and for
-forecast quarters, even when the output cap below rescales them), the
-trailing-window trend actually using recent data, the DFM's ridge
-regularization actually shrinking its bridge-regression coefficients
-relative to the unregularized fit it replaced, the elastic-net's 1-SE rule
-always picking at least as much regularization as the raw CV-optimal
-choice, and both `fit_elastic_net.predict()` and `forecast_quarters()`
-staying inside their plausibility bound on deliberately extreme inputs.
-That last set of tests was checked to actually fail when the bound they
-cover is disabled (not just pass regardless) — see the comments in
-`tests/test_model_lib.py` for why that check matters: an earlier draft of
-those tests computed its own tolerance from the same constant the code
-under test reads, so it couldn't have caught the bound being removed.
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 
-`01_build_panel_real.py` pulls real data with no manual CSV assembly. Haver
-Analytics is the primary source for every indicator (via `py/haver_client.py`,
-a standalone HaverView REST client — see "Haver API key" below); each fetcher
-falls back to the original free source (FRED/yfinance/CPB/OECD/IMF/World Bank)
-if the Haver call fails, so the pipeline still runs without a Haver
-subscription, just on lower-quality proxies. The original 10-indicator core:
-
-| Column | Haver source | Fallback | Notes |
-|---|---|---|---|
-| `oil` | `PEOBR@WBPRICES` (Brent spot) | FRED `DCOILBRENTEU` / yfinance `BZ=F` | YoY % change |
-| `fin` | `NFCIM1@BCI` (Chicago Fed NFCI) | FRED `NFCI` / yfinance `^VIX` | sign-flipped so + = easy |
-| `trade`, `ip` | `S001IQXM@G10` (world trade volume), `S001XDG@G10` (world IP) | CPB World Trade Monitor scrape | 3-month-annualized growth |
-| `pmi` | `SGBLVPTG@INTSRVYS` — **real S&P Global Composite PMI** | OECD Composite Leading Indicator (rescaled) | used at its natural 50+=expansion scale |
-| `ai` | `SPSOX@DAILY` (Philadelphia Semiconductor Index) | yfinance `^SOX` | YoY % change, z-scored, tanh-compressed |
-| `copper` | `PNMCOP@WBPRICES` (LME copper) | FRED `PCOPPUSDM` / yfinance `HG=F` | "Dr. Copper" — global industrial/China demand proxy; YoY % change |
-| `yield_curve` | `FCM10@USECON` − `FCM2@USECON` (10y-2y spread) | FRED `T10Y2Y` | classic leading recession indicator; dropped from the panel (with a warning) if both are unreachable |
-| `usd` | `FXTWBDI@USECON` (broad trade-weighted USD index) | FRED `DTWEXBGS` / yfinance `DX-Y.NYB` | sign-flipped YoY so + = dollar easing (typically supportive of global growth) |
-| `credit` | `LDCHOA@BONDINDX` (Bloomberg US Corporate HY OAS) | FRED `BAMLH0A0HYM2` (ICE BofA) | sign-flipped so + = spreads tightening (easy credit); dropped from the panel (with a warning) if both are unreachable |
-| GDP target | `S001XGPP@G10` — **World[incl US] Real GDP, PPP-weighted, quarterly** | IMF SDMX `QGDP_WCA`, then World Bank `NY.GDP.MKTP.KD.ZG` (annual, interpolated) | real quarterly, seasonally-adjusted world GDP growth, compounded to an annualized rate |
-
-Plus 12 more indicators added to widen the panel (core activity, financial
-conditions, and a COVID-crisis proxy):
-
-| Column | Haver source | Fallback | Notes |
-|---|---|---|---|
-| `vix` | `SPVIX@USECON` (CBOE VIX) | yfinance `^VIX` | sign-flipped z-score so + = calm |
-| `equity` | `SP5COM@SPD` (S&P 500 Composite) | yfinance `^GSPC` | YoY % change; US proxy for global equities (global-equity ETFs mostly launched 2008+, which would truncate the panel right before the GFC) |
-| `bank_equity` | `SPKBW@USECON` (KBW Bank Index) | yfinance `^BKX` | YoY % change — bank-sector health/stress proxy |
-| `lending_standards` | `LCIQ157@BCI` (Fed SLOOS, net % tightening C&I loans) | FRED `DRTSCILM` | US-only proxy for the global bank-lending cycle; sign-flipped so + = easing |
-| `em_spread` | `GS@EMBI` — **real JPMorgan EMBI Global sovereign spread (bp)** | yfinance `EEM` (MSCI EM ETF, YoY price return) | YoY change in spread (bp), sign-flipped so + = spreads tightening |
-| `housing` | `CASUSXAM@USECON` (Case-Shiller US National) | FRED `CSUSHPINSA` | YoY % change; US proxy for a global housing cycle (no global aggregate feed exists, even via Haver) |
-| `leverage` | `Q111RCRD@BIS` (US private nonfinancial credit-to-GDP ratio) | FRED `CRDQUSAPABIS` | YoY change in the ratio (pp); US proxy for a global credit/leverage cycle |
-| `jobless_claims` | `LICM@USECON` (US initial claims) | FRED `ICSA` | sign-flipped YoY % change so + = claims falling |
-| `retail_sales` | `C003ROI@OECDMEI` (OECD Total retail trade volume) | FRED `SLRTTO01OEQ659S` (same series, FRED-mirrored) | 3-month-annualized growth |
-| `consumer_conf` | `C003CCE@OECDMEI` (OECD Total Consumer Confidence) | FRED `CSCICP03O9M665S` (same series, FRED-mirrored) | de-meaned level |
-| `business_conf` | `C003BMA@OECDMEI` (OECD Total Mfg Industrial Confidence) | FRED `BSCICP03O9M665S` | de-meaned level; closest OECD Total composite, not identical to FRED's all-sector Business Tendency Survey mirror |
-| `covid_stringency` | *(no Haver equivalent)* | Oxford COVID-19 Government Response Tracker (OxCGRT), static historical CSV | sign-flipped so + = less stringent; genuinely 0 outside 2020-2022, not a missing value |
-
-One honest caveat remains, worth reading before you trust the output:
-**Two indicators are still honest US-only proxies for a global concept**
-(`housing`, `leverage`) because no clean global feed exists — not even via
-Haver (BIS's own global credit-to-GDP and property-price aggregates don't
-come as a single feed). `lending_standards` and `jobless_claims` are also
-US-only, but as US-cycle indicators (labor market, bank lending) that's a
-smaller stretch than for a price index. A handful of items on the original
-candidate list (freight rates/Baltic Exchange, container throughput, IATA
-airline data, Google/Apple Mobility, Google Trends, hospitalization data,
-Bloomberg's Financial Conditions Index, restaurant/card-spend proxies, IMF
-BOP capital-flow data) were **not implemented** — mostly discontinued free
-feeds or concepts with no clean Haver series identified.
-
-If a Haver mnemonic is ever retired/renamed, or the CPB scraper breaks
-(their workbook layout can change release to release), each fetcher fails
-gracefully and drops its column (with a printed warning) rather than
-crashing the rest of the pipeline, so a single broken source degrades the
-panel rather than blocking it. Run `python3 py/01_build_panel_real.py
---inspect-cpb` to dump the CPB workbook's sheet names and a preview of each
-if you need to adjust `parse_cpb_trade_and_ip()`.
-
-### Haver API key (required)
-
-`py/haver_client.py` calls Haver Analytics' HaverView REST API
-(`https://api.haverview.com`) directly — a standalone client, not the MCP
-Haver tools (which only exist inside a live Claude Code session). It reads
-`HAVER_API_KEY` from the environment, loaded from a `.env` file in the repo
-root (git-ignored — never commit a key):
-
-```
-echo "HAVER_API_KEY=your_key_here" > .env
+.venv/bin/python py/01_build_panel_real.py       # networked data refresh
+.venv/bin/python py/01b_build_asof_store.py      # explicit release-gated store
+.venv/bin/python py/02_estimate_static_pca.py    # benchmark
+.venv/bin/python py/03_estimate_ml.py            # research candidate
+.venv/bin/python py/04_backtest.py                # matched-origin evaluation
+.venv/bin/python py/06_estimate_dynamic_factor.py
+.venv/bin/python py/05_export.py
+.venv/bin/python py/09_build_regional_data.py    # regional benchmark/comparison
+.venv/bin/python py/10_backtest_regional.py      # matched-origin regional gate
+.venv/bin/python py/11_build_regional_activity_panel.py
+.venv/bin/python py/12_backtest_regional_activity.py
+.venv/bin/python py/14_build_regional_vintage_targets.py
+.venv/bin/python py/15_build_residual_vintage_proxies.py
+.venv/bin/python py/16_build_regional_financial_panel.py
+.venv/bin/python py/17_backtest_regional_financial.py
+.venv/bin/python py/20_build_regional_credit_market_panel.py
+.venv/bin/python py/21_backtest_regional_credit_market.py
+.venv/bin/python py/19_build_country_indicator_extension.py
+.venv/bin/python py/18_build_country_drilldowns.py
+.venv/bin/python py/13_update_regional_shadow.py
+.venv/bin/python py/22_build_provider_attestation.py
+.venv/bin/python py/08_build_dashboard.py --pdf
+.venv/bin/python py/07_build_manifest.py
+.venv/bin/python -m pytest -q tests
 ```
 
-Without it, every fetcher in `01_build_panel_real.py` immediately falls back
-to its free-source equivalent (FRED/yfinance/CPB/OECD/IMF) — the pipeline
-still runs, just on the lower-quality proxies documented in the table above.
+Set `NOWCAST_INFORMATION_DATE=YYYY-MM-DD` when regenerating a historical or
+frozen operational run. The networked refresh requires `HAVER_API_KEY`; fallback
+credentials may be supplied through `.env` as documented in `py/haver_client.py`.
 
-### FRED API key (optional, fallback only)
+## Information-set and target rules
 
-`fetch_fred_series()` is now only reached when a Haver call fails. It
-defaults to scraping the same unauthenticated CSV endpoint the interactive
-FRED chart uses (`fredgraph.csv`), which has proven prone to aggressive rate
-limiting and timeouts. Get a free key at
-https://fred.stlouisfed.org/docs/api/api_key.html, then:
+- Every observation carries reference, release, and vintage dates plus source,
+  unit, seasonal-adjustment, transformation, status, and vintage quality.
+- As-of queries enforce `release_date <= information_date` and select only the
+  latest vintage available by that date.
+- Missing observations remain missing. There is no blanket linear or centered
+  interpolation.
+- The production GDP target must be quarterly, seasonally adjusted, real,
+  world, and PPP-weighted. If Haver and the explicit IMF quarterly series are
+  unavailable, the refresh fails. Annual World Bank growth is context only.
+- Concept-changing substitutes have separate series/model identities; CLI is
+  not silently called PMI and EM equity returns are not silently called spreads.
 
-```
-export FRED_API_KEY=your_key_here
-```
+## Evaluation and governance
 
-to make any fallback FRED call use the official authenticated
-`api.stlouisfed.org/fred/series/observations` endpoint instead.
+The evaluation reconstructs monthly origins from six months before each target
+quarter through the pre-release period. It reports forecast, partial-nowcast,
+complete-nowcast, and later-vintage backcast cohorts separately, with expanding
+mean, trailing mean, AR(1), and PMI/IP bridge benchmarks.
 
-## Model comparison: DFM baseline vs. elastic-net/factor-ML challenger
+First-release GDP is the primary scoring target. Because it is not loaded yet,
+the checked-in report is explicitly a latest-revised sensitivity exercise. It
+may name a research display model but cannot name a qualifying champion.
+Promotion also requires a frozen eight-quarter prospective shadow test,
+beginning with the first unreleased quarter at the methodology freeze.
 
-`02_estimate_dfm.py` is the baseline (a 3-factor DFM — an earlier
-unregularized attempt at this overfit and was reverted to single-factor,
-but ridge-regularizing the bridge regression across K=3 factors instead
-(`model_lib.DFM_RIDGE_LAMBDA`) beats single-factor on calm RMSE, stressed
-RMSE, *and* overall RMSE simultaneously, measured via `04_backtest.py` —
-not just a calm/stressed tradeoff, which is what ridge-regularizing a
-single factor alone produces instead; see `model_lib.py`'s module-level
-comment for the full sweep). The DFM still fits a scalar AR(1) + Kalman
-filter/smoother on the first factor, but only as a diagnostic — wiring the
-smoothed factor(s) into the bridge regression itself (the Doz-Giannone-
-Reichlin two-step estimator's actual design) was tried and reverted after
-an ablation against the real backtest moved overall RMSE by nothing and
-calm RMSE by noise-level amounts either way; see `fit_dfm`'s docstring for
-the numbers. Both models anchor their trend/level to a trailing
-20-quarter window rather than a full-sample intercept, so an unrepresentative
-early period like 2005-2007's pre-GFC boom can't permanently bias the
-forecast under an expanding backtest window — see `model_lib.py`'s
-module-level comments for the numbers behind both changes.
-`03_estimate_ml.py` is a challenger: the quarterly-averaged, standardized
-indicator panel plus its top PCA factors, fed into `ElasticNetCV` (shrinkage/
-selection via time-series cross-validation). The regularization strength
-itself is picked by the "1-SE rule" (largest alpha within one standard error
-of the CV-optimal one), not the raw CV-minimizing alpha — measured directly
-via `04_backtest.py`, this cut calm-regime RMSE by ~27% and nearly
-eliminated a -0.27 lag-1 autocorrelation in the walk-forward errors, at the
-cost of a much sparser, more conservative model (most indicators now get
-exactly zero weight — see `model_lib.py`'s module-level comment for the
-full numbers). Its `predict()` also clips its output to the training
-window's own trend +- 8 standard deviations of realized GDP growth — a
-walk-forward-safe plausibility bound (derived only from data the fold has
-already seen) against wild extrapolation on genuinely out-of-distribution
-quarters like 2020Q2; this cut stressed-regime RMSE by ~39% and roughly
-halved the single worst backtest error, with zero effect on ordinary
-predictions (an earlier attempt at the same goal — clipping the *inputs*
-instead — was tried and reverted after making things worse; see
-`model_lib.py`). Both share their core fitting logic via `model_lib.py`
-(`fit_dfm` / `fit_elastic_net`), which is what lets `04_backtest.py` refit
-either model on any training window.
+The current 2008–2026 record was used during earlier model development and can
+never be relabeled as an untouched test. Its frozen checksums and limitations
+are recorded under `archive/prototype_v1/`.
 
-`04_backtest.py` runs a walk-forward comparison: starting from a short
-burn-in period, each subsequent quarter is nowcast by both models using only
-data through the prior quarter, then compared to the realized GDP print.
-Errors are split into **stressed** quarters (GFC: 2008Q3-2009Q2, COVID:
-2020Q1-2020Q3) and **calm** quarters (everything else), with RMSE/MAE
-computed for both. The winner is whichever model minimizes the *worse* of
-its two regime RMSEs — not the pooled average — so a model can't win by
-being fine in the (much larger) set of calm quarters while quietly failing
-in a crisis. Both models' regime numbers are always written to
-`csv/backtest_report.csv`/`json/backtest_summary.json` regardless of which
-one wins, so the tradeoff stays visible. `05_export.py` reads the declared
-winner and exports its decomposition to the dashboard (`decomposition_export.json`).
+## Main artifacts
 
-**Is the winner robust, or an artifact of one particular backtest window?**
-Checked directly rather than left as a vague caveat: elastic-net wins under
-every regime configuration tested against the same 73-quarter backtest —
-full data (worst-regime RMSE 8.41 vs DFM's 13.95), with the 3 COVID
-quarters excluded entirely (2.06 vs 4.87), with the 4 GFC quarters excluded
-entirely (12.63 vs 20.56), and calm-only with both stressed windows
-dropped (1.50 vs 1.57 — the closest margin of the four, but ML still
-ahead). The win isn't being carried by one crisis window.
+- `data/asof.sqlite` (generated, ignored): long-form release-gated observations.
+- `json/series_catalog.json`: versioned provider, metadata, transform, lag, and
+  geographic definitions.
+- `csv/backtest_report.csv` / `json/backtest_summary.json`: matched-origin
+  predictions, benchmarks, errors, intervals, and cohort metrics.
+- `json/model_registry.json`: development/shadow/production states and gates.
+- `json/decomposition_export.json`: versioned dashboard bundle with estimate
+  types, intervals, coverage, information date, and target vintage.
+- `json/dynamic_factor_news.json`: predictive effects of new releases.
+- `json/regional_catalog.json`: regional GDP target definitions, compatibility
+  flags, PPP components, and unresolved source blockers.
+- `csv/regional_gdp_growth.csv` / `csv/regional_ppp_weights.csv`: governed
+  regional target discovery data and exhaustive t-2 PPP weights.
+- `csv/regional_benchmark_forecasts.csv` / `json/regional_model_status.json`:
+  seven target-only regional AR(1) benchmarks and aggregation status.
+- `csv/regional_bottom_up_forecasts.csv` / `csv/regional_comparison.csv`:
+  PPP-aggregated regional estimates and matched top-down architecture gaps.
+- `csv/regional_indicator_panel.csv` / `csv/regional_cli_bridge_forecasts.csv`:
+  initial monthly regional CLI panel and release-gated bridge forecasts.
+- `csv/regional_cli_bottom_up_forecasts.csv` /
+  `csv/regional_candidate_comparison.csv`: PPP aggregate and side-by-side
+  diagnostic for the unpromoted indicator challenger.
+- `csv/regional_backtest.csv` / `csv/regional_backtest_aggregate.csv` /
+  `json/regional_backtest_summary.json`: post-2020 matched-origin regional and
+  PPP-aggregate CLI-versus-AR(1) errors, bootstrap uncertainty, and promotion
+  decision.
+- `csv/regional_activity_panel.csv` /
+  `json/regional_activity_panel_status.json`: release-aware country CLI,
+  industrial-production, and retail histories with explicit coverage gaps.
+- `csv/regional_activity_backtest*.csv` /
+  `json/regional_activity_backtest_summary.json`: nested shrinkage-candidate
+  evaluation and matched-origin promotion result.
+- `csv/regional_activity_forecasts.csv` /
+  `csv/regional_activity_comparison.csv`: promoted development regional
+  forecasts, PPP contributions, and unchanged top-down comparison.
+- `csv/regional_shadow_forecasts.csv` / `csv/regional_shadow_scores.csv` /
+  `json/regional_shadow_status.json`: append-only prospective forecasts,
+  first-observed scores, and the eight-quarter regional confirmation gate.
+- `json/regional_first_release_snapshot.json` /
+  `json/regional_vintage_catalog.json`: frozen economic-data MCP responses and
+  the provider-series/transform contract for regional first releases.
+- `csv/regional_gdp_first_release.csv` /
+  `csv/regional_activity_backtest_first_release.csv`: true ALFRED releases for
+  the available regional blocks and a no-retuning sensitivity rescore.
+- `json/residual_*_snapshot.json` / `json/residual_vintage_catalog.json`:
+  frozen country GDP/PPP connector responses, classifications, and the 80%–105%
+  residual-block reconciliation gate.
+- `csv/residual_country_gdp_first_release.csv` /
+  `csv/residual_group_first_release_proxies.csv` /
+  `csv/residual_group_backtest_first_release.csv`: country vintages,
+  coverage-audited regional proxies, and their frozen-model sensitivity scores.
+- `json/run_manifest.json`: deterministic inputs, checksums, code/environment,
+  target definition, blockers, and output provenance.
+- `html/dashboard.html` / `pdf/global_gdp_nowcast.pdf`: reproducibly generated
+  research dashboard.
 
-**Splice-point check.** `01_build_panel_real.py` splices two indicators to
-extend their history: PMI (real S&P Global Composite PMI from Haver only
-goes back to 2021, backfilled with a rescaled OECD CLI before that) and
-credit spreads (Bloomberg HY OAS from Haver only goes back to 2012,
-backfilled with FRED's ICE BofA HY OAS before that). Checked both splice
-points for backtest error clustering: the credit splice (2012) shows no
-effect — mean absolute error in the surrounding year is *better* than the
-73-quarter average for both models. The PMI splice (2021) window does show
-elevated error for both models (DFM 2.95 vs 1.88 overall mean-abs-error;
-ML 3.57 vs 1.37), concentrated in the first two quarters after the splice
-date — but that window is also the volatile vaccine-rollout reopening
-period, so this can't be cleanly attributed to the splice discontinuity
-itself versus genuine regime volatility with only 2 quarters of
-splice-adjacent data to go on. No code change from this — noted here as an
-open, unresolved question rather than a fix.
+The regional stage loads seven mutually exclusive target blocks and overlays a
+bottom-up development benchmark on the dashboard's actual and top-down series.
+The dashboard carries that PPP aggregate across the full post-2020 history and
+shows a second stacked history in which each regional GDP growth rate is
+multiplied by its time-varying PPP weight; the stacked bars reconcile to the
+regional aggregate line.
+China uses
+OECD/NBS seasonally adjusted quarterly growth and India uses the current OECD
+series mirrored by FRED. “Other advanced” and “other emerging” are explicit
+PPP-weighted accounting residuals. Because those residual histories and the
+t-2 PPP weights are latest-vintage reconstructions—and the regional models are
+still target-only AR(1)s—the displayed comparison is diagnostic, not a
+production model. A first OECD CLI bridge challenger is also emitted with a
+45-day reconstructed release lag, but is not promoted into the dashboard line
+until matched-origin evaluation shows that it improves on the AR(1) benchmark.
+The initial unshrunk CLI bridge failed its 21-quarter evaluation. The subsequent
+pre-specified shrinkage candidates correct that instability: the selected
+CLI+industrial-production+retail specification lowers aggregate MAE, wins in
+six of seven regions, and passes all five development promotion criteria. It
+therefore supplies the orange forecast segment while the blue top-down nowcast
+remains unchanged. Because selection and scoring use latest-vintage histories,
+prospective confirmation is still required before production use. The current
+regional shadow cohort freezes the first forecast for every target quarter
+shared by the top-down model, selected regional model, and regional AR(1). A
+score is appended only when all seven regional GDP blocks first become
+available; neither the forecast nor that first pipeline-observed actual can be
+rewritten. This is an operational prospective record, but it is not a substitute
+for provider-attested archived first-release GDP vintages. The cohort begins in
+2026 Q3; with eight consecutive targets, its earliest eighth target is 2028 Q2,
+so production validation is explicitly calendar-bound until those releases arrive.
 
-**Ensemble/blend of both models.** Tested directly using the real backtest's
-already-computed out-of-sample predictions (`csv/backtest_report.csv`'s
-`dfm_pred`/`ml_pred` columns), sweeping every weighted blend from pure DFM
-to pure elastic-net: every blend with nonzero DFM weight makes stressed
-RMSE worse than pure elastic-net's 8.41 (e.g. a 50/50 blend: stressed RMSE
-10.74), and the small calm-RMSE gain a blend buys (best case 1.40 vs pure
-ML's 1.50, at roughly 40-50% DFM weight) doesn't offset it under the
-project's own win criterion (minimize the worse of the two regime RMSEs).
-Pure elastic-net dominates every blend tested. No ensemble adopted.
+The economic-data connector now supplies true ALFRED first releases for the
+United States, India, and Japan, plus a separately labeled EA19 proxy for the
+EA20 dashboard block. The frozen regional model is rescored against those
+targets without retuning: it improves on AR(1) for India and Japan, degrades for
+the United States, and improves in the shorter euro-area proxy sample. China
+and both residual blocks still lack a single provider-native regional release;
+the country aggregation below resolves only the advanced-block sensitivity, so
+the pipeline still refuses to construct a mixed-vintage global PPP score.
 
-### Charts
+Country-level ALFRED discovery now covers 19 economies in the OECD residual.
+Their combined World Bank PPP values reconcile to roughly 102% of the published
+block—inside the frozen 80%–105% band—and the candidate improves on AR(1) by
+7.4% in that first-release sensitivity. The verified non-OECD emerging set
+covers only about 17.5% and the candidate underperforms AR(1) there by 15.9%.
+Russia is excluded because its true-vintage quarterly series stops in 2021 Q3.
+These country aggregates do not alter the displayed model or its frozen shadow
+forecasts.
 
-Every chart comes in a full-history version and a version zoomed to 2022
-onward (`_2022` suffix) — the full-history stacked-bar charts compress
-15+ years into one plot, so the zoomed versions are usually the more
-readable day-to-day view.
+The next development block, regional financial conditions, has now completed
+its first nested evaluation without changing the selected model. BIS monthly
+central-bank policy rates cover all 14 planned country/area members. A
+sign-flipped three-month policy-rate change, gated with a conservative 45-day
+reconstructed lag, was added to the selected regional specification and scored
+at the same 21 matched origins. It worsens PPP aggregate MAE by 4.0%, improves
+only three of seven geographies, and fails the development gate; the selected
+model and frozen shadow forecasts therefore remain unchanged. The U.S. NFCI is
+verified as a supplemental full financial-conditions index. A separate global
+credit/market challenger using the Moody's Baa spread and VIX is evaluated below;
+these common proxies do not substitute for unavailable local regional indexes.
 
-`validation_fit[_2022].png` is the one chart that compares both models —
-actual GDP growth vs. both the DFM's and the elastic net's fitted/forecast
-lines. Every *decomposition* chart, by contrast, is single-model: a DFM
-decomposition chart shows only DFM drivers and the DFM's own fit; an elastic
-net decomposition chart shows only elastic net drivers — never a line from
-the other model. There are four per model:
+The dashboard also carries 18 development-only constituent-country drilldowns
+for the residual blocks. In addition to Australia, Brazil, Canada, the United
+Kingdom, Indonesia, South Korea, Mexico, Türkiye, and South Africa, the audited
+extension adds Switzerland, Chile, Czechia, Denmark, Hungary, Israel, Norway,
+Poland, and Sweden. Each uses its true ALFRED initial-release quarterly GDP
+target and only the provider-native CLI, production, and retail series available
+for that country. Matched-origin histories, current forecasts, exact predictive
+attributions, and source details appear in the existing country/region selector.
+Thirteen of 18 country candidates beat their AR(1) benchmark in the development
+sample and are explicitly labeled as passing the development benchmark. Australia,
+Switzerland, Chile, Denmark, and Sweden remain visible as benchmark-only models;
+their AR(1) comparators are retained. Colombia is excluded for insufficient pre-2021 GDP history, Iceland for
+stale activity inputs, and Costa Rica and New Zealand for unavailable compatible
+OECD activity series. These models are explanatory drilldowns and never enter
+the regional PPP aggregate or the frozen prospective cohort.
 
-- `decomposition_dfm[_2022].png` / `decomposition_elastic_net[_2022].png` —
-  every indicator that model uses, individually.
-- `decomposition_dfm_bucketed[_2022].png` / `decomposition_elastic_net_bucketed[_2022].png` —
-  the same decomposition with indicators grouped into 5 categories (Core
-  Activity, Financial Conditions, Commodities & Tech, GFC Credit Cycle, COVID
-  Stringency) instead of ~17-22 individual bars.
+The economic-data MCP completion audit confirms that FRED/ALFRED is the only
+connected source with true vintages. No compatible quarterly China real-GDP
+series is exposed, and additional Argentina, Saudi Arabia, and Russia candidates
+do not have the pre-2021 seasonally adjusted initial-release history needed for
+the matched-origin design. Verified other-emerging coverage therefore remains
+17.7% of its 2024 PPP block; no mixed-quality seven-region first-release aggregate
+is emitted. These provider constraints are frozen in
+`json/economic_data_mcp_audit.json` and summarized by
+`json/provider_attestation_status.json`.
 
-Color and layout follow the `dataviz` skill (a Kieran-Healy/Tufte-style
-approach): 8 categorical hues in a fixed order, validated for colorblind-safe
-adjacent-pair separation — never hand-picked or reassigned based on what's
-present. Since 17-22 individual indicators is well past what any categorical
-palette can carry distinctly, the **bucketed charts are the validated,
-accessible view** (5 categories, straight from the palette); the detailed
-per-indicator charts shade each indicator within its category's hue family
-(organized by family, but not independently validated the same way). The
-residual bar uses a neutral gray rather than a categorical hue, since it
-isn't a real driver. Chart chrome (off-white surface, hairline recessive
-gridlines, muted axis ink, no top/right border) follows the same skill.
+A second financial challenger now adds two observable market dimensions: the
+Moody's Baa–Treasury spread and VIX. Its 21-origin nested test worsens aggregate
+MAE by 7.4% and wins only two of seven regions, so it fails the gate. The selected
+regional model and prospective shadow cohort remain unchanged.
 
-## Files
+## Publication gate
 
-Organized by type — every script resolves these paths relative to its own
-location (`py/paths.py`), regardless of your current directory:
-
-- `py/01_build_panel_real.py` — pulls real live data (run locally, needs internet)
-- `py/haver_client.py` — standalone Haver Analytics (HaverView REST API) client, the primary data source for `01_build_panel_real.py`
-- `py/02_estimate_dfm.py` — DFM baseline (Kalman filter/smoother, bridge regression, decomposition)
-- `py/03_estimate_ml.py` — elastic-net/factor-ML challenger
-- `py/04_backtest.py` — rolling out-of-sample comparison + winner selection
-- `py/05_export.py` — charts + JSON export for the React dashboard, all for the winning model (plus dual-model chart variants)
-- `py/model_lib.py` — shared `fit_dfm()`/`fit_elastic_net()`/`forecast_quarters()` used by all three modeling scripts above
-- `py/paths.py` — shared `CSV`/`JSON`/`PNG`/`TXT` folder constants
-- `tests/test_model_lib.py` / `tests/conftest.py` — regression tests for `model_lib.py` against a small synthetic fixture (`pytest tests/`, see "Running tests" above)
-- `jsx/global_gdp_nowcast_dfm.jsx` — React/Recharts dashboard; renders whichever indicator keys are in the loaded export
-- `csv/panel_monthly.csv` — monthly indicator panel
-- `csv/gdp_quarterly.csv` — quarterly GDP growth target
-- `csv/quarterly_decomposition.csv` / `csv/quarterly_decomposition_ml.csv` — full decomposition history (plus 4 forecast quarters), DFM / elastic-net respectively
-- `csv/backtest_report.csv` — per-quarter out-of-sample errors, both models
-- `json/backtest_summary.json` — calm/stressed/overall RMSE & MAE per model, plus the declared winner
-- `json/decomposition_export.json` — last 48 quarters (including forecast quarters) of the winning model's decomposition, feeds the React chart
-- `png/validation_fit[_2022].png` — actual GDP growth vs. both models' fitted/forecast values (the one cross-model chart)
-- `png/decomposition_dfm[_2022].png` / `png/decomposition_elastic_net[_2022].png` — per-model stacked-bar decomposition, every indicator
-- `png/decomposition_dfm_bucketed[_2022].png` / `png/decomposition_elastic_net_bucketed[_2022].png` — same, indicators grouped into 5 categories
-- `txt/model_params.txt` / `txt/model_params_ml.txt` — estimated parameters for the DFM / elastic-net model respectively
+Publication remains blocked until as-of integrity and target provenance pass,
+the candidate beats the best matched-origin naive benchmark with paired block-
+bootstrap uncertainty, interval coverage is reported, eight frozen prospective
+first releases are complete, and all source-composition and reproducibility
+checks pass. Until then all user-facing output says “research candidate.”

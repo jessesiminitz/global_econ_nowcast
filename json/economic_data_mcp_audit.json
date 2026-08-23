@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "audit_date": "2026-08-22",
+  "connector": "economic_data_mcp_v0.1.0",
+  "provider_capability": {
+    "true_vintage_provider": "fred",
+    "true_vintage_interface": "ALFRED initial_release",
+    "other_providers_support_true_vintages": false
+  },
+  "china_quarterly_gdp": {
+    "status": "unavailable",
+    "fred_searches": [
+      {
+        "query": "China real GDP quarterly seasonally adjusted",
+        "result_count": 0
+      },
+      {
+        "query": "China real gross domestic product quarterly growth",
+        "result_count": 0
+      }
+    ],
+    "conclusion": "No compatible quarterly China real-GDP series is exposed by the only true-vintage provider."
+  },
+  "other_emerging_candidates": {
+    "ARG": {
+      "series_id": "NGDPRSAXDCARQ",
+      "seasonal_adjustment": "SA",
+      "initial_release_observations": 21,
+      "first_initial_release_quarter": "2021-01-01",
+      "eligible": false,
+      "reason": "No pre-2021 initial-release history for the matched-origin design."
+    },
+    "SAU": {
+      "series_id": "NGDPRSAXDCSAQ",
+      "seasonal_adjustment": "SA",
+      "initial_release_observations": 20,
+      "first_initial_release_quarter": "2021-04-01",
+      "eligible": false,
+      "reason": "No pre-2021 initial-release history and multiple level rebasing breaks."
+    },
+    "RUS": {
+      "series_id": "NGDPRNSAXDCRUQ",
+      "seasonal_adjustment": "NSA",
+      "initial_release_observations": 23,
+      "first_initial_release_quarter": "2020-07-01",
+      "eligible": false,
+      "reason": "Non-seasonally-adjusted levels, long publication gaps, and insufficient pre-2021 history."
+    }
+  },
+  "catalog_search_gaps": [
+    "Thailand",
+    "Malaysia",
+    "Philippines",
+    "Vietnam",
+    "Egypt",
+    "Pakistan",
+    "Nigeria",
+    "Iran",
+    "Bangladesh",
+    "United Arab Emirates"
+  ],
+  "coverage_conclusion": {
+    "other_emerging_ppp_coverage_ratio_2024": 0.176566,
+    "required_ratio": 0.8,
+    "threshold_reachable_with_verified_true_vintages": false,
+    "model_action": "Do not emit a seven-region first-release PPP aggregate."
+  }
+}

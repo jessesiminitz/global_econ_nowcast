@@ -1,23 +1,260 @@
 {
-  "winner": "elastic_net",
-  "dfm": {
-    "calm_rmse": 1.4548604737227484,
-    "calm_mae": 1.0036872761764706,
-    "n_calm": 66,
-    "stressed_rmse": 12.394915977282707,
-    "stressed_mae": 9.187928396386651,
-    "n_stressed": 7,
-    "overall_rmse": 4.079911442188485,
-    "overall_mae": 1.7884775205801868
+  "best_naive_benchmark": "activity_bridge",
+  "evaluated_target": "latest_revised_sensitivity",
+  "evidence_status": "development_only",
+  "first_release_available": false,
+  "model_summaries": {
+    "activity_bridge": {
+      "by_estimate_type": {
+        "forecast": {
+          "bias": 0.18649101552931258,
+          "directional_accuracy": 0.946949602122016,
+          "mae": 2.330077446167371,
+          "median_absolute_error": 0.5532288180734084,
+          "n": 377,
+          "rmse": 6.912216954721807
+        },
+        "nowcast_complete": {
+          "bias": -0.14124536006676097,
+          "directional_accuracy": 1.0,
+          "mae": 1.212102365366717,
+          "median_absolute_error": 0.662904657916791,
+          "n": 77,
+          "rmse": 2.21707120680614
+        },
+        "nowcast_partial": {
+          "bias": 0.14568511176433457,
+          "directional_accuracy": 0.9689119170984456,
+          "mae": 1.8824593780849028,
+          "median_absolute_error": 0.6305242020845236,
+          "n": 193,
+          "rmse": 6.227577324816139
+        }
+      },
+      "overall": {
+        "bias": 0.13531444621317903,
+        "directional_accuracy": 0.9598145285935085,
+        "mae": 2.063501915469431,
+        "median_absolute_error": 0.5738242403840439,
+        "n": 647,
+        "rmse": 6.32408330639169
+      },
+      "primary_equal_bucket_rmse": 5.118955162114696
+    },
+    "ar1": {
+      "by_estimate_type": {
+        "forecast": {
+          "bias": 0.32732801601335504,
+          "directional_accuracy": 0.9363395225464191,
+          "mae": 2.520825286225936,
+          "median_absolute_error": 0.583918922876443,
+          "n": 377,
+          "rmse": 7.175545768250944
+        },
+        "nowcast_complete": {
+          "bias": 0.6854049877061695,
+          "directional_accuracy": 0.948051948051948,
+          "mae": 2.177815353752144,
+          "median_absolute_error": 0.6115520615464307,
+          "n": 77,
+          "rmse": 7.55184058780694
+        },
+        "nowcast_partial": {
+          "bias": 0.5185331188684578,
+          "directional_accuracy": 0.9481865284974094,
+          "mae": 2.3308377982323667,
+          "median_absolute_error": 0.5264862676429249,
+          "n": 193,
+          "rmse": 7.949783284476998
+        }
+      },
+      "overall": {
+        "bias": 0.426979502367886,
+        "directional_accuracy": 0.9412673879443586,
+        "mae": 2.4233301548762594,
+        "median_absolute_error": 0.5782671809059674,
+        "n": 647,
+        "rmse": 7.459307288767417
+      },
+      "primary_equal_bucket_rmse": 7.55905654684496
+    },
+    "elastic_net": {
+      "by_estimate_type": {
+        "forecast": {
+          "bias": 0.6588700914364453,
+          "directional_accuracy": 0.9336870026525199,
+          "mae": 3.0489772613802884,
+          "median_absolute_error": 0.5756788718582264,
+          "n": 377,
+          "rmse": 9.35651399690099
+        },
+        "nowcast_complete": {
+          "bias": 0.17300766102807763,
+          "directional_accuracy": 0.987012987012987,
+          "mae": 1.4561520518945492,
+          "median_absolute_error": 0.5971385920288848,
+          "n": 77,
+          "rmse": 3.2711842520328913
+        },
+        "nowcast_partial": {
+          "bias": 0.6663572237747132,
+          "directional_accuracy": 0.9585492227979274,
+          "mae": 2.3041009757547966,
+          "median_absolute_error": 0.5910472569337193,
+          "n": 193,
+          "rmse": 8.017145472744248
+        }
+      },
+      "overall": {
+        "bias": 0.6032806160111613,
+        "coverage_80": 0.6738794435857806,
+        "coverage_95": 0.8454404945904173,
+        "directional_accuracy": 0.9474497681607419,
+        "mae": 2.637217347537751,
+        "median_absolute_error": 0.5863666907915355,
+        "n": 647,
+        "rmse": 8.4532694216323
+      },
+      "primary_equal_bucket_rmse": 6.881614573892709
+    },
+    "expanding_mean": {
+      "by_estimate_type": {
+        "forecast": {
+          "bias": -0.17173641720458702,
+          "directional_accuracy": 0.9681697612732095,
+          "mae": 2.015919473766638,
+          "median_absolute_error": 0.5193907120895696,
+          "n": 377,
+          "rmse": 5.988091851848437
+        },
+        "nowcast_complete": {
+          "bias": -0.02346719343199232,
+          "directional_accuracy": 0.974025974025974,
+          "mae": 1.8974167717623147,
+          "median_absolute_error": 0.5381685606938778,
+          "n": 77,
+          "rmse": 5.504843416249509
+        },
+        "nowcast_partial": {
+          "bias": -0.12204477189641176,
+          "directional_accuracy": 0.9689119170984456,
+          "mae": 2.0028190251543236,
+          "median_absolute_error": 0.525074494900506,
+          "n": 193,
+          "rmse": 5.948889240529588
+        }
+      },
+      "overall": {
+        "bias": -0.13926776531128315,
+        "directional_accuracy": 0.9690880989180835,
+        "mae": 1.9979085083315384,
+        "median_absolute_error": 0.525074494900506,
+        "n": 647,
+        "rmse": 5.920867510610112
+      },
+      "primary_equal_bucket_rmse": 5.813941502875845
+    },
+    "static_pca": {
+      "by_estimate_type": {
+        "forecast": {
+          "bias": 0.033190636661395954,
+          "directional_accuracy": 0.9416445623342176,
+          "mae": 3.007811771379925,
+          "median_absolute_error": 0.6383740460241492,
+          "n": 377,
+          "rmse": 8.893863917965858
+        },
+        "nowcast_complete": {
+          "bias": -0.6289001893824298,
+          "directional_accuracy": 0.987012987012987,
+          "mae": 1.5607278028141647,
+          "median_absolute_error": 0.8609326558950823,
+          "n": 77,
+          "rmse": 2.9389289018648737
+        },
+        "nowcast_partial": {
+          "bias": -0.09584676375254939,
+          "directional_accuracy": 0.9585492227979274,
+          "mae": 2.3968547768421664,
+          "median_absolute_error": 0.7918246830388629,
+          "n": 193,
+          "rmse": 7.661610617861939
+        }
+      },
+      "overall": {
+        "bias": -0.08409717150748507,
+        "coverage_80": 0.7387944358578052,
+        "coverage_95": 0.8918083462132921,
+        "directional_accuracy": 0.9520865533230294,
+        "mae": 2.653344745838424,
+        "median_absolute_error": 0.7183377306238037,
+        "n": 647,
+        "rmse": 8.03924235855137
+      },
+      "primary_equal_bucket_rmse": 6.498134479230889
+    },
+    "trailing_mean": {
+      "by_estimate_type": {
+        "forecast": {
+          "bias": 0.042173822126170005,
+          "directional_accuracy": 0.9681697612732095,
+          "mae": 2.140658269943005,
+          "median_absolute_error": 0.7490760390822535,
+          "n": 377,
+          "rmse": 6.042967637909139
+        },
+        "nowcast_complete": {
+          "bias": 0.17307906941728854,
+          "directional_accuracy": 0.974025974025974,
+          "mae": 1.965966924120719,
+          "median_absolute_error": 0.709701220155988,
+          "n": 77,
+          "rmse": 5.61230196669066
+        },
+        "nowcast_partial": {
+          "bias": 0.0771646189212289,
+          "directional_accuracy": 0.9689119170984456,
+          "mae": 2.0853461280611727,
+          "median_absolute_error": 0.7124267760313439,
+          "n": 193,
+          "rmse": 6.055920470388396
+        }
+      },
+      "overall": {
+        "bias": 0.06819071211513836,
+        "directional_accuracy": 0.9690880989180835,
+        "mae": 2.1033685064012593,
+        "median_absolute_error": 0.7227900201686639,
+        "n": 647,
+        "rmse": 5.997235043844173
+      },
+      "primary_equal_bucket_rmse": 5.903730024996065
+    }
   },
-  "elastic_net": {
-    "calm_rmse": 1.645948620252788,
-    "calm_mae": 0.9787261164327644,
-    "n_calm": 66,
-    "stressed_rmse": 8.052091497879662,
-    "stressed_mae": 5.474161304895732,
-    "n_stressed": 7,
-    "overall_rmse": 2.9438976475502243,
-    "overall_mae": 1.409795244093597
-  }
+  "notes": [
+    "Historical model choices contaminated the record; this is development evidence.",
+    "No production winner is permitted without archived first-release targets and the prospective gate."
+  ],
+  "paired_block_bootstrap": {
+    "elastic_net": {
+      "draws": 1000,
+      "lower_95": 1.018866590859603,
+      "upper_95": 75.36604908137545,
+      "winner_frequency": 0.0
+    },
+    "static_pca": {
+      "draws": 1000,
+      "lower_95": 1.7010422686843094,
+      "upper_95": 55.73901280013311,
+      "winner_frequency": 0.0
+    }
+  },
+  "primary_target": "first_release",
+  "qualifying_champion": null,
+  "research_candidate": "static_pca_bridge_v1",
+  "run_id": "hybrid-asof-development-v2",
+  "schema_version": "2.0",
+  "stress_results_role": "secondary_diagnostic_only",
+  "vintage_quality": "release_lag_reconstruction",
+  "winner": null
 }

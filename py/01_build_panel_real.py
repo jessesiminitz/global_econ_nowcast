@@ -19,7 +19,8 @@ import pandas as pd
 import requests
 
 import haver_client
-from paths import CSV
+from data_contracts import validate_target
+from paths import CSV, JSON
 
 warnings.filterwarnings("ignore")
 
@@ -36,7 +37,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit
 # py/haver_client.py / HAVER_API_KEY) for every indicator below.
 FRED_API_KEY = os.environ.get("FRED_API_KEY")
 
-# Indicators set aside for a "global-only" panel run — each is a US-only
+# Indicators set aside for a geographically broader panel run — each is a US-only
 # series (or a US-sourced index standing in for a global one) rather than a
 # genuine multi-country aggregate. Fetchers stay fully defined below; this
 # set just stops main() from calling them and including them in the panel.
@@ -124,6 +125,7 @@ def fetch_financial_conditions() -> pd.Series:
     NFCI is weekly, positive = TIGHT, negative = LOOSE.
     Haver (NFCIM1@BCI) first, FRED/^VIX fallback.
     """
+    output_name = "fin"
     try:
         nfci = fetch_haver("BCI", "NFCIM1")
     except Exception as e:
@@ -140,10 +142,11 @@ def fetch_financial_conditions() -> pd.Series:
                 nfci = df_yf["Close"]
             if isinstance(nfci, pd.DataFrame):
                 nfci = nfci.iloc[:, 0]
+            output_name = "vix_financial_conditions_proxy"
 
     monthly = nfci.resample("MS").mean()
     score = -monthly / monthly.std() * 1.0  # sign-flipped z-score
-    return score.rename("fin")
+    return score.rename(output_name)
 
 
 def fetch_copper() -> pd.Series:
@@ -401,7 +404,7 @@ def fetch_em_spread() -> pd.Series:
             px = px.iloc[:, 0]
         monthly = px.resample("MS").last()
         yoy = monthly.pct_change(12) * 100
-        return yoy.rename("em_spread")
+        return yoy.rename("em_equity_proxy")
 
 
 def fetch_housing() -> pd.Series:
@@ -684,7 +687,7 @@ def fetch_pmi_proxy() -> pd.Series:
     s = s[s.index.notna()].dropna().sort_index()
 
     rescaled = 50 + (s - 100) * 2.5
-    return rescaled.resample("MS").mean().rename("pmi")
+    return rescaled.resample("MS").mean().rename("pmi_cli_proxy")
 
 
 def fetch_pmi() -> pd.Series:
@@ -692,34 +695,13 @@ def fetch_pmi() -> pd.Series:
     (Haver SGBLVPTG@INTSRVYS), used directly at its natural 50+=expansion
     scale (no rescaling needed, unlike the OECD CLI substitute below).
 
-    Haver's real PMI only has history back to 2021 — spliced with the OECD
-    Composite Leading Indicator (rescaled to a PMI-like range) for
-    everything before that, so the panel doesn't lose 2005-2021 history.
-    This is the single largest-weighted indicator in the DFM, so dropping
-    it (rather than splicing) would be a real regression, not just a
-    quality tradeoff. The rescaled OECD CLI and the real PMI are different
-    concepts at different scales, so there's a methodology discontinuity at
-    the splice point — accepted tradeoff to keep the column's full history.
+    PMI and the OECD CLI are intentionally fetched as separate series. They
+    are different concepts and must never be silently spliced under one name.
     """
     try:
         haver_pmi = fetch_haver("INTSRVYS", "SGBLVPTG").resample("MS").mean()
     except Exception as e:
-        print(f"  [fallback] Haver Global Composite PMI download failed ({e}), falling back to OECD CLI substitute...")
-        return fetch_pmi_proxy()
-
-    haver_start = haver_pmi.index.min()
-    try:
-        proxy = fetch_pmi_proxy()
-    except Exception as e:
-        print(f"  [warn] OECD CLI PMI proxy fetch failed ({e}) — using real PMI alone "
-              f"(history starts {haver_start.date()}, no pre-2021 splice).")
-        return haver_pmi.rename("pmi")
-
-    if proxy.index.min() < haver_start:
-        print(f"  Splicing PMI: OECD CLI substitute before {haver_start.date()}, "
-              f"real S&P Global Composite PMI (Haver) from {haver_start.date()} onward.")
-        combined = pd.concat([proxy[proxy.index < haver_start], haver_pmi]).sort_index()
-        return combined.rename("pmi")
+        raise RuntimeError(f"Haver Global Composite PMI unavailable: {e}") from e
     return haver_pmi.rename("pmi")
 
 
@@ -811,40 +793,36 @@ def fetch_imf_quarterly_gdp() -> pd.Series:
 
     def restrict_to_pop_pch(frame: pd.DataFrame) -> pd.DataFrame:
         if not transformation_cols:
-            return frame
+            raise RuntimeError("IMF target response lacks TYPE_OF_TRANSFORMATION; POP_PCH cannot be verified.")
         is_pop_pch = pd.Series(False, index=frame.index)
         for c in transformation_cols:
             is_pop_pch |= frame[c].astype(str).str.contains("POP_PCH", case=False, na=False)
-        return frame[is_pop_pch] if is_pop_pch.any() else frame
+        if not is_pop_pch.any():
+            raise RuntimeError("IMF target response lacks explicit POP_PCH observations.")
+        return frame[is_pop_pch]
 
     indicator_text = world_df[indicator_cols[0]].astype(str)
     indicator_code = indicator_text.str.split(":", n=1).str[0].str.strip()
     if "B1GQ_S1_Q" in indicator_code.values:
         world_df = restrict_to_pop_pch(world_df[indicator_code == "B1GQ_S1_Q"])
     else:
-        # (per-row scoring: the previous version aggregated indicator_text
-        # into a single joined string before scoring, which both discarded
-        # any per-row distinction and doesn't support .map() on a plain str)
-        scores = indicator_text.map(indicator_score)
-        best = scores.max()
-        if best <= 0:
-            raise RuntimeError("Could not identify a real/SA/QoQ GDP growth indicator row in QGDP_WCA.")
-        world_df = restrict_to_pop_pch(world_df[scores == best])
+        raise RuntimeError(
+            "Required IMF indicator code B1GQ_S1_Q is absent; refusing heuristic "
+            "target selection because it could change the economic estimand."
+        )
 
     quarters = world_df[time_col].map(_parse_sdmx_quarter)
     values = pd.to_numeric(world_df[val_col], errors="coerce")
     s = pd.Series(values.values, index=quarters.values)
     s = s[s.index.notna()].dropna().sort_index()
-    s = s[~s.index.duplicated(keep="last")]
+    if s.index.duplicated().any():
+        raise RuntimeError("Explicit IMF target selection is not unique by quarter.")
 
     if s.empty:
         raise RuntimeError("QGDP_WCA query returned no usable World GDP growth observations.")
 
-    # If IMF returns a level/index series instead of YOY or QoQ growth,
-    # convert it to quarter-on-quarter growth before annualizing.
-    if (s.abs() > 50).all():
-        s = s.pct_change() * 100
-        s = s.dropna()
+    if (s.abs() > 50).any():
+        raise RuntimeError("IMF POP_PCH target contains implausible quarterly growth values.")
 
     # QGDP_WCA publishes non-annualized quarter-on-quarter growth; compound
     # to an annualized rate to match the gdp_growth_saar convention used
@@ -854,7 +832,7 @@ def fetch_imf_quarterly_gdp() -> pd.Series:
 
 
 # =========================================================================
-# 4b. World Bank — world real GDP growth (annual) — fallback for the above
+# 4b. World Bank — annual context only; prohibited as a quarterly target
 # =========================================================================
 def fetch_world_bank_annual_gdp_growth() -> pd.Series:
     url = "https://api.worldbank.org/v2/country/WLD/indicator/NY.GDP.MKTP.KD.ZG"
@@ -867,36 +845,49 @@ def fetch_world_bank_annual_gdp_growth() -> pd.Series:
     return s.rename("world_gdp_growth_annual")
 
 
-def get_quarterly_gdp_target(annual_gdp: pd.Series) -> pd.Series:
-    monthly = annual_gdp.resample("MS").ffill()
-    idx = pd.date_range(monthly.index.min(), monthly.index.max() + pd.DateOffset(months=11), freq="MS")
-    monthly = monthly.reindex(idx).ffill()
-    smoothed = monthly.rolling(6, center=True, min_periods=1).mean()
-    return smoothed.resample("QS").mean().rename("gdp_growth_saar")
-
-
 def fetch_gdp_target() -> pd.Series:
     """World[incl US] Real GDP, PPP-weighted (Haver S001XGPP@G10) —
     genuinely quarterly, seasonally adjusted, real, global (not just OECD)
     GDP index. Converted to quarter-on-quarter annualized growth the same
-    way fetch_imf_quarterly_gdp() does. Falls back to the IMF SDMX
-    QGDP_WCA fetch, then World Bank annual GDP (interpolated to quarterly),
-    if Haver is unreachable — that ~150-line fallback chain is kept as-is
-    rather than deleted, since it's tested and working."""
+    way fetch_imf_quarterly_gdp() does. IMF's explicit quarterly series is the
+    only production fallback. Annual World Bank growth is context, never a
+    substitute for the quarterly target."""
     try:
         level = fetch_haver("G10", "S001XGPP")
         quarterly = level.resample("QS").mean()
         qoq = quarterly.pct_change()
         saar = ((1 + qoq) ** 4 - 1) * 100
-        return saar.dropna().rename("gdp_growth_saar")
+        out = saar.dropna().rename("gdp_growth_saar")
+        out.attrs.update({
+            "source": "Haver",
+            "series_id": "S001XGPP@G10",
+            "frequency": "Q",
+            "unit": "annualized_qoq_growth_percent",
+            "seasonal_adjustment": "SAAR",
+            "concept": "real world PPP-weighted quarterly GDP growth",
+            "construction": "compounded_from_quarterly_sa_level",
+        })
+        return out
     except Exception as e:
         print(f"  [fallback] Haver world GDP download failed ({e}), falling back to IMF quarterly GDP (QGDP_WCA)...")
         try:
-            return fetch_imf_quarterly_gdp()
+            out = fetch_imf_quarterly_gdp()
+            out.attrs.update({
+                "source": "IMF",
+                "series_id": "W00.B1GQ_S1_Q.POP_PCH@QGDP_WCA",
+                "frequency": "Q",
+                "unit": "annualized_qoq_growth_percent",
+                "seasonal_adjustment": "SAAR",
+                "concept": "real world PPP-weighted quarterly GDP growth",
+                "construction": "compounded_from_explicit_POP_PCH",
+            })
+            return out
         except Exception as e2:
-            print(f"  [fallback] IMF quarterly GDP fetch failed ({e2}), falling back to World Bank annual GDP (interpolated to quarterly)...")
-            gdp_annual = fetch_world_bank_annual_gdp_growth()
-            return get_quarterly_gdp_target(gdp_annual)
+            raise RuntimeError(
+                "Validated quarterly world GDP target unavailable. Production refresh "
+                "fails closed; annual World Bank growth cannot replace quarterly GDP. "
+                f"Haver error: {e}; IMF error: {e2}"
+            ) from e2
 
 
 # =========================================================================
@@ -941,11 +932,25 @@ def main():
         print("No FRED_API_KEY set — fallback FRED calls (if triggered) use the "
               "unauthenticated fredgraph.csv scrape, more prone to rate limiting/timeouts.")
 
+    def try_fetch(label, fn):
+        print(f"Fetching {label}...")
+        try:
+            return fn()
+        except Exception as e:
+            print(f"  [skip] {label} fetch failed ({e}), dropping from the panel.")
+            return None
+
+    def try_fetch_unless_excluded(name, label, fn):
+        if name in EXCLUDED_INDICATORS:
+            print(f"Skipping {label} — set aside for this geographically broader run.")
+            return None
+        return try_fetch(label, fn)
+
     print("Fetching Brent crude...")
     oil = fetch_oil_shock()
 
     if "fin" in EXCLUDED_INDICATORS:
-        print("Skipping financial conditions (NFCI) — set aside for this global-only run.")
+        print("Skipping financial conditions (NFCI) — set aside for this geographically broader run.")
         fin = None
     else:
         print("Fetching financial conditions...")
@@ -954,8 +959,8 @@ def main():
     print("Fetching world trade + industrial production...")
     trade, ip = fetch_trade_and_ip()
 
-    print("Fetching Global Composite PMI...")
-    pmi = fetch_pmi()
+    pmi = try_fetch("Global Composite PMI", fetch_pmi)
+    pmi_cli_proxy = try_fetch("OECD CLI (separate leading-indicator proxy)", fetch_pmi_proxy)
 
     print("Fetching AI/tech capex proxy (semiconductor index)...")
     ai = fetch_ai_tech_proxy()
@@ -972,20 +977,6 @@ def main():
     print("Fetching high-yield credit spread...")
     credit = fetch_credit_spread()
 
-    def try_fetch(label, fn):
-        print(f"Fetching {label}...")
-        try:
-            return fn()
-        except Exception as e:
-            print(f"  [skip] {label} fetch failed ({e}), dropping from the panel.")
-            return None
-
-    def try_fetch_unless_excluded(name, label, fn):
-        if name in EXCLUDED_INDICATORS:
-            print(f"Skipping {label} — set aside for this global-only run.")
-            return None
-        return try_fetch(label, fn)
-
     vix = try_fetch("VIX", fetch_vix)
     equity = try_fetch("equity index (S&P 500)", fetch_equity)
     bank_equity = try_fetch_unless_excluded("bank_equity", "bank equity index (KBW)", fetch_bank_equity)
@@ -1001,9 +992,10 @@ def main():
 
     print("Fetching world real GDP growth (quarterly)...")
     gdp_quarterly = fetch_gdp_target()
+    validate_target(gdp_quarterly, gdp_quarterly.attrs)
 
     series = [
-        pmi, trade, ip, oil, fin, ai, copper, yield_curve, usd, credit,
+        pmi, pmi_cli_proxy, trade, ip, oil, fin, ai, copper, yield_curve, usd, credit,
         vix, equity, bank_equity, lending_standards, em_spread, housing,
         leverage, jobless_claims, retail_sales, consumer_conf, business_conf,
         covid_stringency,
@@ -1042,10 +1034,21 @@ def main():
 
     panel = pd.concat([s for s in series if s is not None], axis=1)
     panel = panel.loc[START_DATE:].resample("MS").mean()
-    panel = panel.interpolate(limit=2)
 
     panel.to_csv(CSV / "panel_monthly.csv")
     gdp_quarterly.to_csv(CSV / "gdp_quarterly.csv")
+    qoq = ((1 + gdp_quarterly / 100) ** 0.25 - 1) * 100
+    level_proxy = (1 + qoq / 100).cumprod() * 100
+    growth_measures = pd.DataFrame({
+        "gdp_growth_qoq": qoq,
+        "gdp_growth_saar": gdp_quarterly,
+        "gdp_growth_yoy": level_proxy.pct_change(4) * 100,
+    })
+    growth_measures.to_csv(CSV / "gdp_growth_measures.csv")
+    with open(JSON / "target_metadata.json", "w") as f:
+        import json
+        json.dump({**gdp_quarterly.attrs, "validated": True}, f, indent=2, sort_keys=True)
+        f.write("\n")
 
     print("\nSaved panel_monthly.csv:")
     print(panel.tail(8))

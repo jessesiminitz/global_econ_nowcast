@@ -1,0 +1,471 @@
+{
+  "aggregation_eligible": true,
+  "aggregation_incompatible_regions": [],
+  "bottom_up_forecast_emitted": true,
+  "bottom_up_forecast_rows": 4,
+  "comparison_rows": 3,
+  "created_at": "2026-08-21T00:00:00+00:00",
+  "data_status": "complete",
+  "information_date": "2026-08-21",
+  "model_id": "regional_ppp_aggregate_v1",
+  "note": "The orange regional forecast segment uses promoted development candidate regional_cli_ip_retail_shrunk_v2; historical values remain observed regional GDP contributions. Latest-vintage targets and reconstructed release lags still prevent production use.",
+  "ppp_weights": {
+    "classification": "OECD membership is a development proxy for advanced economies; residual groups are exhaustive but do not reproduce IMF classifications.",
+    "first_weight_year": 2000,
+    "indicator": "NY.GDP.MKTP.PP.KD",
+    "last_weight_year": 2025,
+    "source": "worldbank",
+    "vintage_quality": "latest_vintage"
+  },
+  "publication_blockers": [
+    "PPP weights and regional GDP histories are latest-vintage reconstructions, not archived vintages",
+    "other-advanced and other-emerging GDP targets are accounting residuals rather than independently observed aggregates",
+    "Provider-attested first releases remain unavailable for China and the two derived residual blocks.",
+    "FRED catalog discovery returned annual growth series only; no compatible quarterly seasonally adjusted real-GDP first-release series was found.",
+    "Other emerging country vintages fail the 80%-105% PPP reconciliation band.",
+    "regional prospective shadow test incomplete: 0/8 complete quarters"
+  ],
+  "regional_ar1_benchmark_rows": 28,
+  "regional_credit_market_challenger": {
+    "comparisons": [
+      {
+        "base_model_mae": 3.0650493920985054,
+        "base_model_rmse": 3.9985364500302416,
+        "challenger_mae": 3.043136424899702,
+        "challenger_mae_win": true,
+        "challenger_rmse": 3.9870350331926923,
+        "observations": 21,
+        "relative_mae_improvement_percent": 0.7149303125520059,
+        "scope": "china"
+      },
+      {
+        "base_model_mae": 2.3555380043470713,
+        "base_model_rmse": 4.3560172101396635,
+        "challenger_mae": 2.3675687782051176,
+        "challenger_mae_win": false,
+        "challenger_rmse": 4.421501421988818,
+        "observations": 21,
+        "relative_mae_improvement_percent": -0.5107442051813166,
+        "scope": "euro_area"
+      },
+      {
+        "base_model_mae": 11.898982005910616,
+        "base_model_rmse": 28.04536054064077,
+        "challenger_mae": 12.081355697216114,
+        "challenger_mae_win": false,
+        "challenger_rmse": 28.50531748027277,
+        "observations": 21,
+        "relative_mae_improvement_percent": -1.5326831422629876,
+        "scope": "india"
+      },
+      {
+        "base_model_mae": 1.8773882719729569,
+        "base_model_rmse": 2.2861560681169983,
+        "challenger_mae": 1.886155421238446,
+        "challenger_mae_win": false,
+        "challenger_rmse": 2.3056189899976993,
+        "observations": 21,
+        "relative_mae_improvement_percent": -0.4669864724506672,
+        "scope": "japan"
+      },
+      {
+        "base_model_mae": 1.8949138074828877,
+        "base_model_rmse": 3.360504118738081,
+        "challenger_mae": 1.9589778716061523,
+        "challenger_mae_win": false,
+        "challenger_rmse": 3.283514326719292,
+        "observations": 21,
+        "relative_mae_improvement_percent": -3.380843174516957,
+        "scope": "other_advanced"
+      },
+      {
+        "base_model_mae": 1.3635424523662976,
+        "base_model_rmse": 1.690091263035041,
+        "challenger_mae": 1.461852315911044,
+        "challenger_mae_win": false,
+        "challenger_rmse": 1.826728723954279,
+        "observations": 21,
+        "relative_mae_improvement_percent": -7.2098865256552145,
+        "scope": "other_emerging"
+      },
+      {
+        "base_model_mae": 1.8750487282996338,
+        "base_model_rmse": 2.3424036495254317,
+        "challenger_mae": 1.8243635239461706,
+        "challenger_mae_win": true,
+        "challenger_rmse": 2.233166222700353,
+        "observations": 21,
+        "relative_mae_improvement_percent": 2.7031406484793825,
+        "scope": "united_states"
+      },
+      {
+        "base_model_mae": 1.5065484093149326,
+        "base_model_rmse": 3.232730728465452,
+        "challenger_mae": 1.6182225166684254,
+        "challenger_mae_win": false,
+        "challenger_rmse": 3.383149939946286,
+        "observations": 21,
+        "relative_mae_improvement_percent": -7.412580084583807,
+        "scope": "ppp_aggregate"
+      }
+    ],
+    "development_gate_passed": false,
+    "frozen_shadow_forecasts_changed": false,
+    "model_id": "regional_cli_ip_retail_credit_market_development_v4",
+    "selected_model_changed": false
+  },
+  "regional_first_release_targets": {
+    "covered_regions": [
+      "euro_area",
+      "india",
+      "japan",
+      "united_states"
+    ],
+    "eligible_for_ppp_aggregate_scoring": false,
+    "exact_match_regions": [
+      "india",
+      "japan",
+      "united_states"
+    ],
+    "first_release_backtest_rows": 72,
+    "observation_count": 193,
+    "proxy_regions": [
+      "euro_area"
+    ],
+    "selection_use": "sensitivity_only_frozen_model_no_retuning",
+    "unavailable_regions": [
+      "china",
+      "other_advanced",
+      "other_emerging"
+    ],
+    "vintage_quality": "true_vintage"
+  },
+  "regional_indicator_candidate": {
+    "aggregate_relative_mae_improvement_percent": -40.646342226490766,
+    "backtest_id": "regional_cli_vs_ar1_matched_origin_v1",
+    "bottom_up_rows": 4,
+    "coverage": {
+      "china": {
+        "last_release_gated_reference_month": "2026-06-01",
+        "member_count": 1,
+        "members": [
+          "CHN"
+        ]
+      },
+      "euro_area": {
+        "last_release_gated_reference_month": "2026-06-01",
+        "member_count": 4,
+        "members": [
+          "DEU",
+          "FRA",
+          "ITA",
+          "ESP"
+        ]
+      },
+      "india": {
+        "last_release_gated_reference_month": "2026-06-01",
+        "member_count": 1,
+        "members": [
+          "IND"
+        ]
+      },
+      "japan": {
+        "last_release_gated_reference_month": "2026-06-01",
+        "member_count": 1,
+        "members": [
+          "JPN"
+        ]
+      },
+      "other_advanced": {
+        "last_release_gated_reference_month": "2026-06-01",
+        "member_count": 4,
+        "members": [
+          "GBR",
+          "CAN",
+          "KOR",
+          "AUS"
+        ]
+      },
+      "other_emerging": {
+        "last_release_gated_reference_month": "2026-06-01",
+        "member_count": 5,
+        "members": [
+          "BRA",
+          "IDN",
+          "MEX",
+          "TUR",
+          "ZAF"
+        ]
+      },
+      "united_states": {
+        "last_release_gated_reference_month": "2026-06-01",
+        "member_count": 1,
+        "members": [
+          "USA"
+        ]
+      }
+    },
+    "evaluation_end": "2026-01-01",
+    "evaluation_quarters": 21,
+    "evaluation_start": "2021-01-01",
+    "forecast_rows": 28,
+    "indicator_rows": 5406,
+    "matched_origin_backtest_complete": true,
+    "model_id": "regional_cli_bridge_v1",
+    "promoted": false,
+    "reason": "retain regional AR(1) PPP benchmark",
+    "release_lag_days": 45,
+    "vintage_quality": "release_lag_reconstruction"
+  },
+  "regional_multi_indicator_candidate": {
+    "aggregate_metrics": {
+      "regional_cli_ip_retail_shrunk_v2": {
+        "ar1_bias": 0.7848461727185975,
+        "ar1_mae": 1.6666363408923284,
+        "ar1_rmse": 3.7769696461191353,
+        "candidate_bias": 0.5492034790054522,
+        "candidate_mae": 1.5065484093149326,
+        "candidate_mae_win": true,
+        "candidate_rmse": 3.232730728465452,
+        "observations": 21,
+        "relative_mae_improvement_percent": 9.605450670281412,
+        "scope": "ppp_aggregate"
+      },
+      "regional_cli_ip_shrunk_v2": {
+        "ar1_bias": 0.7848461727185975,
+        "ar1_mae": 1.6666363408923284,
+        "ar1_rmse": 3.7769696461191353,
+        "candidate_bias": 0.584788810334276,
+        "candidate_mae": 1.5182220226297034,
+        "candidate_mae_win": true,
+        "candidate_rmse": 3.2446846849126327,
+        "observations": 21,
+        "relative_mae_improvement_percent": 8.905021126754198,
+        "scope": "ppp_aggregate"
+      },
+      "regional_cli_shrunk_v2": {
+        "ar1_bias": 0.7848461727185975,
+        "ar1_mae": 1.6666363408923284,
+        "ar1_rmse": 3.7769696461191353,
+        "candidate_bias": 0.6083834996892689,
+        "candidate_mae": 1.5451672781114671,
+        "candidate_mae_win": true,
+        "candidate_rmse": 3.3747737931521433,
+        "observations": 21,
+        "relative_mae_improvement_percent": 7.28827638042657,
+        "scope": "ppp_aggregate"
+      }
+    },
+    "ar1_blend_weight": 0.25,
+    "bottom_up_rows": 4,
+    "candidate_count": 3,
+    "displayed_regional_model_id": "regional_cli_ip_retail_shrunk_v2",
+    "evaluation_quarters": 21,
+    "feature_types": [
+      "cli",
+      "industrial_production",
+      "retail_activity"
+    ],
+    "forecast_rows": 28,
+    "matched_origin_backtest_complete": true,
+    "promoted": true,
+    "promotion_gate": {
+      "criteria": {
+        "aggregate_loss_improvement_95pct_confidence": {
+          "actual_mean_candidate_minus_ar1": -0.16008793157739543,
+          "confidence_interval_95": [
+            -0.4298053509519602,
+            -0.0040140679339192836
+          ],
+          "passed": true,
+          "threshold": "upper bound below zero"
+        },
+        "maximum_regional_mae_degradation": {
+          "actual_percent": 2.59884068180287,
+          "passed": true,
+          "threshold_percent": 25.0
+        },
+        "minimum_evaluation_quarters": {
+          "actual": 21,
+          "passed": true,
+          "threshold": 20
+        },
+        "positive_aggregate_mae_improvement": {
+          "actual_percent": 9.605450670281412,
+          "passed": true,
+          "threshold_percent": 0.0
+        },
+        "regional_mae_wins": {
+          "actual": 6,
+          "passed": true,
+          "threshold": 4
+        }
+      },
+      "decision": "promote regional_cli_ip_retail_shrunk_v2",
+      "passed": true
+    },
+    "ridge_penalty": 20.0,
+    "selected_model_id": "regional_cli_ip_retail_shrunk_v2",
+    "selection_caveat": "Development selection uses the same latest-vintage evaluation window; prospective confirmation remains required."
+  },
+  "regional_prospective_shadow": {
+    "completed_complete_quarters": 0,
+    "methodology_frozen_on": "2026-08-21",
+    "prospective_start_quarter": "2026-07-01",
+    "required_complete_quarters": 8,
+    "state": "shadow_monitoring",
+    "validated": false
+  },
+  "residual_first_release_proxies": {
+    "backtest_rows": 42,
+    "comparisons": [
+      {
+        "ar1_mae": 2.058010377485862,
+        "candidate_mae": 1.90669215158534,
+        "candidate_mae_win": true,
+        "coverage_passed_all_quarters": true,
+        "coverage_threshold": 0.8,
+        "evaluation_end": "2026-01-01",
+        "evaluation_start": "2021-01-01",
+        "maximum_coverage_threshold": 1.05,
+        "maximum_ppp_coverage": 1.0201450822581528,
+        "minimum_ppp_coverage": 1.018679841586522,
+        "observations": 21,
+        "region": "other_advanced",
+        "relative_mae_improvement_percent": 7.352646398478214
+      },
+      {
+        "ar1_mae": 1.4104331678978692,
+        "candidate_mae": 1.635382577955881,
+        "candidate_mae_win": false,
+        "coverage_passed_all_quarters": false,
+        "coverage_threshold": 0.8,
+        "evaluation_end": "2026-01-01",
+        "evaluation_start": "2021-01-01",
+        "maximum_coverage_threshold": 1.05,
+        "maximum_ppp_coverage": 0.1765662248400198,
+        "minimum_ppp_coverage": 0.17486726275344097,
+        "observations": 21,
+        "region": "other_emerging",
+        "relative_mae_improvement_percent": -15.948959169279876
+      }
+    ],
+    "country_first_release_rows": 1150,
+    "coverage_band": [
+      0.8,
+      1.05
+    ],
+    "coverage_failed_regions": [
+      "other_emerging"
+    ],
+    "coverage_qualified_regions": [
+      "other_advanced"
+    ],
+    "selection_use": "sensitivity_only_frozen_model_no_retuning"
+  },
+  "schema_version": "2.0",
+  "target_sources": {
+    "china": {
+      "aggregation_eligible": true,
+      "first_quarter": "2011-01-01",
+      "last_quarter": "2026-04-01",
+      "observation_count": 62,
+      "series_id": "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_G20,1.1/Q..CHN...B1GQ......G1.",
+      "source": "oecd",
+      "status": "verified"
+    },
+    "euro_area": {
+      "aggregation_eligible": true,
+      "first_quarter": "2000-04-01",
+      "last_quarter": "2026-04-01",
+      "observation_count": 105,
+      "series_id": "CLV10MNACB1GQSCAEA20Q",
+      "source": "fred",
+      "status": "verified"
+    },
+    "india": {
+      "aggregation_eligible": true,
+      "first_quarter": "2004-07-01",
+      "last_quarter": "2026-01-01",
+      "observation_count": 87,
+      "series_id": "NAEXKP01INQ657S",
+      "source": "fred",
+      "status": "verified"
+    },
+    "japan": {
+      "aggregation_eligible": true,
+      "first_quarter": "2000-04-01",
+      "last_quarter": "2026-04-01",
+      "observation_count": 105,
+      "series_id": "JPNRGDPEXP",
+      "source": "fred",
+      "status": "verified"
+    },
+    "other_advanced": {
+      "aggregate_input": "oecd_total",
+      "aggregation_eligible": true,
+      "caveat": "Derived in q/q growth space using t-2 World Bank PPP shares; OECD membership is the advanced-economy proxy.",
+      "components_removed": [
+        "united_states",
+        "euro_area",
+        "japan"
+      ],
+      "first_quarter": "2005-01-01",
+      "last_quarter": "2026-01-01",
+      "observation_count": 85,
+      "series_id": "OECD_TOTAL_MINUS_US_EA_JP",
+      "source": "derived",
+      "status": "verified_derived"
+    },
+    "other_emerging": {
+      "aggregate_input": "world_total",
+      "aggregation_eligible": true,
+      "caveat": "Accounting residual in q/q growth space using the IMF world aggregate and t-2 World Bank PPP shares; not an independently observed target.",
+      "components_removed": [
+        "united_states",
+        "euro_area",
+        "japan",
+        "other_advanced",
+        "china",
+        "india"
+      ],
+      "first_quarter": "2012-04-01",
+      "last_quarter": "2026-01-01",
+      "observation_count": 56,
+      "series_id": "WORLD_MINUS_OECD_CHINA_INDIA",
+      "source": "derived",
+      "status": "verified_derived"
+    },
+    "united_states": {
+      "aggregation_eligible": true,
+      "first_quarter": "2000-04-01",
+      "last_quarter": "2026-04-01",
+      "observation_count": 105,
+      "series_id": "GDPC1",
+      "source": "fred",
+      "status": "verified"
+    }
+  },
+  "target_validation": {
+    "complete": true,
+    "counts_by_region": {
+      "china": 62,
+      "euro_area": 105,
+      "india": 87,
+      "japan": 105,
+      "other_advanced": 85,
+      "other_emerging": 56,
+      "united_states": 105
+    },
+    "loaded_regions": [
+      "china",
+      "euro_area",
+      "india",
+      "japan",
+      "other_advanced",
+      "other_emerging",
+      "united_states"
+    ],
+    "missing_regions": []
+  }
+}

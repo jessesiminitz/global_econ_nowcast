@@ -1,0 +1,217 @@
+{
+  "audit_date": "2026-08-22",
+  "broader_challenger": {
+    "aggregate_relative_mae_improvement_percent": -7.412580084583807,
+    "decision": "retain selected regional model",
+    "development_gate_passed": false,
+    "dimensions": [
+      "corporate_credit_spread",
+      "market_volatility"
+    ],
+    "frozen_shadow_forecasts_changed": false,
+    "model_id": "regional_cli_ip_retail_credit_market_development_v4",
+    "regional_wins": 2,
+    "selected_model_changed": false,
+    "status": "evaluated_and_rejected"
+  },
+  "candidate_block": {
+    "aggregation_candidate": "equal_weight_mean_of_available_member_rates_after_within_country_standardization",
+    "concept": "regional monetary and financial conditions",
+    "coverage": {
+      "china": [
+        "CN"
+      ],
+      "euro_area": [
+        "XM"
+      ],
+      "india": [
+        "IN"
+      ],
+      "japan": [
+        "JP"
+      ],
+      "other_advanced": [
+        "GB",
+        "CA",
+        "KR",
+        "AU"
+      ],
+      "other_emerging": [
+        "BR",
+        "ID",
+        "MX",
+        "TR",
+        "ZA"
+      ],
+      "united_states": [
+        "US"
+      ]
+    },
+    "dataflow": "WS_CBPOL",
+    "frequency": "M",
+    "initial_signal": "central_bank_policy_rate_percent",
+    "release_dates_available": false,
+    "source": "bis",
+    "transform_candidate": "quarterly_change_or_standardized_level_signed_so_easing_is_positive",
+    "vintage_quality": "latest_vintage"
+  },
+  "development_gate": {
+    "aggregate_relative_mae_improvement_percent": -4.029683611861899,
+    "decision": "retain regional_cli_ip_retail_shrunk_v2",
+    "evaluated_model_id": "regional_cli_ip_retail_policy_rate_development_v3",
+    "evaluation_quarters": 21,
+    "passed": false,
+    "ready_for_model_selection": false,
+    "requirements": [
+      "define a conservative release-lag rule because BIS observations have no release dates",
+      "add at least one comparable credit, yield, or market-stress dimension before calling the block financial conditions",
+      "evaluate as a nested challenger at the existing matched origins",
+      "do not alter the selected regional specification during the frozen prospective shadow cohort"
+    ]
+  },
+  "discovery_result": {
+    "bis_policy_rate_coverage": "14_of_14_planned_members",
+    "fred_full_financial_conditions_indexes": [
+      "united_states"
+    ],
+    "fred_search_gaps": [
+      "euro_area",
+      "china",
+      "india",
+      "japan",
+      "other_advanced",
+      "other_emerging"
+    ]
+  },
+  "model_use": "not_in_selected_model_or_frozen_shadow_forecasts",
+  "schema_version": "1.0",
+  "status": "provider_verified_and_backtested_development_candidate",
+  "supplemental_series": [
+    {
+      "first_reference_period": "2000-01-07",
+      "frequency": "weekly",
+      "latest_reference_period": "2026-08-14",
+      "latest_value": -0.559,
+      "observations": 1389,
+      "region": "united_states",
+      "series_id": "NFCI",
+      "source": "fred",
+      "title": "Chicago Fed National Financial Conditions Index",
+      "vintage_quality": "latest_vintage"
+    }
+  ],
+  "verified_series": [
+    {
+      "first_reference_period": "2000-01-01",
+      "latest_reference_period": "2026-07-01",
+      "latest_value": 3.625,
+      "member": "US",
+      "observations": 319,
+      "series_id": "WS_CBPOL/M.US"
+    },
+    {
+      "first_reference_period": "2000-01-01",
+      "latest_reference_period": "2026-07-01",
+      "latest_value": 2.25,
+      "member": "XM",
+      "observations": 319,
+      "series_id": "WS_CBPOL/M.XM"
+    },
+    {
+      "first_reference_period": "2000-01-01",
+      "latest_reference_period": "2026-06-01",
+      "latest_value": 3.0,
+      "member": "CN",
+      "observations": 318,
+      "series_id": "WS_CBPOL/M.CN"
+    },
+    {
+      "first_reference_period": "2000-01-01",
+      "latest_reference_period": "2026-06-01",
+      "latest_value": 5.25,
+      "member": "IN",
+      "observations": 318,
+      "series_id": "WS_CBPOL/M.IN"
+    },
+    {
+      "first_reference_period": "2000-08-01",
+      "latest_reference_period": "2026-07-01",
+      "latest_value": 1.0,
+      "member": "JP",
+      "observations": 213,
+      "series_id": "WS_CBPOL/M.JP"
+    },
+    {
+      "first_reference_period": "2000-01-01",
+      "latest_reference_period": "2026-07-01",
+      "latest_value": 3.75,
+      "member": "GB",
+      "observations": 319,
+      "series_id": "WS_CBPOL/M.GB"
+    },
+    {
+      "first_reference_period": "2000-01-01",
+      "latest_reference_period": "2026-07-01",
+      "latest_value": 2.25,
+      "member": "CA",
+      "observations": 319,
+      "series_id": "WS_CBPOL/M.CA"
+    },
+    {
+      "first_reference_period": "2000-01-01",
+      "latest_reference_period": "2026-07-01",
+      "latest_value": 2.75,
+      "member": "KR",
+      "observations": 319,
+      "series_id": "WS_CBPOL/M.KR"
+    },
+    {
+      "first_reference_period": "2000-01-01",
+      "latest_reference_period": "2026-07-01",
+      "latest_value": 4.35,
+      "member": "AU",
+      "observations": 319,
+      "series_id": "WS_CBPOL/M.AU"
+    },
+    {
+      "first_reference_period": "2000-01-01",
+      "latest_reference_period": "2026-07-01",
+      "latest_value": 14.25,
+      "member": "BR",
+      "observations": 319,
+      "series_id": "WS_CBPOL/M.BR"
+    },
+    {
+      "first_reference_period": "2005-07-01",
+      "latest_reference_period": "2026-06-01",
+      "latest_value": 5.75,
+      "member": "ID",
+      "observations": 252,
+      "series_id": "WS_CBPOL/M.ID"
+    },
+    {
+      "first_reference_period": "2000-01-01",
+      "latest_reference_period": "2026-07-01",
+      "latest_value": 6.5,
+      "member": "MX",
+      "observations": 319,
+      "series_id": "WS_CBPOL/M.MX"
+    },
+    {
+      "first_reference_period": "2002-02-01",
+      "latest_reference_period": "2026-07-01",
+      "latest_value": 37.0,
+      "member": "TR",
+      "observations": 294,
+      "series_id": "WS_CBPOL/M.TR"
+    },
+    {
+      "first_reference_period": "2000-01-01",
+      "latest_reference_period": "2026-07-01",
+      "latest_value": 7.0,
+      "member": "ZA",
+      "observations": 319,
+      "series_id": "WS_CBPOL/M.ZA"
+    }
+  ]
+}

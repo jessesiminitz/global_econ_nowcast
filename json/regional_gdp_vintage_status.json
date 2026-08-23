@@ -1,0 +1,178 @@
+{
+  "catalog_sha256": "76570e6e6b09ae03502114ba48a3f1d7088b0634353ac9100f5558a616d1e15e",
+  "complete_seven_region_target": false,
+  "connector": "economic_data_mcp_v0.1",
+  "coverage": {
+    "euro_area": {
+      "caveat": "Provider series covers EA19 while the live regional target covers EA20; it is retained as a separately identified vintage proxy.",
+      "first_quarter": "2013-04-01",
+      "geographic_match": "proxy",
+      "last_quarter": "2023-01-01",
+      "last_release_date": "2023-05-10",
+      "observations": 40,
+      "series_id": "NAEXKP01EZQ657S"
+    },
+    "india": {
+      "caveat": null,
+      "first_quarter": "2013-01-01",
+      "geographic_match": "exact",
+      "last_quarter": "2026-01-01",
+      "last_release_date": "2026-06-15",
+      "observations": 53,
+      "series_id": "NAEXKP01INQ657S"
+    },
+    "japan": {
+      "caveat": null,
+      "first_quarter": "2013-04-01",
+      "geographic_match": "exact",
+      "last_quarter": "2026-01-01",
+      "last_release_date": "2026-06-15",
+      "observations": 52,
+      "series_id": "NAEXKP01JPQ657S"
+    },
+    "united_states": {
+      "caveat": null,
+      "first_quarter": "2014-07-01",
+      "geographic_match": "exact",
+      "last_quarter": "2026-04-01",
+      "last_release_date": "2026-07-30",
+      "observations": 48,
+      "series_id": "A191RL1Q225SBEA"
+    }
+  },
+  "covered_regions": [
+    "euro_area",
+    "india",
+    "japan",
+    "united_states"
+  ],
+  "eligible_for_ppp_aggregate_scoring": false,
+  "exact_match_regions": [
+    "india",
+    "japan",
+    "united_states"
+  ],
+  "fetched_at": "2026-08-22T19:23:18.685621+00:00",
+  "first_release_backtest": {
+    "aggregate_blocker": "A seven-region first-release PPP target is unavailable; partial regional vintages cannot be mixed with reconstructed targets.",
+    "aggregate_emitted": false,
+    "candidate_model_id": "regional_cli_ip_retail_shrunk_v2",
+    "comparisons": [
+      {
+        "ar1_mae": 4.994855330150874,
+        "candidate_mae": 4.758192073555642,
+        "candidate_mae_win": true,
+        "evaluation_end": "2023-01-01",
+        "evaluation_start": "2021-01-01",
+        "geographic_match": "proxy",
+        "observations": 9,
+        "region": "euro_area",
+        "relative_mae_improvement_percent": 4.738140365480487
+      },
+      {
+        "ar1_mae": 13.082743650295145,
+        "candidate_mae": 12.134466476848555,
+        "candidate_mae_win": true,
+        "evaluation_end": "2026-01-01",
+        "evaluation_start": "2021-01-01",
+        "geographic_match": "exact",
+        "observations": 21,
+        "region": "india",
+        "relative_mae_improvement_percent": 7.248305086412028
+      },
+      {
+        "ar1_mae": 2.079170050897701,
+        "candidate_mae": 2.049519936831254,
+        "candidate_mae_win": true,
+        "evaluation_end": "2026-01-01",
+        "evaluation_start": "2021-01-01",
+        "geographic_match": "exact",
+        "observations": 21,
+        "region": "japan",
+        "relative_mae_improvement_percent": 1.426055269199622
+      },
+      {
+        "ar1_mae": 1.6045360995329974,
+        "candidate_mae": 1.7330015943132007,
+        "candidate_mae_win": false,
+        "evaluation_end": "2026-01-01",
+        "evaluation_start": "2021-01-01",
+        "geographic_match": "exact",
+        "observations": 21,
+        "region": "united_states",
+        "relative_mae_improvement_percent": -8.00639479645197
+      }
+    ],
+    "exact_match_rows": 63,
+    "proxy_rows": 9,
+    "rows": 72,
+    "schema_version": "1.0",
+    "selection_use": "sensitivity_only_frozen_model_no_retuning",
+    "target_vintage": "first_release",
+    "vintage_quality": "true_vintage"
+  },
+  "information_date": "2026-08-21",
+  "observation_count": 193,
+  "provider_verification": {
+    "caveat": "ALFRED is the only true-vintage interface in economic-data MCP v0.1.",
+    "status": "live_verified",
+    "supports_vintages": true
+  },
+  "proxy_regions": [
+    "euro_area"
+  ],
+  "publication_note": "True ALFRED first releases are now stored for three exact regional blocks and one separately identified EA19 proxy. No mixed-vintage PPP aggregate is emitted.",
+  "remaining_blocker": "A seven-region first-release target remains unavailable: China has no compatible quarterly vintage and other-emerging country coverage is only about 17.5% of its PPP block.",
+  "residual_country_aggregates": {
+    "comparisons": [
+      {
+        "ar1_mae": 2.058010377485862,
+        "candidate_mae": 1.90669215158534,
+        "candidate_mae_win": true,
+        "coverage_passed_all_quarters": true,
+        "coverage_threshold": 0.8,
+        "evaluation_end": "2026-01-01",
+        "evaluation_start": "2021-01-01",
+        "maximum_coverage_threshold": 1.05,
+        "maximum_ppp_coverage": 1.0201450822581528,
+        "minimum_ppp_coverage": 1.018679841586522,
+        "observations": 21,
+        "region": "other_advanced",
+        "relative_mae_improvement_percent": 7.352646398478214
+      },
+      {
+        "ar1_mae": 1.4104331678978692,
+        "candidate_mae": 1.635382577955881,
+        "candidate_mae_win": false,
+        "coverage_passed_all_quarters": false,
+        "coverage_threshold": 0.8,
+        "evaluation_end": "2026-01-01",
+        "evaluation_start": "2021-01-01",
+        "maximum_coverage_threshold": 1.05,
+        "maximum_ppp_coverage": 0.1765662248400198,
+        "minimum_ppp_coverage": 0.17486726275344097,
+        "observations": 21,
+        "region": "other_emerging",
+        "relative_mae_improvement_percent": -15.948959169279876
+      }
+    ],
+    "country_first_release_rows": 1150,
+    "coverage_failed_regions": [
+      "other_emerging"
+    ],
+    "coverage_qualified_regions": [
+      "other_advanced"
+    ],
+    "target_quality": "true_country_releases_latest_vintage_weights_proxy"
+  },
+  "schema_version": "1.0",
+  "snapshot_sha256": "7f8a8366930aaaf097d6e60732bd1f13c598cb56c47f6d22ee0ddec3aeaea73a",
+  "source": "fred",
+  "unavailable_regions": {
+    "china": "The configured OECD series has no true-vintage interface in economic-data MCP v0.1.",
+    "other_advanced": "The current target is a derived accounting residual, not a provider-native vintage series.",
+    "other_emerging": "The current target is a derived accounting residual, not a provider-native vintage series."
+  },
+  "vintage_mode": "initial_release",
+  "vintage_quality": "true_vintage"
+}

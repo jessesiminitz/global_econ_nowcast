@@ -1,0 +1,1571 @@
+{
+  "schema_version": "1.1",
+  "source": "worldbank",
+  "indicator": "NY.GDP.MKTP.PP.KD",
+  "vintage_mode": "latest",
+  "information_date": "2026-08-21",
+  "fetched_at": "2026-08-22T20:03:37.313106+00:00",
+  "connector": "economic_data_mcp_v0.1",
+  "series": {
+    "WLD": {
+      "source": "worldbank",
+      "series_id": "WLD:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.536451+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 152051967520231,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 147750738921631,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 157405903630917,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 163140044693829,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 168473707388178,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 174159721560706,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "OED": {
+      "source": "worldbank",
+      "series_id": "OED:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.531839+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 68888117868153.3,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 66109927020466.2,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 70247274400812.3,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 72560132365995.7,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 73838716231765.5,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 75146569820194.9,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "USA": {
+      "source": "worldbank",
+      "series_id": "USA:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.534851+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 22825718280631.8,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 22350629263579.3,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 23725645000000.1,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 24324531017265.7,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 25038301109944.5,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 25737667720036.7,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "EMU": {
+      "source": "worldbank",
+      "series_id": "EMU:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.524892+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 19042860924911.7,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 17865027001439.2,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 19023154432976,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 19733143911528.7,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 19843096579221.5,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 20045133521938.7,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "CHN": {
+      "source": "worldbank",
+      "series_id": "CHN:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.532546+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 26494587477979.8,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 27114429372606.6,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 29438240129870.1,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 30360791708735,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 32005133203227.2,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 33592044935159.1,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "IND": {
+      "source": "worldbank",
+      "series_id": "IND:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.527512+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 10698556415907.6,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 10080423278586.9,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 11057175215742.4,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 11898556034131.2,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 12756468651839.4,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 13662085943276.7,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "JPN": {
+      "source": "worldbank",
+      "series_id": "JPN:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.531087+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 5832127119739.3,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 5582320818677.27,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 5781285635750.58,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 5858271981764.86,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 5900497545321.7,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 5886331380867.35,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "GBR": {
+      "source": "worldbank",
+      "series_id": "GBR:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.534005+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 3556209052603.05,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 3198884842788.99,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 3472169152711.61,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 3650975582470.56,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 3660893459405.78,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 3700441255614.06,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "CAN": {
+      "source": "worldbank",
+      "series_id": "CAN:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.529235+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 2166216760387.16,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 2057077703443.68,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 2179484689194.25,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 2281820645928.4,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 2326386554601.81,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 2373990612953.84,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "KOR": {
+      "source": "worldbank",
+      "series_id": "KOR:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.530269+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 2577415418649.28,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 2559367265189.04,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 2677430056971.27,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 2750458690513.83,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 2793998855187.97,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 2849979724104.21,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "AUS": {
+      "source": "worldbank",
+      "series_id": "AUS:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.533283+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 1470651657904.5,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 1468687868740.01,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 1498163677059.36,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 1561881261293.28,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 1617856290055.37,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 1640076053462.49,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "BRA": {
+      "source": "worldbank",
+      "series_id": "BRA:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.535658+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 3738061272499.81,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 3615574020935.6,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 3787769507585.78,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 3902034936461.01,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 4028525459920.96,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 4166273441898.69,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "IDN": {
+      "source": "worldbank",
+      "series_id": "IDN:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.537219+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 3476360960874.61,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 3404556313997.13,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 3530623140454.75,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 3718000273848.35,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 3905715830893.17,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 4102273900421.17,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "MEX": {
+      "source": "worldbank",
+      "series_id": "MEX:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.537896+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 2729583147300.09,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 2501552826908.37,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 2652858836180.66,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 2751273454760.27,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 2836749919768.59,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 2875062392268.06,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "TUR": {
+      "source": "worldbank",
+      "series_id": "TUR:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.538604+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 2373420103722.98,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 2416214350889.36,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 2701595710002.02,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 2848595614232.43,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 2992310786629.76,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 3091883611271.66,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "ZAF": {
+      "source": "worldbank",
+      "series_id": "ZAF:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T19:58:54.539882+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 855245241715.343,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 802485866495.244,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 841475835218.983,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 858794557506.174,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 865717339517.612,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 870347572712.603,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "POL": {
+      "source": "worldbank",
+      "series_id": "POL:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T20:03:37.303557+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 1449583454736.59,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 1420076185854.11,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 1518447457166.84,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 1598248809948.92,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 1602238212133.11,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 1650760655426.38,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "SWE": {
+      "source": "worldbank",
+      "series_id": "SWE:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T20:03:37.305587+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 627737018768.726,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 615597858878.77,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 647768167635.192,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 655900483732.64,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 654562044646.746,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 661224153134.658,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "NOR": {
+      "source": "worldbank",
+      "series_id": "NOR:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T20:03:37.306967+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 485444037932.212,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 478839293963.823,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 498678309268.732,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 519026367563.407,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 520856950627.687,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 528272502211.978,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "DNK": {
+      "source": "worldbank",
+      "series_id": "DNK:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T20:03:37.306240+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 388162860536.286,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 381253150095.024,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 406035574978.675,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 407837693288.56,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 410303430088.036,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 424573110207.417,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "CZE": {
+      "source": "worldbank",
+      "series_id": "CZE:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T20:03:37.308886+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 509727106573.064,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 482686697512.017,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 502134232985.641,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 516430851532.897,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 516676571040.913,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 523141801614.806,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "HUN": {
+      "source": "worldbank",
+      "series_id": "HUN:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T20:03:37.307644+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 365133023043.188,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 349290903827.747,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 374519891736.617,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 390071382981.057,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 386884080960.455,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 389627362231.012,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "CHE": {
+      "source": "worldbank",
+      "series_id": "CHE:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T20:03:37.308257+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 700554332340.175,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 684755025118.471,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 727047059179.797,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 752743104247.183,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 758957457250.165,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 769509498082.176,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "NZL": {
+      "source": "worldbank",
+      "series_id": "NZL:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T20:03:37.310142+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 235553418426.175,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 234985932282.32,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 245088353611.212,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 253287094503.461,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 257881455266.291,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 255641181371.427,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "ISR": {
+      "source": "worldbank",
+      "series_id": "ISR:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T20:03:37.311982+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 402831678895.998,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 395572372962.38,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 432500426228.325,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 460025066258.848,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 469514118524.502,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 473991491874.434,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "CHL": {
+      "source": "worldbank",
+      "series_id": "CHL:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T20:03:37.309538+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 541913515453.842,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 508641667921.635,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 566308424865.614,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 577996570020.702,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 581909750325.514,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 598233054187.7,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "COL": {
+      "source": "worldbank",
+      "series_id": "COL:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T20:03:37.313106+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 865243337113.698,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 803067693827.328,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 889808627041.398,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 955016270619.415,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 963055784346.104,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 977437166558.463,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "CRI": {
+      "source": "worldbank",
+      "series_id": "CRI:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T20:03:37.311388+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 117473644228.728,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 112608363525.864,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 121862721017.127,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 128517881298.661,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 134676300509.375,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 140175032100.212,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "ISL": {
+      "source": "worldbank",
+      "series_id": "ISL:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T20:03:37.312587+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 23795350138.4919,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 22213940173.7329,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 23364749317.8553,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 25434235020.5308,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 26714151789.0417,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 26371442228.4537,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    },
+    "RUS": {
+      "source": "worldbank",
+      "series_id": "RUS:NY.GDP.MKTP.PP.KD",
+      "vintage_mode": "latest",
+      "vintage_quality": "latest_vintage",
+      "fetched_at": "2026-08-22T20:03:37.310766+00:00",
+      "count_total": 6,
+      "observations": [
+        {
+          "reference_period": "2019-01-01",
+          "value": 5519527480907.36,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2020-01-01",
+          "value": 5373058291699.62,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2021-01-01",
+          "value": 5688268314339.54,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2022-01-01",
+          "value": 5606620581333.77,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2023-01-01",
+          "value": 5834620196473.69,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        },
+        {
+          "reference_period": "2024-01-01",
+          "value": 6121781512040.27,
+          "release_date": null,
+          "vintage_date": null,
+          "realtime_end": null
+        }
+      ]
+    }
+  }
+}

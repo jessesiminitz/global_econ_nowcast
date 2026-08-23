@@ -1,0 +1,151 @@
+{
+  "coverage": {
+    "china": {
+      "industrial_production": {
+        "available_members": [],
+        "last_release_gated_reference_month": null,
+        "missing_members": [
+          "CHN"
+        ]
+      },
+      "retail_activity": {
+        "available_members": [],
+        "last_release_gated_reference_month": null,
+        "missing_members": [
+          "CHN"
+        ]
+      }
+    },
+    "euro_area": {
+      "industrial_production": {
+        "available_members": [
+          "DEU",
+          "ESP",
+          "FRA",
+          "ITA"
+        ],
+        "last_release_gated_reference_month": "2026-05-01",
+        "missing_members": []
+      },
+      "retail_activity": {
+        "available_members": [
+          "DEU",
+          "ESP",
+          "FRA",
+          "ITA"
+        ],
+        "last_release_gated_reference_month": "2026-05-01",
+        "missing_members": []
+      }
+    },
+    "india": {
+      "industrial_production": {
+        "available_members": [
+          "IND"
+        ],
+        "last_release_gated_reference_month": "2026-05-01",
+        "missing_members": []
+      },
+      "retail_activity": {
+        "available_members": [],
+        "last_release_gated_reference_month": null,
+        "missing_members": [
+          "IND"
+        ]
+      }
+    },
+    "japan": {
+      "industrial_production": {
+        "available_members": [
+          "JPN"
+        ],
+        "last_release_gated_reference_month": "2026-05-01",
+        "missing_members": []
+      },
+      "retail_activity": {
+        "available_members": [
+          "JPN"
+        ],
+        "last_release_gated_reference_month": "2026-05-01",
+        "missing_members": []
+      }
+    },
+    "other_advanced": {
+      "industrial_production": {
+        "available_members": [
+          "CAN",
+          "GBR",
+          "KOR"
+        ],
+        "last_release_gated_reference_month": "2026-05-01",
+        "missing_members": [
+          "AUS"
+        ]
+      },
+      "retail_activity": {
+        "available_members": [
+          "CAN",
+          "GBR",
+          "KOR"
+        ],
+        "last_release_gated_reference_month": "2026-05-01",
+        "missing_members": [
+          "AUS"
+        ]
+      }
+    },
+    "other_emerging": {
+      "industrial_production": {
+        "available_members": [
+          "BRA",
+          "MEX",
+          "TUR"
+        ],
+        "last_release_gated_reference_month": "2026-05-01",
+        "missing_members": [
+          "IDN",
+          "ZAF"
+        ]
+      },
+      "retail_activity": {
+        "available_members": [
+          "BRA",
+          "MEX",
+          "TUR",
+          "ZAF"
+        ],
+        "last_release_gated_reference_month": "2026-05-01",
+        "missing_members": [
+          "IDN"
+        ]
+      }
+    },
+    "united_states": {
+      "industrial_production": {
+        "available_members": [
+          "USA"
+        ],
+        "last_release_gated_reference_month": "2026-06-01",
+        "missing_members": []
+      },
+      "retail_activity": {
+        "available_members": [
+          "USA"
+        ],
+        "last_release_gated_reference_month": "2026-05-01",
+        "missing_members": []
+      }
+    }
+  },
+  "coverage_rule": "Use only verified provider-native member series; do not substitute or impute structurally unavailable country indicators.",
+  "indicator_counts": {
+    "cli": 5406,
+    "industrial_production": 4120,
+    "retail_activity": 4000
+  },
+  "information_date": "2026-08-21",
+  "row_count": 13526,
+  "schema_version": "1.0",
+  "source": "OECD",
+  "vintage_quality": "release_lag_reconstruction"
+}

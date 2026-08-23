@@ -1,0 +1,80 @@
+{
+  "connector": "economic_data_mcp_v0.1.0",
+  "coverage_attestation": {
+    "china": {
+      "conclusion": "No compatible quarterly China real-GDP series is exposed by the only true-vintage provider.",
+      "fred_searches": [
+        {
+          "query": "China real GDP quarterly seasonally adjusted",
+          "result_count": 0
+        },
+        {
+          "query": "China real gross domestic product quarterly growth",
+          "result_count": 0
+        }
+      ],
+      "status": "unavailable"
+    },
+    "other_emerging": {
+      "model_action": "Do not emit a seven-region first-release PPP aggregate.",
+      "other_emerging_ppp_coverage_ratio_2024": 0.176566,
+      "required_ratio": 0.8,
+      "threshold_reachable_with_verified_true_vintages": false
+    },
+    "seven_region_first_release_aggregate_available": false
+  },
+  "indicator_attestation": {
+    "bis_policy_rate": {
+      "provider_release_dates_available": false,
+      "release_date_quality": "release_lag_reconstruction",
+      "row_count": 4224
+    },
+    "fred_credit_market": {
+      "provider_release_dates_available": true,
+      "release_date_quality": "provider_observation_date_latest_vintage",
+      "row_count": 2471
+    },
+    "oecd_activity": {
+      "provider_release_dates_available": false,
+      "release_date_quality": "release_lag_reconstruction",
+      "row_count": 13526
+    }
+  },
+  "information_date": "2026-08-21",
+  "input_sha256": {
+    "economic_data_mcp_audit.json": "79916cda09dea3517cc2cf24ede061014ec5c88d76d842b162a9c7c8ad00b713",
+    "regional_activity_panel_status.json": "25c7c69ab1c4f06c9ac89cb1650576bbcf31429f34d293c6d9caf5d4431a6d2d",
+    "regional_credit_market_panel_status.json": "c534a6fbadb26492483e193e60d4f04f35d4fee2ff52252d8d4a564ff99e50c5",
+    "regional_financial_panel_status.json": "c4db5e50b95c349223f795f44b751df090df9c78d5762b0a21bd1970a387cdfe",
+    "regional_gdp_vintage_status.json": "13af79073c8d8b3f4da53bc3b071c43c0b2bdc1bad228e02885b4a7b3e65c8b7",
+    "regional_shadow_status.json": "6e26228cbcc78d5369ed00f6a5f464af27ed88ae019b9d5c1cecb08a608a39be",
+    "residual_vintage_status.json": "258b7ac209e785946b953691443821fb6c7748e926e773edac5d252f83c5bde2"
+  },
+  "prospective_attestation": {
+    "calendar_bound": true,
+    "completed_complete_quarters": 0,
+    "minimum_completion_target_quarter": "2028-04-01",
+    "required_complete_quarters": 8,
+    "state": "shadow_monitoring",
+    "validated": false
+  },
+  "schema_version": "1.0",
+  "target_attestation": {
+    "country_count": 23,
+    "country_true_vintage_rows": 1150,
+    "regional_covered_regions": [
+      "euro_area",
+      "india",
+      "japan",
+      "united_states"
+    ],
+    "regional_true_vintage_rows": 193,
+    "release_date_quality": "provider_attested_ALFRED_initial_release"
+  },
+  "unresolved_external_constraints": [
+    "No compatible China quarterly ALFRED series exists in the connected catalog.",
+    "Verified other-emerging first-release coverage remains below 80% PPP.",
+    "OECD activity and BIS policy-rate histories expose no observation-level release dates.",
+    "The prospective cohort requires future releases and is incomplete by construction."
+  ]
+}

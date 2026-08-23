@@ -10,9 +10,11 @@ session, it should just make HTTP requests.
 Auth: reads HAVER_API_KEY from the environment (via a .env file in the repo
 root, git-ignored - never hardcoded in source).
 """
+from __future__ import annotations
+
 import os
 from pathlib import Path
-from typing import Optional
+from typing import Iterable, Optional
 
 import pandas as pd
 import requests
@@ -68,3 +70,48 @@ def get_series(database: str, series: str, start_date: Optional[str] = None, end
     if s.empty:
         raise RuntimeError(f"Haver returned only null data points for {series}@{database}")
     return s.rename(series)
+
+
+def list_databases() -> list[dict]:
+    """Return databases visible to the configured Haver subscription."""
+    resp = requests.get(f"{BASE_URL}/v4/database", headers=_headers(), timeout=30)
+    resp.raise_for_status()
+    payload = resp.json()
+    if not isinstance(payload, list):
+        raise RuntimeError("unexpected Haver database-catalog response")
+    return payload
+
+
+def search_series(
+    database: str,
+    terms: Iterable[str],
+    *,
+    min_points: int = 0,
+    limit: int = 100,
+) -> list[dict]:
+    """Search one subscribed Haver catalog by description and mnemonic.
+
+    Haver's endpoint is cursor-paginated and does not expose server-side text
+    search.  This helper walks the catalog, applies all case-insensitive terms,
+    and returns bounded provider metadata.  It never fetches observations.
+    """
+    needles = [str(term).casefold() for term in terms if str(term).strip()]
+    if not needles:
+        raise ValueError("at least one non-empty catalog search term is required")
+    url = f"{BASE_URL}/v4/database/{database}/series?per_page=1000"
+    matches = []
+    seen_urls = set()
+    while url and url not in seen_urls:
+        seen_urls.add(url)
+        resp = requests.get(url, headers=_headers(), timeout=30)
+        resp.raise_for_status()
+        payload = resp.json()
+        for item in payload.get("data", []):
+            text = f"{item.get('name', '')} {item.get('description', '')}".casefold()
+            if all(term in text for term in needles) and int(item.get("dataPointCount") or 0) >= int(min_points):
+                matches.append(item)
+                if len(matches) >= int(limit):
+                    return matches
+        next_url = payload.get("links", {}).get("next")
+        url = f"{BASE_URL}{next_url}" if next_url and next_url.startswith("/") else next_url
+    return matches

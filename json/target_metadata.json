@@ -1,0 +1,11 @@
+{
+  "concept": "real world PPP-weighted quarterly GDP growth",
+  "construction": "compounded_from_quarterly_sa_level",
+  "frequency": "Q",
+  "seasonal_adjustment": "SAAR",
+  "series_id": "S001XGPP@G10",
+  "source": "Haver",
+  "unit": "annualized_qoq_growth_percent",
+  "validated": true,
+  "vintage_quality": "release_lag_reconstruction"
+}

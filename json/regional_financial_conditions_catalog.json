@@ -1,7 +1,7 @@
 {
   "audit_date": "2026-08-22",
   "broader_challenger": {
-    "aggregate_relative_mae_improvement_percent": -7.412580084583807,
+    "aggregate_relative_mae_improvement_percent": -7.4477757203629515,
     "decision": "retain selected regional model",
     "development_gate_passed": false,
     "dimensions": [

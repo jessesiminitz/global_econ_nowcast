@@ -14,83 +14,83 @@
     },
     {
       "ar1_mae": 2.7251813933103484,
-      "candidate_mae": 2.5066550603091584,
+      "candidate_mae": 2.505602819545394,
       "candidate_mae_win": true,
       "country_code": "BRA",
       "country_name": "Brazil",
       "development_status": "passes_ar1_benchmark",
       "observations": 21,
-      "relative_mae_improvement_percent": 8.018781191505948
+      "relative_mae_improvement_percent": 8.057392961215939
     },
     {
       "ar1_mae": 2.400590956828962,
-      "candidate_mae": 2.1223206337790104,
+      "candidate_mae": 2.122629893837052,
       "candidate_mae_win": true,
       "country_code": "CAN",
       "country_name": "Canada",
       "development_status": "passes_ar1_benchmark",
       "observations": 22,
-      "relative_mae_improvement_percent": 11.591742535660064
+      "relative_mae_improvement_percent": 11.578859872032522
     },
     {
       "ar1_mae": 1.9257798485930793,
-      "candidate_mae": 1.9485112860079128,
+      "candidate_mae": 1.967074801993654,
       "candidate_mae_win": false,
       "country_code": "CHE",
       "country_name": "Switzerland",
       "development_status": "benchmark_only",
       "observations": 21,
-      "relative_mae_improvement_percent": -1.1803757024168922
+      "relative_mae_improvement_percent": -2.1443236842852826
     },
     {
       "ar1_mae": 3.723159469950257,
-      "candidate_mae": 3.7577312798823344,
+      "candidate_mae": 3.757409632073809,
       "candidate_mae_win": false,
       "country_code": "CHL",
       "country_name": "Chile",
       "development_status": "benchmark_only",
       "observations": 21,
-      "relative_mae_improvement_percent": -0.928561083969348
+      "relative_mae_improvement_percent": -0.9199219748707038
     },
     {
       "ar1_mae": 1.4384572306879249,
-      "candidate_mae": 1.1397838451995512,
+      "candidate_mae": 1.13948493928974,
       "candidate_mae_win": true,
       "country_code": "CZE",
       "country_name": "Czechia",
       "development_status": "passes_ar1_benchmark",
       "observations": 22,
-      "relative_mae_improvement_percent": 20.763452615517576
+      "relative_mae_improvement_percent": 20.784232232974006
     },
     {
       "ar1_mae": 3.9119957836753168,
-      "candidate_mae": 4.201251354815973,
+      "candidate_mae": 4.203826943906925,
       "candidate_mae_win": false,
       "country_code": "DNK",
       "country_name": "Denmark",
       "development_status": "benchmark_only",
       "observations": 21,
-      "relative_mae_improvement_percent": -7.394066536260451
+      "relative_mae_improvement_percent": -7.459904774167049
     },
     {
       "ar1_mae": 6.25755512146991,
-      "candidate_mae": 5.804906285832712,
+      "candidate_mae": 5.80546452377626,
       "candidate_mae_win": true,
       "country_code": "GBR",
       "country_name": "United Kingdom",
       "development_status": "passes_ar1_benchmark",
       "observations": 21,
-      "relative_mae_improvement_percent": 7.233637208949903
+      "relative_mae_improvement_percent": 7.224716185759344
     },
     {
       "ar1_mae": 4.517974669748289,
-      "candidate_mae": 4.400949197053006,
+      "candidate_mae": 4.400882107634177,
       "candidate_mae_win": true,
       "country_code": "HUN",
       "country_name": "Hungary",
       "development_status": "passes_ar1_benchmark",
       "observations": 22,
-      "relative_mae_improvement_percent": 2.590219761055092
+      "relative_mae_improvement_percent": 2.5917047056095095
     },
     {
       "ar1_mae": 1.8836154099529576,
@@ -104,13 +104,13 @@
     },
     {
       "ar1_mae": 6.079874476857914,
-      "candidate_mae": 6.043077919541113,
+      "candidate_mae": 6.04117855068849,
       "candidate_mae_win": true,
       "country_code": "ISR",
       "country_name": "Israel",
       "development_status": "passes_ar1_benchmark",
       "observations": 21,
-      "relative_mae_improvement_percent": 0.6052190297161847
+      "relative_mae_improvement_percent": 0.6364592939659258
     },
     {
       "ar1_mae": 1.8392837259374686,
@@ -124,23 +124,23 @@
     },
     {
       "ar1_mae": 4.243980660970592,
-      "candidate_mae": 3.9342488911114657,
+      "candidate_mae": 3.934633202333667,
       "candidate_mae_win": true,
       "country_code": "MEX",
       "country_name": "Mexico",
       "development_status": "passes_ar1_benchmark",
       "observations": 22,
-      "relative_mae_improvement_percent": 7.298142819253347
+      "relative_mae_improvement_percent": 7.289087376900945
     },
     {
       "ar1_mae": 3.981620177390139,
-      "candidate_mae": 3.957814893302396,
+      "candidate_mae": 3.959735292657434,
       "candidate_mae_win": true,
       "country_code": "NOR",
       "country_name": "Norway",
       "development_status": "passes_ar1_benchmark",
       "observations": 21,
-      "relative_mae_improvement_percent": 0.5978793312059911
+      "relative_mae_improvement_percent": 0.5496477252395765
     },
     {
       "ar1_mae": 4.548364672451375,
@@ -154,33 +154,33 @@
     },
     {
       "ar1_mae": 2.7979565238906083,
-      "candidate_mae": 2.8599540205650134,
+      "candidate_mae": 2.8588908389782457,
       "candidate_mae_win": false,
       "country_code": "SWE",
       "country_name": "Sweden",
       "development_status": "benchmark_only",
       "observations": 22,
-      "relative_mae_improvement_percent": -2.215813439023577
+      "relative_mae_improvement_percent": -2.177814936270243
     },
     {
       "ar1_mae": 6.4550676284598625,
-      "candidate_mae": 5.801546476023723,
+      "candidate_mae": 5.800974882046073,
       "candidate_mae_win": true,
       "country_code": "TUR",
       "country_name": "T\u00fcrkiye",
       "development_status": "passes_ar1_benchmark",
       "observations": 21,
-      "relative_mae_improvement_percent": 10.124156554995935
+      "relative_mae_improvement_percent": 10.133011519971511
     },
     {
       "ar1_mae": 5.2628780938955275,
-      "candidate_mae": 4.863134960991054,
+      "candidate_mae": 4.862085283816736,
       "candidate_mae_win": true,
       "country_code": "ZAF",
       "country_name": "South Africa",
       "development_status": "passes_ar1_benchmark",
       "observations": 21,
-      "relative_mae_improvement_percent": 7.595523319609849
+      "relative_mae_improvement_percent": 7.615468246237278
     }
   ],
   "country_count": 18,
@@ -262,7 +262,7 @@
     ],
     "promotion_rule": "Candidate MAE must be strictly below matched-origin AR(1) MAE."
   },
-  "information_date": "2026-08-21",
+  "information_date": "2026-08-30",
   "metadata": {
     "AUS": {
       "country_name": "Australia",

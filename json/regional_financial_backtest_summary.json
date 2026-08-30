@@ -16,12 +16,12 @@
       "ar1_bias": 0.4561877465049552,
       "ar1_mae": 2.3681359234597568,
       "ar1_rmse": 4.623583146291389,
-      "candidate_bias": 0.5754007463601527,
-      "candidate_mae": 2.67031010833961,
+      "candidate_bias": 0.5748788898941195,
+      "candidate_mae": 2.6710101699565207,
       "candidate_mae_win": false,
-      "candidate_rmse": 4.484451060455375,
+      "candidate_rmse": 4.485884326640616,
       "observations": 21,
-      "relative_mae_improvement_percent": -12.760001733278388,
+      "relative_mae_improvement_percent": -12.789563449308947,
       "scope": "euro_area"
     },
     {
@@ -49,51 +49,51 @@
       "scope": "japan"
     },
     {
-      "ar1_bias": 0.6305760887419759,
-      "ar1_mae": 2.0021211031164423,
-      "ar1_rmse": 3.3476269742284805,
-      "candidate_bias": 0.5666385560143065,
-      "candidate_mae": 2.0199705844719267,
+      "ar1_bias": 0.622623278426869,
+      "ar1_mae": 1.9915093980222769,
+      "ar1_rmse": 3.3384450056967827,
+      "candidate_bias": 0.5583940296733432,
+      "candidate_mae": 2.004859731170577,
       "candidate_mae_win": false,
-      "candidate_rmse": 3.4611004968762953,
+      "candidate_rmse": 3.4484986679669714,
       "observations": 21,
-      "relative_mae_improvement_percent": -0.8915285557751922,
+      "relative_mae_improvement_percent": -0.670362548203798,
       "scope": "other_advanced"
     },
     {
-      "ar1_bias": -0.5316165439696203,
-      "ar1_mae": 1.4095419289202251,
-      "ar1_rmse": 1.7905040846610525,
-      "candidate_bias": -0.7413340976671609,
-      "candidate_mae": 1.313617071139917,
+      "ar1_bias": -0.5280589346741168,
+      "ar1_mae": 1.4118184165346106,
+      "ar1_rmse": 1.7920225178700815,
+      "candidate_bias": -0.7375985687180173,
+      "candidate_mae": 1.3136451426234612,
       "candidate_mae_win": true,
-      "candidate_rmse": 1.6783722440937017,
+      "candidate_rmse": 1.6785863661814733,
       "observations": 21,
-      "relative_mae_improvement_percent": 6.805392291791628,
+      "relative_mae_improvement_percent": 6.9536756824663986,
       "scope": "other_emerging"
     },
     {
       "ar1_bias": -0.3724758698363999,
       "ar1_mae": 1.8275535238403489,
       "ar1_rmse": 2.236768503060185,
-      "candidate_bias": -0.36289006711424265,
-      "candidate_mae": 1.8039933311097534,
+      "candidate_bias": -0.3625657289237646,
+      "candidate_mae": 1.8043176693002316,
       "candidate_mae_win": true,
-      "candidate_rmse": 2.3111679392063853,
+      "candidate_rmse": 2.3113486254087756,
       "observations": 21,
-      "relative_mae_improvement_percent": 1.289165675492067,
+      "relative_mae_improvement_percent": 1.2714185514682121,
       "scope": "united_states"
     },
     {
-      "ar1_bias": 0.7848461727185975,
-      "ar1_mae": 1.6666363408923284,
-      "ar1_rmse": 3.7769696461191353,
-      "candidate_bias": 0.628470802029681,
-      "candidate_mae": 1.5672575436698626,
+      "ar1_bias": 0.7848295387365684,
+      "ar1_mae": 1.6666368486487686,
+      "ar1_rmse": 3.7770040935663105,
+      "candidate_bias": 0.628455423585298,
+      "candidate_mae": 1.566828280250957,
       "candidate_mae_win": true,
-      "candidate_rmse": 3.2529745690531864,
+      "candidate_rmse": 3.2529701760454026,
       "observations": 21,
-      "relative_mae_improvement_percent": 5.962836329925321,
+      "relative_mae_improvement_percent": 5.98862124515798,
       "scope": "ppp_aggregate"
     }
   ],
@@ -111,13 +111,13 @@
       "scope": "china"
     },
     {
-      "base_model_mae": 2.3555380043470713,
-      "base_model_rmse": 4.3560172101396635,
-      "challenger_mae": 2.67031010833961,
+      "base_model_mae": 2.3562452929824973,
+      "base_model_rmse": 4.358405310896649,
+      "challenger_mae": 2.6710101699565207,
       "challenger_mae_win": false,
-      "challenger_rmse": 4.484451060455375,
+      "challenger_rmse": 4.485884326640616,
       "observations": 21,
-      "relative_mae_improvement_percent": -13.363066246931131,
+      "relative_mae_improvement_percent": -13.358748255602842,
       "scope": "euro_area"
     },
     {
@@ -141,59 +141,59 @@
       "scope": "japan"
     },
     {
-      "base_model_mae": 1.8949138074828877,
-      "base_model_rmse": 3.360504118738081,
-      "challenger_mae": 2.0199705844719267,
+      "base_model_mae": 1.8804903076167419,
+      "base_model_rmse": 3.3480980638628948,
+      "challenger_mae": 2.004859731170577,
       "challenger_mae_win": false,
-      "challenger_rmse": 3.4611004968762953,
+      "challenger_rmse": 3.4484986679669714,
       "observations": 21,
-      "relative_mae_improvement_percent": -6.599602393269715,
+      "relative_mae_improvement_percent": -6.613670012022349,
       "scope": "other_advanced"
     },
     {
-      "base_model_mae": 1.3635424523662976,
-      "base_model_rmse": 1.690091263035041,
-      "challenger_mae": 1.313617071139917,
+      "base_model_mae": 1.3641381165845585,
+      "base_model_rmse": 1.6900931282566087,
+      "challenger_mae": 1.3136451426234612,
       "challenger_mae_win": true,
-      "challenger_rmse": 1.6783722440937017,
+      "challenger_rmse": 1.6785863661814733,
       "observations": 21,
-      "relative_mae_improvement_percent": 3.6614467807540376,
+      "relative_mae_improvement_percent": 3.7014561316942287,
       "scope": "other_emerging"
     },
     {
-      "base_model_mae": 1.8750487282996338,
-      "base_model_rmse": 2.3424036495254317,
-      "challenger_mae": 1.8039933311097534,
+      "base_model_mae": 1.8753672986246845,
+      "base_model_rmse": 2.3425885110898985,
+      "challenger_mae": 1.8043176693002316,
       "challenger_mae_win": true,
-      "challenger_rmse": 2.3111679392063853,
+      "challenger_rmse": 2.3113486254087756,
       "observations": 21,
-      "relative_mae_improvement_percent": 3.789522699728245,
+      "relative_mae_improvement_percent": 3.788571410867499,
       "scope": "united_states"
     },
     {
-      "base_model_mae": 1.5065484093149326,
-      "base_model_rmse": 3.232730728465452,
-      "challenger_mae": 1.5672575436698626,
+      "base_model_mae": 1.5061105295845012,
+      "base_model_rmse": 3.2328137743392467,
+      "challenger_mae": 1.566828280250957,
       "challenger_mae_win": false,
-      "challenger_rmse": 3.2529745690531864,
+      "challenger_rmse": 3.2529701760454026,
       "observations": 21,
-      "relative_mae_improvement_percent": -4.029683611861899,
+      "relative_mae_improvement_percent": -4.031427274013304,
       "scope": "ppp_aggregate"
     }
   ],
   "development_gate": {
     "criteria": {
       "aggregate_loss_improvement_95pct_confidence": {
-        "actual_mean_challenger_minus_base": 0.060709134354929806,
+        "actual_mean_challenger_minus_base": 0.06071775066645578,
         "confidence_interval_95": [
-          -0.018500486007910828,
-          0.15833663330744677
+          -0.018562791634513805,
+          0.15835617192301488
         ],
         "passed": false,
         "threshold": "upper bound below zero"
       },
       "maximum_regional_mae_degradation": {
-        "actual_percent": 13.363066246931131,
+        "actual_percent": 13.358748255602842,
         "passed": true,
         "threshold_percent": 25.0
       },
@@ -203,7 +203,7 @@
         "threshold": 20
       },
       "positive_aggregate_mae_improvement": {
-        "actual_percent": -4.029683611861899,
+        "actual_percent": -4.031427274013304,
         "passed": false,
         "threshold_percent": 0.0
       },

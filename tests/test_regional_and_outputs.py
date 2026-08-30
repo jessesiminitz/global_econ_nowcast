@@ -452,7 +452,7 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
     ] is True
     assert residual_comparisons["other_advanced"][
         "relative_mae_improvement_percent"
-    ] == pytest.approx(7.352646398478214)
+    ] == pytest.approx(7.2229953895511825)
     assert residual_comparisons["other_emerging"][
         "coverage_passed_all_quarters"
     ] is False
@@ -483,7 +483,7 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
         if item["scope"] == "ppp_aggregate"
     )
     assert aggregate_financial["relative_mae_improvement_percent"] == pytest.approx(
-        -4.029683611861899
+        -4.031427274013304
     )
     assert len(credit_panel) == 2471
     assert set(credit_panel["region"]) == REQUIRED_REGIONS
@@ -499,7 +499,7 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
         if item["scope"] == "ppp_aggregate"
     )
     assert aggregate_credit["relative_mae_improvement_percent"] == pytest.approx(
-        -7.412580084583807
+        -7.4477757203629515
     )
     assert provider_attestation["target_attestation"]["country_true_vintage_rows"] == 1150
     assert provider_attestation["coverage_attestation"][
@@ -510,7 +510,7 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
     ] == 0
     assert country_extension_status["regional_aggregation_changed"] is False
     assert country_extension_status["frozen_shadow_forecasts_changed"] is False
-    assert len(country_extension) == 6169
+    assert len(country_extension) == 6190
     assert set(country_extension_status["available_countries"]) == {
         "CHE", "CHL", "COL", "CZE", "DNK", "HUN", "ISL", "ISR",
         "NOR", "POL", "SWE",

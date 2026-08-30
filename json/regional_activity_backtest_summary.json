@@ -27,12 +27,12 @@
           "ar1_bias": 0.4561877465049552,
           "ar1_mae": 2.3681359234597568,
           "ar1_rmse": 4.623583146291389,
-          "candidate_bias": 0.37731747682217626,
-          "candidate_mae": 2.3555380043470713,
+          "candidate_bias": 0.37739279114727137,
+          "candidate_mae": 2.3562452929824973,
           "candidate_mae_win": true,
-          "candidate_rmse": 4.3560172101396635,
+          "candidate_rmse": 4.358405310896649,
           "observations": 21,
-          "relative_mae_improvement_percent": 0.5319761837943999,
+          "relative_mae_improvement_percent": 0.5021092902424159,
           "scope": "euro_area"
         },
         {
@@ -60,51 +60,51 @@
           "scope": "japan"
         },
         {
-          "ar1_bias": 0.6305760887419759,
-          "ar1_mae": 2.0021211031164423,
-          "ar1_rmse": 3.3476269742284805,
-          "candidate_bias": 0.4335146463146889,
-          "candidate_mae": 1.8949138074828877,
+          "ar1_bias": 0.622623278426869,
+          "ar1_mae": 1.9915093980222769,
+          "ar1_rmse": 3.3384450056967827,
+          "candidate_bias": 0.425177147763413,
+          "candidate_mae": 1.8804903076167419,
           "candidate_mae_win": true,
-          "candidate_rmse": 3.360504118738081,
+          "candidate_rmse": 3.3480980638628948,
           "observations": 21,
-          "relative_mae_improvement_percent": 5.354685861243802,
+          "relative_mae_improvement_percent": 5.574620462036765,
           "scope": "other_advanced"
         },
         {
-          "ar1_bias": -0.5316165439696203,
-          "ar1_mae": 1.4095419289202251,
-          "ar1_rmse": 1.7905040846610525,
-          "candidate_bias": -0.8280451027035489,
-          "candidate_mae": 1.3635424523662973,
+          "ar1_bias": -0.5280589346741168,
+          "ar1_mae": 1.4118184165346106,
+          "ar1_rmse": 1.7920225178700815,
+          "candidate_bias": -0.8244112660216313,
+          "candidate_mae": 1.3641381165845587,
           "candidate_mae_win": true,
-          "candidate_rmse": 1.690091263035041,
+          "candidate_rmse": 1.6900931282566087,
           "observations": 21,
-          "relative_mae_improvement_percent": 3.2634344257616745,
+          "relative_mae_improvement_percent": 3.377226093075474,
           "scope": "other_emerging"
         },
         {
           "ar1_bias": -0.3724758698363999,
           "ar1_mae": 1.8275535238403489,
           "ar1_rmse": 2.236768503060185,
-          "candidate_bias": -0.4332750922185812,
-          "candidate_mae": 1.8750487282996338,
+          "candidate_bias": -0.4329565218935305,
+          "candidate_mae": 1.8753672986246845,
           "candidate_mae_win": false,
-          "candidate_rmse": 2.3424036495254317,
+          "candidate_rmse": 2.3425885110898985,
           "observations": 21,
-          "relative_mae_improvement_percent": -2.59884068180287,
+          "relative_mae_improvement_percent": -2.61627219999892,
           "scope": "united_states"
         },
         {
-          "ar1_bias": 0.7848461727185975,
-          "ar1_mae": 1.6666363408923284,
-          "ar1_rmse": 3.7769696461191353,
-          "candidate_bias": 0.5492034790054522,
-          "candidate_mae": 1.5065484093149326,
+          "ar1_bias": 0.7848295387365684,
+          "ar1_mae": 1.6666368486487686,
+          "ar1_rmse": 3.7770040935663105,
+          "candidate_bias": 0.5492166939929609,
+          "candidate_mae": 1.506110529584501,
           "candidate_mae_win": true,
-          "candidate_rmse": 3.232730728465452,
+          "candidate_rmse": 3.2328137743392467,
           "observations": 21,
-          "relative_mae_improvement_percent": 9.605450670281412,
+          "relative_mae_improvement_percent": 9.631751463698578,
           "scope": "ppp_aggregate"
         }
       ],
@@ -116,16 +116,16 @@
       "promotion_gate": {
         "criteria": {
           "aggregate_loss_improvement_95pct_confidence": {
-            "actual_mean_candidate_minus_ar1": -0.16008793157739543,
+            "actual_mean_candidate_minus_ar1": -0.16052631906426718,
             "confidence_interval_95": [
-              -0.4298053509519602,
-              -0.0040140679339192836
+              -0.430075183832023,
+              -0.004574059912635643
             ],
             "passed": true,
             "threshold": "upper bound below zero"
           },
           "maximum_regional_mae_degradation": {
-            "actual_percent": 2.59884068180287,
+            "actual_percent": 2.61627219999892,
             "passed": true,
             "threshold_percent": 25.0
           },
@@ -135,7 +135,7 @@
             "threshold": 20
           },
           "positive_aggregate_mae_improvement": {
-            "actual_percent": 9.605450670281412,
+            "actual_percent": 9.631751463698578,
             "passed": true,
             "threshold_percent": 0.0
           },
@@ -178,12 +178,12 @@
           "ar1_bias": 0.4561877465049552,
           "ar1_mae": 2.3681359234597568,
           "ar1_rmse": 4.623583146291389,
-          "candidate_bias": 0.3803449141507029,
-          "candidate_mae": 2.356719981036536,
+          "candidate_bias": 0.38065360657051234,
+          "candidate_mae": 2.357417373704,
           "candidate_mae_win": true,
-          "candidate_rmse": 4.352773366812678,
+          "candidate_rmse": 4.354241426293408,
           "observations": 21,
-          "relative_mae_improvement_percent": 0.4820644925880137,
+          "relative_mae_improvement_percent": 0.4526154791021162,
           "scope": "euro_area"
         },
         {
@@ -211,27 +211,27 @@
           "scope": "japan"
         },
         {
-          "ar1_bias": 0.6305760887419759,
-          "ar1_mae": 2.0021211031164423,
-          "ar1_rmse": 3.3476269742284805,
-          "candidate_bias": 0.579111101779129,
-          "candidate_mae": 1.9231516649900189,
+          "ar1_bias": 0.622623278426869,
+          "ar1_mae": 1.9915093980222769,
+          "ar1_rmse": 3.3384450056967827,
+          "candidate_bias": 0.5711180946492858,
+          "candidate_mae": 1.9125285048747802,
           "candidate_mae_win": true,
-          "candidate_rmse": 3.155184403082606,
+          "candidate_rmse": 3.144522951278268,
           "observations": 21,
-          "relative_mae_improvement_percent": 3.944288784704479,
+          "relative_mae_improvement_percent": 3.965881015973654,
           "scope": "other_advanced"
         },
         {
-          "ar1_bias": -0.5316165439696203,
-          "ar1_mae": 1.4095419289202251,
-          "ar1_rmse": 1.7905040846610525,
-          "candidate_bias": -0.7840608307505652,
-          "candidate_mae": 1.3485433778554645,
+          "ar1_bias": -0.5280589346741168,
+          "ar1_mae": 1.4118184165346106,
+          "ar1_rmse": 1.7920225178700815,
+          "candidate_bias": -0.7804548389789294,
+          "candidate_mae": 1.3488554768776642,
           "candidate_mae_win": true,
-          "candidate_rmse": 1.6788839123974648,
+          "candidate_rmse": 1.6789499228123022,
           "observations": 21,
-          "relative_mae_improvement_percent": 4.3275442761385845,
+          "relative_mae_improvement_percent": 4.459705222679599,
           "scope": "other_emerging"
         },
         {
@@ -247,15 +247,15 @@
           "scope": "united_states"
         },
         {
-          "ar1_bias": 0.7848461727185975,
-          "ar1_mae": 1.6666363408923284,
-          "ar1_rmse": 3.7769696461191353,
-          "candidate_bias": 0.584788810334276,
-          "candidate_mae": 1.5182220226297034,
+          "ar1_bias": 0.7848295387365684,
+          "ar1_mae": 1.6666368486487686,
+          "ar1_rmse": 3.7770040935663105,
+          "candidate_bias": 0.5848202039658542,
+          "candidate_mae": 1.5183208732823155,
           "candidate_mae_win": true,
-          "candidate_rmse": 3.2446846849126327,
+          "candidate_rmse": 3.245050468921006,
           "observations": 21,
-          "relative_mae_improvement_percent": 8.905021126754198,
+          "relative_mae_improvement_percent": 8.899117734418317,
           "scope": "ppp_aggregate"
         }
       ],
@@ -267,10 +267,10 @@
       "promotion_gate": {
         "criteria": {
           "aggregate_loss_improvement_95pct_confidence": {
-            "actual_mean_candidate_minus_ar1": -0.1484143182626248,
+            "actual_mean_candidate_minus_ar1": -0.14831597536645308,
             "confidence_interval_95": [
-              -0.413931613286695,
-              0.002246173050906544
+              -0.4135983538346424,
+              0.0021828635500905844
             ],
             "passed": false,
             "threshold": "upper bound below zero"
@@ -286,7 +286,7 @@
             "threshold": 20
           },
           "positive_aggregate_mae_improvement": {
-            "actual_percent": 8.905021126754198,
+            "actual_percent": 8.899117734418317,
             "passed": true,
             "threshold_percent": 0.0
           },
@@ -362,27 +362,27 @@
           "scope": "japan"
         },
         {
-          "ar1_bias": 0.6305760887419759,
-          "ar1_mae": 2.0021211031164423,
-          "ar1_rmse": 3.3476269742284805,
-          "candidate_bias": 0.5964818169479886,
-          "candidate_mae": 1.9441648071676163,
+          "ar1_bias": 0.622623278426869,
+          "ar1_mae": 1.9915093980222769,
+          "ar1_rmse": 3.3384450056967827,
+          "candidate_bias": 0.5885030313760794,
+          "candidate_mae": 1.9335634671329927,
           "candidate_mae_win": true,
-          "candidate_rmse": 3.2714530447856016,
+          "candidate_rmse": 3.26153097093932,
           "observations": 21,
-          "relative_mae_improvement_percent": 2.8947447713633783,
+          "relative_mae_improvement_percent": 2.9096488797305717,
           "scope": "other_advanced"
         },
         {
-          "ar1_bias": -0.5316165439696203,
-          "ar1_mae": 1.4095419289202251,
-          "ar1_rmse": 1.7905040846610525,
-          "candidate_bias": -0.7677032583226829,
-          "candidate_mae": 1.3829183820749382,
+          "ar1_bias": -0.5280589346741168,
+          "ar1_mae": 1.4118184165346106,
+          "ar1_rmse": 1.7920225178700815,
+          "candidate_bias": -0.764136456040362,
+          "candidate_mae": 1.3832416800658383,
           "candidate_mae_win": true,
-          "candidate_rmse": 1.7310319633667495,
+          "candidate_rmse": 1.7306892419686433,
           "observations": 21,
-          "relative_mae_improvement_percent": 1.8888084347857443,
+          "relative_mae_improvement_percent": 2.0241084925719828,
           "scope": "other_emerging"
         },
         {
@@ -398,15 +398,15 @@
           "scope": "united_states"
         },
         {
-          "ar1_bias": 0.7848461727185975,
-          "ar1_mae": 1.6666363408923284,
-          "ar1_rmse": 3.7769696461191353,
-          "candidate_bias": 0.6083834996892689,
-          "candidate_mae": 1.5451672781114671,
+          "ar1_bias": 0.7848295387365684,
+          "ar1_mae": 1.6666368486487686,
+          "ar1_rmse": 3.7770040935663105,
+          "candidate_bias": 0.608366094390589,
+          "candidate_mae": 1.545140565439825,
           "candidate_mae_win": true,
-          "candidate_rmse": 3.3747737931521433,
+          "candidate_rmse": 3.3748033783834823,
           "observations": 21,
-          "relative_mae_improvement_percent": 7.28827638042657,
+          "relative_mae_improvement_percent": 7.289907414890485,
           "scope": "ppp_aggregate"
         }
       ],
@@ -418,10 +418,10 @@
       "promotion_gate": {
         "criteria": {
           "aggregate_loss_improvement_95pct_confidence": {
-            "actual_mean_candidate_minus_ar1": -0.12146906278086082,
+            "actual_mean_candidate_minus_ar1": -0.12149628320894354,
             "confidence_interval_95": [
-              -0.333520207149705,
-              0.0006962948733868352
+              -0.3335828986698751,
+              0.000688542580115187
             ],
             "passed": false,
             "threshold": "upper bound below zero"
@@ -437,7 +437,7 @@
             "threshold": 20
           },
           "positive_aggregate_mae_improvement": {
-            "actual_percent": 7.28827638042657,
+            "actual_percent": 7.289907414890485,
             "passed": true,
             "threshold_percent": 0.0
           },
@@ -460,16 +460,16 @@
   "selected_promotion_gate": {
     "criteria": {
       "aggregate_loss_improvement_95pct_confidence": {
-        "actual_mean_candidate_minus_ar1": -0.16008793157739543,
+        "actual_mean_candidate_minus_ar1": -0.16052631906426718,
         "confidence_interval_95": [
-          -0.4298053509519602,
-          -0.0040140679339192836
+          -0.430075183832023,
+          -0.004574059912635643
         ],
         "passed": true,
         "threshold": "upper bound below zero"
       },
       "maximum_regional_mae_degradation": {
-        "actual_percent": 2.59884068180287,
+        "actual_percent": 2.61627219999892,
         "passed": true,
         "threshold_percent": 25.0
       },
@@ -479,7 +479,7 @@
         "threshold": 20
       },
       "positive_aggregate_mae_improvement": {
-        "actual_percent": 9.605450670281412,
+        "actual_percent": 9.631751463698578,
         "passed": true,
         "threshold_percent": 0.0
       },

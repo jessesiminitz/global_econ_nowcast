@@ -37,18 +37,18 @@
     "oecd_activity": {
       "provider_release_dates_available": false,
       "release_date_quality": "release_lag_reconstruction",
-      "row_count": 13526
+      "row_count": 13554
     }
   },
   "information_date": "2026-08-21",
   "input_sha256": {
     "economic_data_mcp_audit.json": "79916cda09dea3517cc2cf24ede061014ec5c88d76d842b162a9c7c8ad00b713",
-    "regional_activity_panel_status.json": "25c7c69ab1c4f06c9ac89cb1650576bbcf31429f34d293c6d9caf5d4431a6d2d",
-    "regional_credit_market_panel_status.json": "c534a6fbadb26492483e193e60d4f04f35d4fee2ff52252d8d4a564ff99e50c5",
-    "regional_financial_panel_status.json": "c4db5e50b95c349223f795f44b751df090df9c78d5762b0a21bd1970a387cdfe",
-    "regional_gdp_vintage_status.json": "13af79073c8d8b3f4da53bc3b071c43c0b2bdc1bad228e02885b4a7b3e65c8b7",
-    "regional_shadow_status.json": "6e26228cbcc78d5369ed00f6a5f464af27ed88ae019b9d5c1cecb08a608a39be",
-    "residual_vintage_status.json": "258b7ac209e785946b953691443821fb6c7748e926e773edac5d252f83c5bde2"
+    "regional_activity_panel_status.json": "1aeb17f1414fc5b8905c01383b5643f981bd16bb6ffd7b1de11eef4222bf29cc",
+    "regional_credit_market_panel_status.json": "47d380b190a048c7e89521ff7fc2dc2f5cef9267951e13a8139b964937286894",
+    "regional_financial_panel_status.json": "d6876ae9148a78c2ca8a6589c6c7991593a97d346c8f42e3e3957c4c9a674df1",
+    "regional_gdp_vintage_status.json": "fbb005a2fb89f1af32ba8188d9242c9a20fe4dd89edc7cfe48c12695b7613115",
+    "regional_shadow_status.json": "cee939efde133956e1cfa22054c2d01a222a1bafb4cb630774c872bfddec511e",
+    "residual_vintage_status.json": "3beb0678362df63185b3721712e8a533b6d21d93d41213119e2133fa624b8da3"
   },
   "prospective_attestation": {
     "calendar_bound": true,

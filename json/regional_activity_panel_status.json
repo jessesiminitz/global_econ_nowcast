@@ -24,7 +24,7 @@
           "FRA",
           "ITA"
         ],
-        "last_release_gated_reference_month": "2026-05-01",
+        "last_release_gated_reference_month": "2026-06-01",
         "missing_members": []
       },
       "retail_activity": {
@@ -34,7 +34,7 @@
           "FRA",
           "ITA"
         ],
-        "last_release_gated_reference_month": "2026-05-01",
+        "last_release_gated_reference_month": "2026-06-01",
         "missing_members": []
       }
     },
@@ -43,7 +43,7 @@
         "available_members": [
           "IND"
         ],
-        "last_release_gated_reference_month": "2026-05-01",
+        "last_release_gated_reference_month": "2026-06-01",
         "missing_members": []
       },
       "retail_activity": {
@@ -59,14 +59,14 @@
         "available_members": [
           "JPN"
         ],
-        "last_release_gated_reference_month": "2026-05-01",
+        "last_release_gated_reference_month": "2026-06-01",
         "missing_members": []
       },
       "retail_activity": {
         "available_members": [
           "JPN"
         ],
-        "last_release_gated_reference_month": "2026-05-01",
+        "last_release_gated_reference_month": "2026-06-01",
         "missing_members": []
       }
     },
@@ -77,7 +77,7 @@
           "GBR",
           "KOR"
         ],
-        "last_release_gated_reference_month": "2026-05-01",
+        "last_release_gated_reference_month": "2026-06-01",
         "missing_members": [
           "AUS"
         ]
@@ -88,7 +88,7 @@
           "GBR",
           "KOR"
         ],
-        "last_release_gated_reference_month": "2026-05-01",
+        "last_release_gated_reference_month": "2026-06-01",
         "missing_members": [
           "AUS"
         ]
@@ -101,7 +101,7 @@
           "MEX",
           "TUR"
         ],
-        "last_release_gated_reference_month": "2026-05-01",
+        "last_release_gated_reference_month": "2026-06-01",
         "missing_members": [
           "IDN",
           "ZAF"
@@ -114,7 +114,7 @@
           "TUR",
           "ZAF"
         ],
-        "last_release_gated_reference_month": "2026-05-01",
+        "last_release_gated_reference_month": "2026-06-01",
         "missing_members": [
           "IDN"
         ]
@@ -132,7 +132,7 @@
         "available_members": [
           "USA"
         ],
-        "last_release_gated_reference_month": "2026-05-01",
+        "last_release_gated_reference_month": "2026-06-01",
         "missing_members": []
       }
     }
@@ -140,11 +140,11 @@
   "coverage_rule": "Use only verified provider-native member series; do not substitute or impute structurally unavailable country indicators.",
   "indicator_counts": {
     "cli": 5406,
-    "industrial_production": 4120,
-    "retail_activity": 4000
+    "industrial_production": 4134,
+    "retail_activity": 4014
   },
-  "information_date": "2026-08-21",
-  "row_count": 13526,
+  "information_date": "2026-08-30",
+  "row_count": 13554,
   "schema_version": "1.0",
   "source": "OECD",
   "vintage_quality": "release_lag_reconstruction"

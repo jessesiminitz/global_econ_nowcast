@@ -31,17 +31,17 @@
     "CHE": {
       "industrial_production": {
         "first_reference_month": "2010-10-01",
-        "last_reference_month": "2026-03-01",
-        "last_release_gated_reference_month": "2026-03-01",
-        "observations": 186,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 189,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/CHE.M.PRVM.IX.BTE.Y._Z._Z.N",
         "status": "available"
       },
       "retail_activity": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 317,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 318,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/CHE.M.TOVM.IX.G47.Y._Z._Z.N",
         "status": "available"
       }
@@ -49,9 +49,9 @@
     "CHL": {
       "industrial_production": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 317,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 318,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/CHL.M.PRVM.IX.BTE.Y._Z._Z.N",
         "status": "available"
       },
@@ -64,17 +64,17 @@
     "COL": {
       "industrial_production": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 317,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 318,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/COL.M.PRVM.IX.BTE.Y._Z._Z.N",
         "status": "available"
       },
       "retail_activity": {
         "first_reference_month": "2013-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 161,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 162,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/COL.M.TOVM.IX.G47.Y._Z._Z.N",
         "status": "available"
       }
@@ -94,17 +94,17 @@
     "CZE": {
       "industrial_production": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 317,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 318,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/CZE.M.PRVM.IX.BTE.Y._Z._Z.N",
         "status": "available"
       },
       "retail_activity": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 317,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 318,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/CZE.M.TOVM.IX.G47.Y._Z._Z.N",
         "status": "available"
       }
@@ -112,17 +112,17 @@
     "DNK": {
       "industrial_production": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 317,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 318,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/DNK.M.PRVM.IX.BTE.Y._Z._Z.N",
         "status": "available"
       },
       "retail_activity": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 317,
+        "last_reference_month": "2026-07-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 319,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/DNK.M.TOVM.IX.G47.Y._Z._Z.N",
         "status": "available"
       }
@@ -130,17 +130,17 @@
     "HUN": {
       "industrial_production": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 317,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 318,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/HUN.M.PRVM.IX.BTE.Y._Z._Z.N",
         "status": "available"
       },
       "retail_activity": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 317,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 318,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/HUN.M.TOVM.IX.G47.Y._Z._Z.N",
         "status": "available"
       }
@@ -166,17 +166,17 @@
     "ISR": {
       "industrial_production": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-04-01",
-        "last_release_gated_reference_month": "2026-04-01",
-        "observations": 316,
+        "last_reference_month": "2026-05-01",
+        "last_release_gated_reference_month": "2026-05-01",
+        "observations": 317,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/ISR.M.PRVM.IX.BTE.Y._Z._Z.N",
         "status": "available"
       },
       "retail_activity": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-04-01",
-        "last_release_gated_reference_month": "2026-04-01",
-        "observations": 316,
+        "last_reference_month": "2026-05-01",
+        "last_release_gated_reference_month": "2026-05-01",
+        "observations": 317,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/ISR.M.TOVM.IX.G47.Y._Z._Z.N",
         "status": "available"
       }
@@ -184,17 +184,17 @@
     "NOR": {
       "industrial_production": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 317,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 318,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/NOR.M.PRVM.IX.BTE.Y._Z._Z.N",
         "status": "available"
       },
       "retail_activity": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 317,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 318,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/NOR.M.TOVM.IX.G47.Y._Z._Z.N",
         "status": "available"
       }
@@ -214,16 +214,16 @@
     "POL": {
       "industrial_production": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 317,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 318,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/POL.M.PRVM.IX.BTE.Y._Z._Z.N",
         "status": "available"
       },
       "retail_activity": {
         "first_reference_month": "2000-01-01",
         "last_reference_month": "2026-06-01",
-        "last_release_gated_reference_month": "2026-05-01",
+        "last_release_gated_reference_month": "2026-06-01",
         "observations": 318,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/POL.M.TOVM.IX.G47.Y._Z._Z.N",
         "status": "available"
@@ -232,17 +232,17 @@
     "SWE": {
       "industrial_production": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 317,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 318,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/SWE.M.PRVM.IX.BTE.Y._Z._Z.N",
         "status": "available"
       },
       "retail_activity": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-05-01",
-        "last_release_gated_reference_month": "2026-05-01",
-        "observations": 317,
+        "last_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "observations": 318,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/SWE.M.TOVM.IX.G47.Y._Z._Z.N",
         "status": "available"
       }
@@ -252,13 +252,13 @@
     "RUS": "True-vintage GDP ends in 2021 Q3."
   },
   "frozen_shadow_forecasts_changed": false,
-  "information_date": "2026-08-21",
+  "information_date": "2026-08-30",
   "regional_aggregation_changed": false,
   "release_lag_days": {
     "industrial_production": 45,
     "retail_activity": 60
   },
-  "row_count": 6169,
+  "row_count": 6190,
   "schema_version": "1.0",
   "selection_use": "country_dashboard_drilldown_only",
   "source": "OECD production and retail activity",

@@ -5,14 +5,14 @@
   "comparisons": [
     {
       "ar1_mae": 4.994855330150874,
-      "candidate_mae": 4.758192073555642,
+      "candidate_mae": 4.759858562622179,
       "candidate_mae_win": true,
       "evaluation_end": "2023-01-01",
       "evaluation_start": "2021-01-01",
       "geographic_match": "proxy",
       "observations": 9,
       "region": "euro_area",
-      "relative_mae_improvement_percent": 4.738140365480487
+      "relative_mae_improvement_percent": 4.704776254682762
     },
     {
       "ar1_mae": 13.082743650295145,
@@ -38,14 +38,14 @@
     },
     {
       "ar1_mae": 1.6045360995329974,
-      "candidate_mae": 1.7330015943132007,
+      "candidate_mae": 1.7333201646382512,
       "candidate_mae_win": false,
       "evaluation_end": "2026-01-01",
       "evaluation_start": "2021-01-01",
       "geographic_match": "exact",
       "observations": 21,
       "region": "united_states",
-      "relative_mae_improvement_percent": -8.00639479645197
+      "relative_mae_improvement_percent": -8.026249153430495
     }
   ],
   "exact_match_rows": 63,

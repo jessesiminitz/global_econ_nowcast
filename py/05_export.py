@@ -374,7 +374,7 @@ ml_zoom_frame = ml_c[ml_c.index >= ZOOM_START] if ml_c is not None else None
 plot_validation(static_zoom_frame, ml_zoom_frame, PNG / "validation_fit_2022.png", title_suffix=" · 2022 onward")
 
 # ---- JSON export (last 48 quarters, plus the forecast quarters already
-#      appended at the tail by 02_estimate_dfm.py/03_estimate_ml.py) for the
+#      appended at the tail by 02_estimate_static_pca.py/03_estimate_ml.py) for the
 #      front-end chart — winning model only ----
 cols_order = [c for c in ALL_COLS_ORDER if c in display_frame.columns]
 records_48 = make_records(display_frame.tail(48), cols_order)

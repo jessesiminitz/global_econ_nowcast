@@ -1,3 +1,8 @@
+> **ARCHIVED — historical record.** This 2026-08-21 audit drove the current
+> system rebuild and is retained for provenance only. Do **not** treat its
+> "must fix" items as open work: their current status is tracked in
+> `../HANDOFF.md` (methodology-audit status table). Read that first.
+
 # Economic and Methodological Review: Global GDP Nowcast
 
 **Review date:** 2026-08-21

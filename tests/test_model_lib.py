@@ -52,6 +52,44 @@ def test_elastic_net_is_raw_only_fold_safe_and_additive(synthetic_panel_gdp):
     assert np.allclose(contrib[cols].sum(axis=1) + contrib["trend"], contrib["fitted"])
 
 
+def test_elastic_preprocessing_is_genuinely_fold_local(synthetic_panel_gdp):
+    """P0-5B guard: the fold_preprocessing label must reflect real behavior.
+
+    The first TimeSeriesSplit fold trains on the earliest slice only, so its
+    scaler means must differ materially from the full-sample column means. If
+    scaling/PCA ever leaked across folds (fit on the whole outer window before
+    splitting), the first fold's means would collapse onto the full-sample
+    means and this assertion would fail.
+    """
+    panel, gdp, cols = synthetic_panel_gdp
+    result = model_lib.fit_elastic_net(panel, gdp, cols, alphas=(0.01, 0.1, 1.0), l1_ratios=(0.1, 0.9))
+    cv = result["params"]["cv"]
+    X, _ = model_lib._training_frame(panel, gdp, cols)
+    full_sample_means = X.mean().to_numpy(dtype=float)
+    first_fold_means = np.asarray(cv["fold_scaler_means"][0], dtype=float)
+    assert first_fold_means.shape == full_sample_means.shape
+    assert np.max(np.abs(first_fold_means - full_sample_means)) > 1e-6
+
+
+def test_trend_window_does_not_leak_into_elastic_net(synthetic_panel_gdp, monkeypatch):
+    """P0-5A regression guard: the trailing trend window is benchmark-only.
+
+    The original defect subtracted a trailing-window mean and then let the
+    intercept silently re-add the full-sample level, so the window had no real
+    effect. The correct current design keeps ``TREND_WINDOW_QUARTERS`` out of
+    the elastic net entirely. Changing it must leave the fitted intercept and
+    predictions bit-for-bit unchanged; if a trailing correction is ever wired
+    back in against this constant, this test fails.
+    """
+    panel, gdp, cols = synthetic_panel_gdp
+    kwargs = {"alphas": (0.1,), "l1_ratios": (0.5,)}
+    base = model_lib.fit_elastic_net(panel, gdp, cols, **kwargs)
+    monkeypatch.setattr(model_lib, "TREND_WINDOW_QUARTERS", 4)
+    perturbed = model_lib.fit_elastic_net(panel, gdp, cols, **kwargs)
+    assert perturbed["params"]["intercept"] == pytest.approx(base["params"]["intercept"])
+    assert np.allclose(perturbed["contrib"]["fitted"], base["contrib"]["fitted"])
+
+
 def test_elastic_one_standard_error_selects_eligible_max_alpha(synthetic_panel_gdp):
     panel, gdp, cols = synthetic_panel_gdp
     result = model_lib.fit_elastic_net(panel, gdp, cols, alphas=(0.01, 0.1, 1.0), l1_ratios=(0.1, 0.9))

@@ -1,8 +1,14 @@
 # Repository guidance
 
-This is a governed global GDP research-nowcast pipeline. Read
-`ECONOMIC_METHODOLOGY_REVIEW.md` and `README.md` before changing data, models,
-evaluation, or claims.
+This is a governed global GDP research-nowcast pipeline. **Read `HANDOFF.md`
+before changing data, models, evaluation, or claims** — it is the single
+consolidated reference (system overview, pipeline, architecture, data/target
+rules, publication gate, methodology-audit status, and open items). The
+prior `README.md` and the 2026-08-21 methodology review
+(`archive/ECONOMIC_METHODOLOGY_REVIEW_2026-08-21.md`) are superseded by it.
+
+The non-negotiable invariants are repeated here because this file is loaded
+first; `HANDOFF.md` carries the rest.
 
 ## Non-negotiable invariants
 
@@ -26,23 +32,8 @@ PYTHONPYCACHEPREFIX=/tmp/nowcast_pycache .venv/bin/python -m pytest -q tests
 PYTHONPYCACHEPREFIX=/tmp/nowcast_pycache .venv/bin/python py/04_backtest.py --quick
 ```
 
-The full pipeline order is documented in `README.md`. `01_build_panel_real.py`
-is the only networked stage. `.env` is ignored and may contain Haver/FRED keys.
-
-## Architecture
-
-- `data_contracts.py` owns Observation/Forecast schemas, target validation,
-  estimate types, and SQLite as-of queries.
-- `model_lib.py` owns the static PCA benchmark, fold-safe raw elastic net,
-  mixed-frequency state-space candidate, affine quarter forecasting, intervals,
-  and migration alias.
-- `04_backtest.py` owns monthly matched origins, benchmarks, bootstrap
-  comparisons, research-candidate selection, and the no-champion gate.
-- `05_export.py` requires both evaluation and registry artifacts.
-- `08_build_dashboard.py` generates the checked-in HTML/PDF surface from the
-  versioned JSON bundle; do not hand-edit generated HTML.
-- `07_build_manifest.py` records and verifies deterministic checksums.
-
-Current source histories are release-lag reconstructions. A provider adapter may
-add true vintages through the same SQLite schema, but must never relabel a
-reconstruction as `true_vintage`.
+The full pipeline order and preconditions are documented in `HANDOFF.md`.
+`01_build_panel_real.py` is the only networked stage. `.env` is ignored and may
+contain Haver/FRED keys. The single dynamic-factor entry point is
+`06_estimate_dynamic_factor.py`; `02_estimate_static_pca.py` is the static PCA
+bridge (there is no `02_estimate_dfm.py`).

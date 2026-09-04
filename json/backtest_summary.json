@@ -81,41 +81,41 @@
     "elastic_net": {
       "by_estimate_type": {
         "forecast": {
-          "bias": 0.658602713553524,
+          "bias": 0.6586171324756666,
           "directional_accuracy": 0.9336870026525199,
-          "mae": 3.048639900035687,
-          "median_absolute_error": 0.5650370916388132,
+          "mae": 3.0486440046143852,
+          "median_absolute_error": 0.564997751507633,
           "n": 377,
-          "rmse": 9.355880401014105
+          "rmse": 9.355875862966828
         },
         "nowcast_complete": {
-          "bias": 0.17396677990145662,
+          "bias": 0.17398620829365666,
           "directional_accuracy": 0.987012987012987,
-          "mae": 1.4543215799491513,
-          "median_absolute_error": 0.5963193551447254,
+          "mae": 1.4543222992606444,
+          "median_absolute_error": 0.5963193545522225,
           "n": 77,
-          "rmse": 3.269941969907283
+          "rmse": 3.2699553552155973
         },
         "nowcast_partial": {
-          "bias": 0.6672602600134231,
+          "bias": 0.6672750878164033,
           "directional_accuracy": 0.9585492227979274,
-          "mae": 2.304342618126525,
+          "mae": 2.3043489157370076,
           "median_absolute_error": 0.5909609505038578,
           "n": 193,
-          "rmse": 8.01616684946433
+          "rmse": 8.016155862404647
         }
       },
       "overall": {
-        "bias": 0.6035083388634952,
+        "bias": 0.6035234759358635,
         "coverage_80": 0.6754250386398764,
         "coverage_95": 0.8438948995363215,
         "directional_accuracy": 0.9474497681607419,
-        "mae": 2.6368750065965347,
-        "median_absolute_error": 0.5856914058774723,
+        "mae": 2.636879362472852,
+        "median_absolute_error": 0.5856914058774718,
         "n": 647,
-        "rmse": 8.452526718421513
+        "rmse": 8.452521299573736
       },
-      "primary_equal_bucket_rmse": 6.880663073461906
+      "primary_equal_bucket_rmse": 6.88066236019569
     },
     "expanding_mean": {
       "by_estimate_type": {
@@ -157,41 +157,41 @@
     "static_pca": {
       "by_estimate_type": {
         "forecast": {
-          "bias": 0.034148575843323675,
+          "bias": 0.034290751982644,
           "directional_accuracy": 0.9416445623342176,
-          "mae": 3.0100618534994736,
-          "median_absolute_error": 0.6432303444693295,
+          "mae": 3.0100517792600314,
+          "median_absolute_error": 0.6432426247862519,
           "n": 377,
-          "rmse": 8.902604987863846
+          "rmse": 8.90284032475002
         },
         "nowcast_complete": {
-          "bias": -0.6264539089120771,
+          "bias": -0.6262187301859858,
           "directional_accuracy": 0.987012987012987,
-          "mae": 1.5626363500272813,
-          "median_absolute_error": 0.8476193017081641,
+          "mae": 1.5627239733833753,
+          "median_absolute_error": 0.8481866661394131,
           "n": 77,
-          "rmse": 2.946922726550334
+          "rmse": 2.947284572288435
         },
         "nowcast_partial": {
-          "bias": -0.09472638452143048,
+          "bias": -0.09450563842897867,
           "directional_accuracy": 0.9585492227979274,
-          "mae": 2.3981956506861097,
-          "median_absolute_error": 0.7931355531473652,
+          "mae": 2.398198991602334,
+          "median_absolute_error": 0.7936291280800694,
           "n": 193,
-          "rmse": 7.667646362440881
+          "rmse": 7.66787087213828
         }
       },
       "overall": {
-        "bias": -0.08291364776805703,
+        "bias": -0.08273696590982539,
         "coverage_80": 0.7372488408037094,
         "coverage_95": 0.8918083462132921,
         "directional_accuracy": 0.9520865533230294,
-        "mae": 2.6552829649208984,
-        "median_absolute_error": 0.7194444191810874,
+        "mae": 2.6552885194911933,
+        "median_absolute_error": 0.7183491992089053,
         "n": 647,
-        "rmse": 8.04694104681023
+        "rmse": 8.047172342184957
       },
-      "primary_equal_bucket_rmse": 6.50572469228502
+      "primary_equal_bucket_rmse": 6.5059985897255785
     },
     "trailing_mean": {
       "by_estimate_type": {
@@ -238,14 +238,14 @@
   "paired_block_bootstrap": {
     "elastic_net": {
       "draws": 1000,
-      "lower_95": 1.021153681268879,
-      "upper_95": 75.31467121620662,
+      "lower_95": 1.0211906459131932,
+      "upper_95": 75.31496503507557,
       "winner_frequency": 0.0
     },
     "static_pca": {
       "draws": 1000,
-      "lower_95": 1.7047253160356892,
-      "upper_95": 56.01050889364571,
+      "lower_95": 1.7048196873095196,
+      "upper_95": 56.01877560350074,
       "winner_frequency": 0.0
     }
   },

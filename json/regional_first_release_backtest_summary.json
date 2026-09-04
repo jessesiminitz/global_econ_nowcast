@@ -5,14 +5,14 @@
   "comparisons": [
     {
       "ar1_mae": 4.994855330150874,
-      "candidate_mae": 4.759858562622179,
+      "candidate_mae": 4.7600477828907195,
       "candidate_mae_win": true,
       "evaluation_end": "2023-01-01",
       "evaluation_start": "2021-01-01",
       "geographic_match": "proxy",
       "observations": 9,
       "region": "euro_area",
-      "relative_mae_improvement_percent": 4.704776254682762
+      "relative_mae_improvement_percent": 4.700987951398023
     },
     {
       "ar1_mae": 13.082743650295145,

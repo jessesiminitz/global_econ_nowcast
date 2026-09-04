@@ -192,9 +192,9 @@
       },
       "retail_activity": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-06-01",
+        "last_reference_month": "2026-07-01",
         "last_release_gated_reference_month": "2026-06-01",
-        "observations": 318,
+        "observations": 319,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/NOR.M.TOVM.IX.G47.Y._Z._Z.N",
         "status": "available"
       }
@@ -222,9 +222,9 @@
       },
       "retail_activity": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-06-01",
+        "last_reference_month": "2026-07-01",
         "last_release_gated_reference_month": "2026-06-01",
-        "observations": 318,
+        "observations": 319,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/POL.M.TOVM.IX.G47.Y._Z._Z.N",
         "status": "available"
       }
@@ -240,9 +240,9 @@
       },
       "retail_activity": {
         "first_reference_month": "2000-01-01",
-        "last_reference_month": "2026-06-01",
+        "last_reference_month": "2026-07-01",
         "last_release_gated_reference_month": "2026-06-01",
-        "observations": 318,
+        "observations": 319,
         "series_id": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/SWE.M.TOVM.IX.G47.Y._Z._Z.N",
         "status": "available"
       }
@@ -252,13 +252,13 @@
     "RUS": "True-vintage GDP ends in 2021 Q3."
   },
   "frozen_shadow_forecasts_changed": false,
-  "information_date": "2026-08-30",
+  "information_date": "2026-09-03",
   "regional_aggregation_changed": false,
   "release_lag_days": {
     "industrial_production": 45,
     "retail_activity": 60
   },
-  "row_count": 6190,
+  "row_count": 6193,
   "schema_version": "1.0",
   "selection_use": "country_dashboard_drilldown_only",
   "source": "OECD production and retail activity",

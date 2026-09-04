@@ -8,6 +8,7 @@ Haver call fails, following the same tiered-fallback pattern this file
 already used for FRED-vs-yfinance before Haver was added.
 """
 import io
+import json
 import os
 import re
 import sys
@@ -1010,7 +1011,12 @@ def main():
     # row. Better to drop a column like that here, with a clear reason,
     # than to let it wreck the whole panel's date range downstream.
     panel_start = pd.Timestamp(START_DATE)
-    panel_end = pd.Timestamp.today().normalize().replace(day=1)
+    with open(JSON / "run_config.json") as handle:
+        run_config = json.load(handle)
+    information_date = pd.Timestamp(
+        os.environ.get("NOWCAST_INFORMATION_DATE", run_config["information_date"])
+    )
+    panel_end = information_date.normalize().replace(day=1)
     checked_series = []
     for s in series:
         if s is None:
@@ -1046,7 +1052,6 @@ def main():
     })
     growth_measures.to_csv(CSV / "gdp_growth_measures.csv")
     with open(JSON / "target_metadata.json", "w") as f:
-        import json
         json.dump({**gdp_quarterly.attrs, "validated": True}, f, indent=2, sort_keys=True)
         f.write("\n")
 

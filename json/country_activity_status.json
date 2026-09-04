@@ -134,13 +134,13 @@
     },
     {
       "ar1_mae": 3.981620177390139,
-      "candidate_mae": 3.959735292657434,
+      "candidate_mae": 3.958303577019371,
       "candidate_mae_win": true,
       "country_code": "NOR",
       "country_name": "Norway",
       "development_status": "passes_ar1_benchmark",
       "observations": 21,
-      "relative_mae_improvement_percent": 0.5496477252395765
+      "relative_mae_improvement_percent": 0.5856058421436774
     },
     {
       "ar1_mae": 4.548364672451375,
@@ -154,13 +154,13 @@
     },
     {
       "ar1_mae": 2.7979565238906083,
-      "candidate_mae": 2.8588908389782457,
+      "candidate_mae": 2.8595068550181697,
       "candidate_mae_win": false,
       "country_code": "SWE",
       "country_name": "Sweden",
       "development_status": "benchmark_only",
       "observations": 22,
-      "relative_mae_improvement_percent": -2.177814936270243
+      "relative_mae_improvement_percent": -2.199831577153119
     },
     {
       "ar1_mae": 6.4550676284598625,
@@ -262,7 +262,7 @@
     ],
     "promotion_rule": "Candidate MAE must be strictly below matched-origin AR(1) MAE."
   },
-  "information_date": "2026-08-30",
+  "information_date": "2026-09-03",
   "metadata": {
     "AUS": {
       "country_name": "Australia",

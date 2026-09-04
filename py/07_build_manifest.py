@@ -75,6 +75,8 @@ ARTIFACTS = [
     CSV / "country_activity_forecasts.csv",
     JSON / "country_activity_status.json",
     JSON / "provider_attestation_status.json",
+    CSV / "trade_ip_smoothing_sensitivity.csv",
+    JSON / "trade_ip_smoothing_sensitivity.json",
     CSV / "regional_shadow_forecasts.csv",
     CSV / "regional_shadow_scores.csv",
     JSON / "regional_shadow_status.json",

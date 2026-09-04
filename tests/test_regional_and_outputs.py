@@ -383,6 +383,23 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
         pd.to_datetime(regional_backtest["information_date"])
     ).all()
     assert set(activity_panel["indicator"]) == {"cli", "industrial_production", "retail_activity"}
+    china_activity = activity_panel[
+        (activity_panel["region"] == "china")
+        & activity_panel["indicator"].isin(["industrial_production", "retail_activity"])
+    ]
+    assert set(china_activity["indicator"]) == {"industrial_production", "retail_activity"}
+    assert china_activity["source"].eq("haver").all()
+    assert set(china_activity["series_id"]) == {
+        "H924D@EMERGE", "H924TRS/H924PC@EMERGE"
+    }
+    assert china_activity["value"].gt(0).all()
+    activity_panel_status = json.loads(
+        (ROOT / "json" / "regional_activity_panel_status.json").read_text()
+    )
+    for indicator in ["industrial_production", "retail_activity"]:
+        china_coverage = activity_panel_status["coverage"]["china"][indicator]
+        assert china_coverage["available_members"] == ["CHN"]
+        assert china_coverage["missing_members"] == []
     assert len(activity_backtest) == 441
     assert len(activity_aggregate) == 63
     assert activity_summary["selected_model_id"] == "regional_cli_ip_retail_shrunk_v2"
@@ -452,7 +469,7 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
     ] is True
     assert residual_comparisons["other_advanced"][
         "relative_mae_improvement_percent"
-    ] == pytest.approx(7.2229953895511825)
+    ] == pytest.approx(7.217166044099251)
     assert residual_comparisons["other_emerging"][
         "coverage_passed_all_quarters"
     ] is False
@@ -483,9 +500,9 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
         if item["scope"] == "ppp_aggregate"
     )
     assert aggregate_financial["relative_mae_improvement_percent"] == pytest.approx(
-        -4.031427274013304
+        -3.8749962337533095
     )
-    assert len(credit_panel) == 2471
+    assert len(credit_panel) == 2478
     assert set(credit_panel["region"]) == REQUIRED_REGIONS
     assert credit_panel_status["dimensions"] == [
         "corporate_credit_spread", "market_volatility"
@@ -499,9 +516,15 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
         if item["scope"] == "ppp_aggregate"
     )
     assert aggregate_credit["relative_mae_improvement_percent"] == pytest.approx(
-        -7.4477757203629515
+        -9.512122627019924
     )
     assert provider_attestation["target_attestation"]["country_true_vintage_rows"] == 1150
+    assert provider_attestation["indicator_attestation"]["regional_activity"][
+        "sources"
+    ] == ["haver", "oecd"]
+    assert provider_attestation["indicator_attestation"]["regional_activity"][
+        "china"
+    ]["industrial_production"]["provider_series_ids"] == ["H924D@EMERGE"]
     assert provider_attestation["coverage_attestation"][
         "seven_region_first_release_aggregate_available"
     ] is False
@@ -510,7 +533,7 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
     ] == 0
     assert country_extension_status["regional_aggregation_changed"] is False
     assert country_extension_status["frozen_shadow_forecasts_changed"] is False
-    assert len(country_extension) == 6190
+    assert len(country_extension) == 6193
     assert set(country_extension_status["available_countries"]) == {
         "CHE", "CHL", "COL", "CZE", "DNK", "HUN", "ISL", "ISR",
         "NOR", "POL", "SWE",
@@ -573,6 +596,26 @@ def test_checked_in_user_interfaces_use_governed_language():
     assert "research candidate" not in dashboard.lower()
     assert "illustrative economic research" in dashboard.lower()
     assert "research candidate" in jsx.lower()
+    assert "members:['japan','other_advanced']" in dashboard
+    assert "Other advanced economies incl. Japan" in dashboard
+    assert "Activity and trade" in dashboard
+    assert "Surveys and confidence" in dashboard
+    assert "Financial markets and conditions" in dashboard
+
+
+def test_trade_ip_smoothing_remains_a_governed_sensitivity():
+    sensitivity = json.loads(
+        (ROOT / "json" / "trade_ip_smoothing_sensitivity.json").read_text()
+    )
+    assert sensitivity["source_series_are_already_seasonally_adjusted"] is True
+    assert sensitivity["governance"]["production_panel_changed"] is False
+    assert sensitivity["governance"]["display_model_changed"] is False
+    comparison = sensitivity["paired_comparison"]["trailing_2m_mean"]
+    assert comparison["relative_mae_change_percent"] < 0
+    lower, upper = comparison["squared_loss_block_bootstrap"][
+        "confidence_interval_95"
+    ]
+    assert lower < 0 < upper
 
 
 def test_exporter_fails_closed_contract_is_present():

@@ -4,6 +4,7 @@ from __future__ import annotations
 import io
 import json
 import os
+import time
 
 import pandas as pd
 import requests
@@ -20,12 +21,23 @@ EXCLUDED_COUNTRIES = {"RUS": "True-vintage GDP ends in 2021 Q3."}
 
 def _fetch_oecd_frame(series_id: str) -> pd.DataFrame:
     flow, key = series_id.split("/", 1)
-    response = requests.get(
-        f"https://sdmx.oecd.org/public/rest/v1/data/{flow}/{key}",
-        params={"startPeriod": "2000-01"},
-        headers={**UA, "Accept": "text/csv"},
-        timeout=90,
-    )
+    for attempt in range(5):
+        response = requests.get(
+            f"https://sdmx.oecd.org/public/rest/v1/data/{flow}/{key}",
+            params={"startPeriod": "2000-01"},
+            headers={**UA, "Accept": "text/csv"},
+            timeout=90,
+        )
+        if response.status_code not in {429, 500, 502, 503, 504} or attempt == 4:
+            break
+        retry_after = response.headers.get("Retry-After")
+        requested_delay = float(retry_after) if retry_after else 0.0
+        delay = min(max(requested_delay, 2 ** attempt), 30.0)
+        print(
+            f"  [retry] OECD returned {response.status_code} for {series_id}; "
+            f"retrying in {delay:g}s."
+        )
+        time.sleep(delay)
     response.raise_for_status()
     frame = pd.read_csv(io.StringIO(response.text))
     if not {"REF_AREA", "TIME_PERIOD", "OBS_VALUE"}.issubset(frame):

@@ -7,8 +7,8 @@
   "classification_mismatch": "Mexico and Turkey are assigned here because the accounting target defines other advanced as the OECD residual. This differs from the model's indicator proxy membership and is reported as a specification mismatch.",
   "comparisons": [
     {
-      "ar1_mae": 2.0584632096004176,
-      "candidate_mae": 1.9097805068753722,
+      "ar1_mae": 2.058480209917669,
+      "candidate_mae": 1.909916275182988,
       "candidate_mae_win": true,
       "coverage_passed_all_quarters": true,
       "coverage_threshold": 0.8,
@@ -19,11 +19,11 @@
       "minimum_ppp_coverage": 1.018679841586522,
       "observations": 21,
       "region": "other_advanced",
-      "relative_mae_improvement_percent": 7.2229953895511825
+      "relative_mae_improvement_percent": 7.217166044099251
     },
     {
-      "ar1_mae": 1.4102215157828302,
-      "candidate_mae": 1.6343324133048682,
+      "ar1_mae": 1.4100690543411165,
+      "candidate_mae": 1.6343036006648586,
       "candidate_mae_win": false,
       "coverage_passed_all_quarters": false,
       "coverage_threshold": 0.8,
@@ -34,7 +34,7 @@
       "minimum_ppp_coverage": 0.17486726275344097,
       "observations": 21,
       "region": "other_emerging",
-      "relative_mae_improvement_percent": -15.891893224847838
+      "relative_mae_improvement_percent": -15.902380499267124
     }
   ],
   "complete_seven_region_target": false,

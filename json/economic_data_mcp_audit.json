@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "audit_date": "2026-08-22",
-  "connector": "economic_data_mcp_v0.1.0",
+  "audit_date": "2026-09-03",
+  "connector": "economic_data_mcp_v0.2.0",
   "provider_capability": {
     "true_vintage_provider": "fred",
     "true_vintage_interface": "ALFRED initial_release",

@@ -4,9 +4,9 @@
   "bottom_up_forecast_emitted": true,
   "bottom_up_forecast_rows": 4,
   "comparison_rows": 3,
-  "created_at": "2026-08-30T00:00:00+00:00",
+  "created_at": "2026-09-03T00:00:00+00:00",
   "data_status": "complete",
-  "information_date": "2026-08-30",
+  "information_date": "2026-09-03",
   "model_id": "regional_ppp_aggregate_v1",
   "note": "The orange regional forecast segment uses promoted development candidate regional_cli_ip_retail_shrunk_v2; historical values remain observed regional GDP contributions. Latest-vintage targets and reconstructed release lags still prevent production use.",
   "ppp_weights": {
@@ -29,23 +29,23 @@
   "regional_credit_market_challenger": {
     "comparisons": [
       {
-        "base_model_mae": 3.0650493920985054,
-        "base_model_rmse": 3.9985364500302416,
-        "challenger_mae": 3.043136424899702,
-        "challenger_mae_win": true,
-        "challenger_rmse": 3.9870350331926923,
+        "base_model_mae": 3.0506611081625077,
+        "base_model_rmse": 3.931556849300451,
+        "challenger_mae": 3.261259527701424,
+        "challenger_mae_win": false,
+        "challenger_rmse": 4.138290033053322,
         "observations": 21,
-        "relative_mae_improvement_percent": 0.7149303125520059,
+        "relative_mae_improvement_percent": -6.903369862205541,
         "scope": "china"
       },
       {
-        "base_model_mae": 2.3562452929824973,
-        "base_model_rmse": 4.358405310896649,
-        "challenger_mae": 2.3680375978367008,
+        "base_model_mae": 2.3563311137642904,
+        "base_model_rmse": 4.358529415508548,
+        "challenger_mae": 2.368090752882681,
         "challenger_mae_win": false,
-        "challenger_rmse": 4.424429829050647,
+        "challenger_rmse": 4.424753272089147,
         "observations": 21,
-        "relative_mae_improvement_percent": -0.5004701713070353,
+        "relative_mae_improvement_percent": -0.49906564700087713,
         "scope": "euro_area"
       },
       {
@@ -69,23 +69,23 @@
         "scope": "japan"
       },
       {
-        "base_model_mae": 1.8804903076167419,
-        "base_model_rmse": 3.3480980638628948,
-        "challenger_mae": 1.9300511456365226,
+        "base_model_mae": 1.874588771905854,
+        "base_model_rmse": 3.340325060169447,
+        "challenger_mae": 1.909009580103272,
         "challenger_mae_win": false,
-        "challenger_rmse": 3.2718249503468764,
+        "challenger_rmse": 3.261298767648543,
         "observations": 21,
-        "relative_mae_improvement_percent": -2.6355274376602424,
+        "relative_mae_improvement_percent": -1.8361791510371153,
         "scope": "other_advanced"
       },
       {
-        "base_model_mae": 1.3641381165845585,
-        "base_model_rmse": 1.6900931282566087,
-        "challenger_mae": 1.4662441552665821,
+        "base_model_mae": 1.3659496024102693,
+        "base_model_rmse": 1.6898905874108732,
+        "challenger_mae": 1.4727285992349626,
         "challenger_mae_win": false,
-        "challenger_rmse": 1.828808192840983,
+        "challenger_rmse": 1.8319686707922826,
         "observations": 21,
-        "relative_mae_improvement_percent": -7.485022039972768,
+        "relative_mae_improvement_percent": -7.817198865630015,
         "scope": "other_emerging"
       },
       {
@@ -99,13 +99,13 @@
         "scope": "united_states"
       },
       {
-        "base_model_mae": 1.5061105295845012,
-        "base_model_rmse": 3.2328137743392467,
-        "challenger_mae": 1.6182822639287255,
+        "base_model_mae": 1.4944685853373754,
+        "base_model_rmse": 3.222043698861021,
+        "challenger_mae": 1.6366242697969564,
         "challenger_mae_win": false,
-        "challenger_rmse": 3.383606381590384,
+        "challenger_rmse": 3.3938904319211067,
         "observations": 21,
-        "relative_mae_improvement_percent": -7.4477757203629515,
+        "relative_mae_improvement_percent": -9.512122627019924,
         "scope": "ppp_aggregate"
       }
     ],
@@ -141,7 +141,7 @@
     "vintage_quality": "true_vintage"
   },
   "regional_indicator_candidate": {
-    "aggregate_relative_mae_improvement_percent": -40.650614679480555,
+    "aggregate_relative_mae_improvement_percent": -40.636691407970446,
     "backtest_id": "regional_cli_vs_ar1_matched_origin_v1",
     "bottom_up_rows": 4,
     "coverage": {
@@ -220,39 +220,39 @@
   "regional_multi_indicator_candidate": {
     "aggregate_metrics": {
       "regional_cli_ip_retail_shrunk_v2": {
-        "ar1_bias": 0.7848295387365684,
-        "ar1_mae": 1.6666368486487686,
-        "ar1_rmse": 3.7770040935663105,
-        "candidate_bias": 0.5492166939929609,
-        "candidate_mae": 1.506110529584501,
+        "ar1_bias": 0.7847211263397663,
+        "ar1_mae": 1.6664218607312544,
+        "ar1_rmse": 3.7765511987487437,
+        "candidate_bias": 0.5716025916019115,
+        "candidate_mae": 1.4944685853373754,
         "candidate_mae_win": true,
-        "candidate_rmse": 3.2328137743392467,
+        "candidate_rmse": 3.222043698861021,
         "observations": 21,
-        "relative_mae_improvement_percent": 9.631751463698578,
+        "relative_mae_improvement_percent": 10.318712172824172,
         "scope": "ppp_aggregate"
       },
       "regional_cli_ip_shrunk_v2": {
-        "ar1_bias": 0.7848295387365684,
-        "ar1_mae": 1.6666368486487686,
-        "ar1_rmse": 3.7770040935663105,
-        "candidate_bias": 0.5848202039658542,
-        "candidate_mae": 1.5183208732823155,
+        "ar1_bias": 0.7847211263397663,
+        "ar1_mae": 1.6664218607312544,
+        "ar1_rmse": 3.7765511987487437,
+        "candidate_bias": 0.601042501717329,
+        "candidate_mae": 1.506047744176194,
         "candidate_mae_win": true,
-        "candidate_rmse": 3.245050468921006,
+        "candidate_rmse": 3.2344595169347077,
         "observations": 21,
-        "relative_mae_improvement_percent": 8.899117734418317,
+        "relative_mae_improvement_percent": 9.6238605802186,
         "scope": "ppp_aggregate"
       },
       "regional_cli_shrunk_v2": {
-        "ar1_bias": 0.7848295387365684,
-        "ar1_mae": 1.6666368486487686,
-        "ar1_rmse": 3.7770040935663105,
-        "candidate_bias": 0.608366094390589,
-        "candidate_mae": 1.545140565439825,
+        "ar1_bias": 0.7847211263397663,
+        "ar1_mae": 1.6664218607312544,
+        "ar1_rmse": 3.7765511987487437,
+        "candidate_bias": 0.608245502303779,
+        "candidate_mae": 1.5448749168897769,
         "candidate_mae_win": true,
-        "candidate_rmse": 3.3748033783834823,
+        "candidate_rmse": 3.3743329726500835,
         "observations": 21,
-        "relative_mae_improvement_percent": 7.289907414890485,
+        "relative_mae_improvement_percent": 7.2938879827308964,
         "scope": "ppp_aggregate"
       }
     },
@@ -272,10 +272,10 @@
     "promotion_gate": {
       "criteria": {
         "aggregate_loss_improvement_95pct_confidence": {
-          "actual_mean_candidate_minus_ar1": -0.16052631906426718,
+          "actual_mean_candidate_minus_ar1": -0.17195327539387942,
           "confidence_interval_95": [
-            -0.430075183832023,
-            -0.004574059912635643
+            -0.4387124159938314,
+            -0.011317042877574785
           ],
           "passed": true,
           "threshold": "upper bound below zero"
@@ -291,7 +291,7 @@
           "threshold": 20
         },
         "positive_aggregate_mae_improvement": {
-          "actual_percent": 9.631751463698578,
+          "actual_percent": 10.318712172824172,
           "passed": true,
           "threshold_percent": 0.0
         },
@@ -320,8 +320,8 @@
     "backtest_rows": 42,
     "comparisons": [
       {
-        "ar1_mae": 2.0584632096004176,
-        "candidate_mae": 1.9097805068753722,
+        "ar1_mae": 2.058480209917669,
+        "candidate_mae": 1.909916275182988,
         "candidate_mae_win": true,
         "coverage_passed_all_quarters": true,
         "coverage_threshold": 0.8,
@@ -332,11 +332,11 @@
         "minimum_ppp_coverage": 1.018679841586522,
         "observations": 21,
         "region": "other_advanced",
-        "relative_mae_improvement_percent": 7.2229953895511825
+        "relative_mae_improvement_percent": 7.217166044099251
       },
       {
-        "ar1_mae": 1.4102215157828302,
-        "candidate_mae": 1.6343324133048682,
+        "ar1_mae": 1.4100690543411165,
+        "candidate_mae": 1.6343036006648586,
         "candidate_mae_win": false,
         "coverage_passed_all_quarters": false,
         "coverage_threshold": 0.8,
@@ -347,7 +347,7 @@
         "minimum_ppp_coverage": 0.17486726275344097,
         "observations": 21,
         "region": "other_emerging",
-        "relative_mae_improvement_percent": -15.891893224847838
+        "relative_mae_improvement_percent": -15.902380499267124
       }
     ],
     "country_first_release_rows": 1150,

@@ -1,35 +1,35 @@
 {
   "artifacts": {
-    "csv/backtest_report.csv": "5662e2cce0584d0afa0cd2f9410deea18e56734b70166a415be4076557653a19",
-    "csv/country_activity_backtest.csv": "aeec7597645e1c33cca61bd79abe16ed667777b034f5a8df730a36ed2aad586a",
-    "csv/country_activity_forecasts.csv": "36e857db85750830a5b13632bf1280c4c6e2f184d514076abb40a0b8660e9729",
-    "csv/country_indicator_extension.csv": "0b959c11567839b8a5e54168c951a5a4476a77da06a99abd452c3c2823383661",
-    "csv/dynamic_factor_forecasts.csv": "6e5d81ae52f5d707ca2faa948ef2634f18e31d4b679d5c5efcda359558da0a78",
-    "csv/quarterly_decomposition_elastic_net.csv": "5a2586d2b083d89f306e59733fccebcef02aa192b9770c20e0430494b55021d4",
-    "csv/quarterly_decomposition_static_pca.csv": "9f02985f2e3b6b08992fd944c23b47e652baafe20c97c41fd11d51bd9e01c837",
-    "csv/regional_activity_backtest.csv": "36baad081fc2e32d019f8f27a5f0fee899ebe1c39b2a5ebba8f87bd8338d2512",
-    "csv/regional_activity_backtest_aggregate.csv": "56a9a4dd87a65ee44de0f70bff7108d85207350e4145382ba7eb211370446680",
-    "csv/regional_activity_backtest_first_release.csv": "7252d614f00c57fb1eae0a067f8900c6ab3c835d77549adf00c7de3318b66cac",
-    "csv/regional_activity_bottom_up_forecasts.csv": "acb198724194a8e763b3bf0c29fd0c5bade98263058dda545a6c442044be0bd2",
-    "csv/regional_activity_comparison.csv": "b77b3972ded919310188467b03bcc0235eb4c78986cd95391ad04598346af1bc",
-    "csv/regional_activity_forecasts.csv": "847a2da2575cdf1a4f6996a19906211f3e9f7baa9b8098de4a29bb577cfbc90a",
-    "csv/regional_activity_panel.csv": "043e961fb7ae7ab8b163e6414409cf166ce8dbb4a3b1ec0e111fb366ac4e8bdc",
-    "csv/regional_backtest.csv": "85332405fb266d22bc2e91008342284c94a7006817979ee0e1809846deb875b0",
-    "csv/regional_backtest_aggregate.csv": "07df349ba66e6bd43066950b516f10af5e9a3db1e5281608164eb6d9a212739f",
-    "csv/regional_benchmark_forecasts.csv": "37554ea1b8511b746179924c1a5525cd81f65c3416e1d90505fe0c889d1fc5d5",
-    "csv/regional_bottom_up_forecasts.csv": "6b47d128a9b9e0dff35812bd073d81feadebffb1a837eb601fc605ecaeeaaf15",
-    "csv/regional_candidate_comparison.csv": "ac1436f79f304141a118f61e3d79422acbb64a6b3a86cff18be20e04ce1f69be",
-    "csv/regional_cli_bottom_up_forecasts.csv": "3aaf375a4a5ec0e2766cba5cd8ecd8970307d451d71bbafebb8c1f866f6422b0",
-    "csv/regional_cli_bridge_forecasts.csv": "14ebde718b6f94c09babe143d19e903a852c17969914ae423563e3a8b576701e",
-    "csv/regional_comparison.csv": "d9c8b1bb252936b4b89fd5503f0d3080827da99c6b3a99219db71dfc121987e0",
-    "csv/regional_credit_market_backtest.csv": "3bdbd421d0a31ba1b788adfe92e56e2931a7ef49390bf767298fcf4060a907df",
-    "csv/regional_credit_market_backtest_aggregate.csv": "6091db9a6a7895d8612fff50c81902ebee8123f39af93e101d23f9295d61cf38",
-    "csv/regional_credit_market_panel.csv": "1ca62986f56b1eb5f58bf95fe7a120366aad70e761a9034f93a19fe5fdd5e89f",
-    "csv/regional_financial_backtest.csv": "8b05179e4ada08fe5d073ccceb3f784fa56d2c9d58b684dc875f809e85036487",
-    "csv/regional_financial_backtest_aggregate.csv": "685901f4ec88841f0c2df152af87b6722a856419b8c482caa0fa64bf25a6fbfa",
-    "csv/regional_financial_panel.csv": "4233a8a30e66f56d05caa673676acdbfc90ece79e94c836d15bc7e569f25da43",
+    "csv/backtest_report.csv": "626fb4370e2895d1872ace8a31cb1e4e1dde8cf42b12eff0f38b2cf1976b3c0c",
+    "csv/country_activity_backtest.csv": "7b9c0f27c79ea212d98cbcbc3bea5902932224c77e1200490af014de06773f78",
+    "csv/country_activity_forecasts.csv": "5a4e2b2c82c5590b928ad1b24817bf3e30e5e74801949308e8eea276a2761bec",
+    "csv/country_indicator_extension.csv": "2f519986af4d86d945bcb2b7a5b147dc58f1f23f74d5e42ecc4ecad5b9b2ebde",
+    "csv/dynamic_factor_forecasts.csv": "6049b3de3e76d0b80994e7e4e369402c573e6abdcd9ca9da3f75c17866c7204b",
+    "csv/quarterly_decomposition_elastic_net.csv": "f7c74cfae580739dd27ef1d352a43f156e5ad1ce52dfb3335c512d5474638f72",
+    "csv/quarterly_decomposition_static_pca.csv": "3160279a4d3f604e7c1287f6510165db8fb4a78cc4e70b7f486c6da687f0de09",
+    "csv/regional_activity_backtest.csv": "2238b3b0c50f810fe6fa59095327536b9a8b4c57a141292b005338c00f817846",
+    "csv/regional_activity_backtest_aggregate.csv": "2b43aa4a0818c099e5ba74e48c59791222bc71aa3d2d71e8d41fb72c6a974748",
+    "csv/regional_activity_backtest_first_release.csv": "1c23b6aab8b7ce17163f49ed5aa1e07aff9efd696e9ab79617e1b74f20967b0a",
+    "csv/regional_activity_bottom_up_forecasts.csv": "ddf315456c5b854225462cf83731df5a22f6ae0153b2cd6a6f19c3832b637fd0",
+    "csv/regional_activity_comparison.csv": "f2da3ea33e370db66e952943ac340b7c21646500a6a30fc7f57a0c1863948acf",
+    "csv/regional_activity_forecasts.csv": "4e282436239b42132b0b2eaeef84bbb8058a5583ea2ddb630a28c3a614ba37d1",
+    "csv/regional_activity_panel.csv": "1fe1b14644b83376f1ce71912f8e1f896e230256fb141ec7082ef44ef79b0045",
+    "csv/regional_backtest.csv": "6367ada0c7b24cd2a34e5e9aa8fde057ba1cf0f3de70a02fb489281ab454db1c",
+    "csv/regional_backtest_aggregate.csv": "216808d9158a3e58c3302c65bc175ffb769d9300609998b3cd3bc313060c4a4d",
+    "csv/regional_benchmark_forecasts.csv": "13adebbac0b9c9649720a5acb617f9ace43756434c5470ddba4ddd9352b90c89",
+    "csv/regional_bottom_up_forecasts.csv": "ba364a43fbb7e9952c260097bee2746f307020ffe0eb50982f3370798a95ec53",
+    "csv/regional_candidate_comparison.csv": "28ebd54464d142ea29e677d8e5f65774ae5c15bba331c7d9de7ec1d1f95f7746",
+    "csv/regional_cli_bottom_up_forecasts.csv": "81041b88a478219271b8fa3faca74f9dc71b54f13cf981291ded9d0eecf8169d",
+    "csv/regional_cli_bridge_forecasts.csv": "f4f6097419edce1b285820980111fc1992d56f501630de0eaeebb174b0aae38f",
+    "csv/regional_comparison.csv": "27fb48d7023ba094bdc06909ad6d03d15764b6d055701166551ec1d999fdd777",
+    "csv/regional_credit_market_backtest.csv": "00b8edd6b6da28ec99f120bc9aa0c1a55f70efde0e1e980cd61a0bcf8cb1aedc",
+    "csv/regional_credit_market_backtest_aggregate.csv": "96e832689a7e693244eeed29b2cd59bc16eb961da2aaea9f4fd3d3ee09cab255",
+    "csv/regional_credit_market_panel.csv": "c6cdd08a7a2dc4409aa6f3f477f4327834e961faa0b9537284b28986af81e69d",
+    "csv/regional_financial_backtest.csv": "38b07e0a6770a02e034ebfa08d30e42f70bb6845fe3f7b24df422f170dab30df",
+    "csv/regional_financial_backtest_aggregate.csv": "46d59b92c238e4cdd92e7de44ec0a27f6db834135b7413f8711c27ee4970a5b1",
+    "csv/regional_financial_panel.csv": "7e3a427c0228ff079e68e48a9b4600e8b7ad8d2cf39756b8c91530555cc4bd9b",
     "csv/regional_gdp_first_release.csv": "bbbd3e893cef83829a213d3d75e49871611f5736d0360cad831204453767234d",
-    "csv/regional_gdp_growth.csv": "c9dc6663d2cb808347883cb24ae65279496da5ef7019e6e1fa1368f0d1377e1b",
+    "csv/regional_gdp_growth.csv": "4e8f755f4904583077f801a7c2ff0dbb19f9d78294a5ed69128596a5e4b9f773",
     "csv/regional_indicator_panel.csv": "288c149147630a32ad37109e619975a737f93aba069ca54c6c284f4bb2a8fd08",
     "csv/regional_ppp_weights.csv": "d8e4523a10f6a8ddbd4b800b0cfd632089c3e8971fcab7d6e094ab26aa57e834",
     "csv/regional_ppp_weights_annual.csv": "46059a5dd73364f5cb68a676335506682c11e68ce698d529b196f738a4bde840",
@@ -37,35 +37,37 @@
     "csv/regional_shadow_scores.csv": "6e3cafe736068f90170750201b6b3960017ccc471c4cc0134231b19b40770984",
     "csv/residual_country_gdp_first_release.csv": "efca93ae268dea58fdc3df3e330a9ee5e8edbd4f5779c8a189823679512902dd",
     "csv/residual_country_ppp_weights.csv": "135059f679207aa2dab08599726f0a0458e6169a6375822b39df2a2047a38811",
-    "csv/residual_group_backtest_first_release.csv": "d114805de54ab22541605adf011fd98193f36629512098f16164e3228a17936e",
+    "csv/residual_group_backtest_first_release.csv": "12fb4660825685b87a0edba13854628dc1d093cacc2288212bb825883a2c24ab",
     "csv/residual_group_first_release_proxies.csv": "69f60520b4d1bb103418f84f7c0f0257bdfb6b396b38dc6ca2dbed14f1ae9c7b",
-    "html/dashboard.html": "a61d9a40752c179449fed11cd0e8c7bd2345970da93d4e682586bbab97b0d6f4",
-    "json/backtest_summary.json": "ffbcffb658129167c8fea0abb50fba3cc301146ca3df54680eab51ee6a6eacc8",
-    "json/country_activity_status.json": "de76a014fff6e1ccdaa40967b79ef6d437fc5e923edb2b55fbd5ecf8d067a531",
-    "json/country_indicator_extension_status.json": "085912121c8840a5bd841c1d411e552e498bee4f4901b771b3545679dc404660",
-    "json/decomposition_export.json": "d27c6832f3af80d26604e4af8378b103a4eba1c2779e999351b9b3ebb5e086c6",
-    "json/dynamic_factor_news.json": "1ae604a0bb7a3f81e162a53f76070d8ab57b48c4d2e2bdfdec37a65aed6e978c",
-    "json/model_registry.json": "16f89b7ea85ecb22c0fe9178c2d8ce5a6cb57a6b9a39f72f44f1dbb8ccdeb3a6",
-    "json/provider_attestation_status.json": "a2d6a05c54f2b530c67e3a33812457c8624859e20a5be8a1fc4cd6339c8a0339",
-    "json/regional_activity_backtest_summary.json": "9f425732aa60a946f87e9ff0d99194d2e3f4d480f989124214a628043a900589",
-    "json/regional_activity_panel_status.json": "1aeb17f1414fc5b8905c01383b5643f981bd16bb6ffd7b1de11eef4222bf29cc",
-    "json/regional_backtest_summary.json": "0a1507e9444efa0e91ba80e43da4391ac33c8ff3e7ba8113ec8b08446614aeb1",
-    "json/regional_credit_market_backtest_summary.json": "62193098ca48aa8e981722d092b6b2d727508521d71988363bbdde6ad3d6062f",
-    "json/regional_credit_market_panel_status.json": "47d380b190a048c7e89521ff7fc2dc2f5cef9267951e13a8139b964937286894",
-    "json/regional_financial_backtest_summary.json": "8fca3f36833abde2cc5d1afe8ce043a371ff6b5c33a4fc5872a2b10bb71004e0",
-    "json/regional_financial_panel_status.json": "d6876ae9148a78c2ca8a6589c6c7991593a97d346c8f42e3e3957c4c9a674df1",
-    "json/regional_first_release_backtest_summary.json": "bad82ba7698d94c2064c2269da8ede21af901d36887588c3c767d727d53fe80c",
-    "json/regional_gdp_vintage_status.json": "fbb005a2fb89f1af32ba8188d9242c9a20fe4dd89edc7cfe48c12695b7613115",
-    "json/regional_model_status.json": "75dccd66cc1ccab9ccf7cf8c810a57ec2910bc86dfcf1d7a4747f32b659b4b0d",
-    "json/regional_shadow_status.json": "cee939efde133956e1cfa22054c2d01a222a1bafb4cb630774c872bfddec511e",
-    "json/residual_vintage_status.json": "3beb0678362df63185b3721712e8a533b6d21d93d41213119e2133fa624b8da3",
-    "pdf/global_gdp_nowcast.pdf": "a919d482672370050aca19be12544ae1c09d98fcc8882046cf60e7c57b3f10a2",
+    "csv/trade_ip_smoothing_sensitivity.csv": "b2d9d42c0f1d773900b96ba290a5d3037ae95a28ccafa403ec43c7128260a17f",
+    "html/dashboard.html": "ccae279b9804f4f720c7e8b92b4c8e3248bf9f6bae710ce9a312e5527109377c",
+    "json/backtest_summary.json": "8ea72e701d5360641fa8a44a45470ea87ed760fafc5dca766abe7d0c5ea949d2",
+    "json/country_activity_status.json": "0e32133729c321bc072d49e6aa53cd74afa400ed4ef573c37b0c4c7b3ba88e74",
+    "json/country_indicator_extension_status.json": "f15d28a2ebd09cd43c494910ec2e71032e58e9f939536c0b881e3b947a965440",
+    "json/decomposition_export.json": "70686c04311ac7836b778fb1358b18559c2f67e7fc4761b4668139a4824ada26",
+    "json/dynamic_factor_news.json": "6dd424a26af765d43faf6e0512255f52aaf9af43452c3ff165962aeb7f8d7d26",
+    "json/model_registry.json": "81f4f2cee1639d32c2898c5d4c1a6a1b176b244da23bce146cfe3919bf264e73",
+    "json/provider_attestation_status.json": "9e9f65b0c97f4172ba9fad920ce09cd118f98a7cf4844ae9c235814ba79c25eb",
+    "json/regional_activity_backtest_summary.json": "44b72d1c53fb731318f1213e5404e43df4eddcf6a706279a8403f56159a1bb05",
+    "json/regional_activity_panel_status.json": "32f09f419db698ebaea904028824cc11a6adc9e46ecae565a46edc655b7024a5",
+    "json/regional_backtest_summary.json": "6c0edde89e801458006372b3d27f811a8d2c2bf199a1a442cd9bd8ccd7761477",
+    "json/regional_credit_market_backtest_summary.json": "e1903abd207f9c3eb008c4a1b146e62ca0571f2abab54ea8d6409d9dfbf0257b",
+    "json/regional_credit_market_panel_status.json": "fe92a9d15012168fb26d29ab81e9c58ebb00e7641aa0c4373d1d8836a4238081",
+    "json/regional_financial_backtest_summary.json": "03454104b32737e5fd876648380f22167884858d95100d39924221e2045fd9cc",
+    "json/regional_financial_panel_status.json": "1f6bdb97b072c51c1acbf5f250b2bb8c2aead3949c4cf0f484a4fb5b6af650a0",
+    "json/regional_first_release_backtest_summary.json": "a372dd18b08b6051e3a8f8e27d35e27aa525d9820e97cac3d7dd3d94c9e20cad",
+    "json/regional_gdp_vintage_status.json": "029951f67d39ac97c941f72acb9ac560b57641a8d3d41622f414de55dd75ba48",
+    "json/regional_model_status.json": "80410618efff354574eb1968e0036aab26765df0fcc8833fe7d38b4d2cad40d9",
+    "json/regional_shadow_status.json": "1410c279ee4c19b0af5310e98238d85cc23c2fb669ec24c3929b5b2a51c38958",
+    "json/residual_vintage_status.json": "ffdb2c81541f49cc0185a4f9e512f239ad3903af3eb2553da2a7b7c0ff2d46f1",
+    "json/trade_ip_smoothing_sensitivity.json": "567d4e7f25d95a0a7fdc2feeb44f22a03c474d091fc8142de328686c3522f4e2",
+    "pdf/global_gdp_nowcast.pdf": "cc6b4df536198280b4eb5f0c48479731038c2874ac89e7299e03d80d28cc2e11",
     "png/decomposition_elastic_net_raw.png": "3c98545d9320ef6885c9167fe8e2ab024000dd0e2687347228982836a70245fe",
     "png/decomposition_elastic_net_raw_2022.png": "f2a8a783956083bda3792aa82cc04ba4fb65d679d208807152c76e88843e9902",
-    "png/decomposition_static_pca.png": "de0fb367ff3832b65a6e8a9401fadae2a7547b47f61c6b8ea67d4da280404e45",
-    "png/decomposition_static_pca_2022.png": "79893f1397f7ed3d28568cff3c8438ad9f5d25a8f90ebe601b59249bd682a41d",
-    "png/validation_fit.png": "0e9f576c17aedeb7a1ce179979341558ba7a17f8b761c0d229b1d44c2ecb703a",
-    "png/validation_fit_2022.png": "377e92951a9b277a0047f603bd2e38fbbe3864fe3759bc565bfb5b9aaeea378b"
+    "png/decomposition_static_pca.png": "d351350383c49faa1a6aa723fad69887cc293d5e184800a78bc8681212b0e6bc",
+    "png/decomposition_static_pca_2022.png": "7f5df80dacc92c6d1244140f091a9d80777b4aadf9059a0921636f4b7b106581",
+    "png/validation_fit.png": "b0ec99746b2da318e728ed64743f2d547a3adc03358a22482626de1e12b3e075",
+    "png/validation_fit_2022.png": "df5784f904f2bc54b1a1e62a775d4c89227ec986125af77ba3d92e200ac41e7b"
   },
   "environment": {
     "matplotlib": "3.7.5",
@@ -77,24 +79,24 @@
   },
   "evidence_status": "development_only",
   "git": {
-    "commit": "e0e642b0f83f9a35087fcedb32ab879a35946912",
+    "commit": "9495460f28ce9d109b1d120182f7c11fac79b010",
     "dirty": true,
-    "working_tree_sha256": "97e822cb71a2890498b3b4a073e0a6fdeb1e6814b71b708453011ce5526f690e"
+    "working_tree_sha256": "3d40698d553e66f5b0ae139ea139890126ab31906df44829651a8eaef2b3ddb1"
   },
-  "information_date": "2026-08-30",
+  "information_date": "2026-09-03",
   "inputs": {
     "csv/gdp_quarterly.csv": "0e16335f80c5c6f4bcc8990c3db65a3e7df4cd5bb733befa270f6a00edeebec9",
-    "csv/panel_monthly.csv": "45691798b3a80a709e37b65d86a727a05ff221bd0a850e0dd73baa0b74f9b2ba",
-    "json/asof_data_manifest.json": "76fe6b2ef54b42977f9a9b751ed38d2f973d7206b63147a45474cbce9a7a2447",
-    "json/economic_data_mcp_audit.json": "79916cda09dea3517cc2cf24ede061014ec5c88d76d842b162a9c7c8ad00b713",
-    "json/regional_catalog.json": "7d43c1d82dbaef9f35daaa7f3935397cd0a5afdf773e7e62cef0a74fcf8a5c56",
-    "json/regional_financial_conditions_catalog.json": "e9ef3b7d28a7b6b00f53c7fd44966f7b7ef94644ede9fbfd678c4d4e89368faf",
+    "csv/panel_monthly.csv": "5546308b8cdf467f60b4f6970ff1bfe16a876884131a53cacb5c761fa92ba003",
+    "json/asof_data_manifest.json": "f8fb325b2a6e3512ef65fedd9292d929287e76b07f7891b614dfa9cc4c485b8a",
+    "json/economic_data_mcp_audit.json": "244b76bbea7111e1c8d93c45cfcee3a51b39104a1ccaafa497baa6b8bac5b592",
+    "json/regional_catalog.json": "9547cccce679e8a0b7ccae6af7236d10186a61c042c16db3e5e12c9f365290b0",
+    "json/regional_financial_conditions_catalog.json": "d28e37fc19c8c49c07b569bcaf9ce07eb7e1e6da3aa6e7841b30b310084a7ea2",
     "json/regional_first_release_snapshot.json": "6b0e9e1321fb2f111ff1601509dadcd87cb9941d80ae38f95956ab4e6bf04019",
     "json/regional_vintage_catalog.json": "76570e6e6b09ae03502114ba48a3f1d7088b0634353ac9100f5558a616d1e15e",
     "json/residual_first_release_snapshot.json": "95a50f0aad8491cdbee848b7ad8fe9052553db619a52598be04bd5dbfa088aaa",
     "json/residual_ppp_snapshot.json": "e595fd781ab715492690d9538d4c9a8041ee55e57ca1e083f6e563605f0560c1",
     "json/residual_vintage_catalog.json": "dc7a237621a947c6d676cb6bfd110dfe3b06b72f389eaa8fc029b9bb94ea491e",
-    "json/run_config.json": "8107b03edf6a637ccb2aa193cb95600e5c431910953be4ae5ca836ee94eb6905",
+    "json/run_config.json": "a69e329062db338220e20f1488e2dbd8956587d77be94a443a37ce7073647945",
     "json/series_catalog.json": "607b1d2694edb51681b882e7c30e2fc331145a27029b2df9561f4257d9306f69",
     "json/target_metadata.json": "a5ee4231872affc8f067a9e7226bcaf1d06d5bace219aa8d8ba3cc575211baef"
   },
@@ -125,7 +127,7 @@
         "prospective_start_quarter": "2026-04-01",
         "required_first_release_quarters": 8,
         "role": "research_candidate",
-        "specification_frozen_on": "2026-08-30",
+        "specification_frozen_on": "2026-09-03",
         "state": "shadow",
         "validated": false
       }
@@ -160,22 +162,56 @@
     "covid_stringency"
   ],
   "provider_attestation": {
-    "connector": "economic_data_mcp_v0.1.0",
+    "connector": "economic_data_mcp_v0.2.0",
     "indicator_attestation": {
       "bis_policy_rate": {
         "provider_release_dates_available": false,
         "release_date_quality": "release_lag_reconstruction",
-        "row_count": 4224
+        "row_count": 4232
       },
       "fred_credit_market": {
         "provider_release_dates_available": true,
         "release_date_quality": "provider_observation_date_latest_vintage",
-        "row_count": 2471
+        "row_count": 2478
       },
-      "oecd_activity": {
+      "regional_activity": {
+        "china": {
+          "industrial_production": {
+            "available_members": [
+              "CHN"
+            ],
+            "last_provider_reference_month": "2026-07-01",
+            "last_release_gated_reference_month": "2026-06-01",
+            "member_sources": [
+              "haver"
+            ],
+            "missing_members": [],
+            "provider_series_ids": [
+              "H924D@EMERGE"
+            ]
+          },
+          "retail_activity": {
+            "available_members": [
+              "CHN"
+            ],
+            "last_provider_reference_month": "2026-07-01",
+            "last_release_gated_reference_month": "2026-06-01",
+            "member_sources": [
+              "haver"
+            ],
+            "missing_members": [],
+            "provider_series_ids": [
+              "H924TRS/H924PC@EMERGE"
+            ]
+          }
+        },
         "provider_release_dates_available": false,
         "release_date_quality": "release_lag_reconstruction",
-        "row_count": 13554
+        "row_count": 14194,
+        "sources": [
+          "haver",
+          "oecd"
+        ]
       }
     },
     "target_attestation": {
@@ -202,7 +238,7 @@
     "Other emerging country vintages fail the 80%-105% PPP reconciliation band."
   ],
   "publication_status": "research_candidate",
-  "run_id": "d55ef081e3f22eae6d94",
+  "run_id": "99a9c3541605f6f42afc",
   "schema_version": "2.0",
   "source_composition_verified": false,
   "target_definition": {

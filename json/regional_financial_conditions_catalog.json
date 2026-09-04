@@ -1,7 +1,7 @@
 {
   "audit_date": "2026-08-22",
   "broader_challenger": {
-    "aggregate_relative_mae_improvement_percent": -7.4477757203629515,
+    "aggregate_relative_mae_improvement_percent": -9.512122627019924,
     "decision": "retain selected regional model",
     "development_gate_passed": false,
     "dimensions": [
@@ -10,7 +10,7 @@
     ],
     "frozen_shadow_forecasts_changed": false,
     "model_id": "regional_cli_ip_retail_credit_market_development_v4",
-    "regional_wins": 2,
+    "regional_wins": 1,
     "selected_model_changed": false,
     "status": "evaluated_and_rejected"
   },

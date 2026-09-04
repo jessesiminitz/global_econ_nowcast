@@ -2,17 +2,31 @@
   "coverage": {
     "china": {
       "industrial_production": {
-        "available_members": [],
-        "last_release_gated_reference_month": null,
-        "missing_members": [
+        "available_members": [
           "CHN"
+        ],
+        "last_provider_reference_month": "2026-07-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "member_sources": [
+          "haver"
+        ],
+        "missing_members": [],
+        "provider_series_ids": [
+          "H924D@EMERGE"
         ]
       },
       "retail_activity": {
-        "available_members": [],
-        "last_release_gated_reference_month": null,
-        "missing_members": [
+        "available_members": [
           "CHN"
+        ],
+        "last_provider_reference_month": "2026-07-01",
+        "last_release_gated_reference_month": "2026-06-01",
+        "member_sources": [
+          "haver"
+        ],
+        "missing_members": [],
+        "provider_series_ids": [
+          "H924TRS/H924PC@EMERGE"
         ]
       }
     },
@@ -137,15 +151,19 @@
       }
     }
   },
-  "coverage_rule": "Use only verified provider-native member series; do not substitute or impute structurally unavailable country indicators.",
+  "coverage_rule": "Use verified provider-native member series. The China retail block is an explicitly labeled ratio of two Haver country series (SA nominal retail sales divided by SA CPI); do not otherwise substitute or impute structurally unavailable country indicators.",
   "indicator_counts": {
     "cli": 5406,
-    "industrial_production": 4134,
-    "retail_activity": 4014
+    "industrial_production": 4453,
+    "retail_activity": 4335
   },
-  "information_date": "2026-08-30",
-  "row_count": 13554,
+  "information_date": "2026-09-03",
+  "row_count": 14194,
   "schema_version": "1.0",
-  "source": "OECD",
+  "source": "OECD and Haver",
+  "sources": [
+    "haver",
+    "oecd"
+  ],
   "vintage_quality": "release_lag_reconstruction"
 }

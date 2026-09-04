@@ -1,5 +1,5 @@
 {
-  "connector": "economic_data_mcp_v0.1.0",
+  "connector": "economic_data_mcp_v0.2.0",
   "coverage_attestation": {
     "china": {
       "conclusion": "No compatible quarterly China real-GDP series is exposed by the only true-vintage provider.",
@@ -27,28 +27,62 @@
     "bis_policy_rate": {
       "provider_release_dates_available": false,
       "release_date_quality": "release_lag_reconstruction",
-      "row_count": 4224
+      "row_count": 4232
     },
     "fred_credit_market": {
       "provider_release_dates_available": true,
       "release_date_quality": "provider_observation_date_latest_vintage",
-      "row_count": 2471
+      "row_count": 2478
     },
-    "oecd_activity": {
+    "regional_activity": {
+      "china": {
+        "industrial_production": {
+          "available_members": [
+            "CHN"
+          ],
+          "last_provider_reference_month": "2026-07-01",
+          "last_release_gated_reference_month": "2026-06-01",
+          "member_sources": [
+            "haver"
+          ],
+          "missing_members": [],
+          "provider_series_ids": [
+            "H924D@EMERGE"
+          ]
+        },
+        "retail_activity": {
+          "available_members": [
+            "CHN"
+          ],
+          "last_provider_reference_month": "2026-07-01",
+          "last_release_gated_reference_month": "2026-06-01",
+          "member_sources": [
+            "haver"
+          ],
+          "missing_members": [],
+          "provider_series_ids": [
+            "H924TRS/H924PC@EMERGE"
+          ]
+        }
+      },
       "provider_release_dates_available": false,
       "release_date_quality": "release_lag_reconstruction",
-      "row_count": 13554
+      "row_count": 14194,
+      "sources": [
+        "haver",
+        "oecd"
+      ]
     }
   },
-  "information_date": "2026-08-21",
+  "information_date": "2026-09-03",
   "input_sha256": {
-    "economic_data_mcp_audit.json": "79916cda09dea3517cc2cf24ede061014ec5c88d76d842b162a9c7c8ad00b713",
-    "regional_activity_panel_status.json": "1aeb17f1414fc5b8905c01383b5643f981bd16bb6ffd7b1de11eef4222bf29cc",
-    "regional_credit_market_panel_status.json": "47d380b190a048c7e89521ff7fc2dc2f5cef9267951e13a8139b964937286894",
-    "regional_financial_panel_status.json": "d6876ae9148a78c2ca8a6589c6c7991593a97d346c8f42e3e3957c4c9a674df1",
-    "regional_gdp_vintage_status.json": "fbb005a2fb89f1af32ba8188d9242c9a20fe4dd89edc7cfe48c12695b7613115",
-    "regional_shadow_status.json": "cee939efde133956e1cfa22054c2d01a222a1bafb4cb630774c872bfddec511e",
-    "residual_vintage_status.json": "3beb0678362df63185b3721712e8a533b6d21d93d41213119e2133fa624b8da3"
+    "economic_data_mcp_audit.json": "244b76bbea7111e1c8d93c45cfcee3a51b39104a1ccaafa497baa6b8bac5b592",
+    "regional_activity_panel_status.json": "32f09f419db698ebaea904028824cc11a6adc9e46ecae565a46edc655b7024a5",
+    "regional_credit_market_panel_status.json": "fe92a9d15012168fb26d29ab81e9c58ebb00e7641aa0c4373d1d8836a4238081",
+    "regional_financial_panel_status.json": "1f6bdb97b072c51c1acbf5f250b2bb8c2aead3949c4cf0f484a4fb5b6af650a0",
+    "regional_gdp_vintage_status.json": "029951f67d39ac97c941f72acb9ac560b57641a8d3d41622f414de55dd75ba48",
+    "regional_shadow_status.json": "1410c279ee4c19b0af5310e98238d85cc23c2fb669ec24c3929b5b2a51c38958",
+    "residual_vintage_status.json": "ffdb2c81541f49cc0185a4f9e512f239ad3903af3eb2553da2a7b7c0ff2d46f1"
   },
   "prospective_attestation": {
     "calendar_bound": true,
@@ -71,10 +105,11 @@
     "regional_true_vintage_rows": 193,
     "release_date_quality": "provider_attested_ALFRED_initial_release"
   },
+  "target_vintage_audit_information_date": "2026-08-21",
   "unresolved_external_constraints": [
     "No compatible China quarterly ALFRED series exists in the connected catalog.",
     "Verified other-emerging first-release coverage remains below 80% PPP.",
-    "OECD activity and BIS policy-rate histories expose no observation-level release dates.",
+    "OECD/Haver activity and BIS policy-rate histories expose no observation-level release dates.",
     "The prospective cohort requires future releases and is incomplete by construction."
   ]
 }

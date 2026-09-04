@@ -1,3 +1,4 @@
+import importlib
 import json
 
 import numpy as np
@@ -5,6 +6,22 @@ import pandas as pd
 import pytest
 
 import model_lib
+
+
+def test_trade_ip_smoother_is_causal_and_preserves_ragged_edge():
+    sensitivity = importlib.import_module("23_evaluate_trade_ip_smoothing")
+    index = pd.date_range("2026-01-01", periods=5, freq="MS")
+    panel = pd.DataFrame({
+        "trade": [1.0, 3.0, 5.0, 7.0, np.nan],
+        "ip": [2.0, 4.0, 6.0, 8.0, np.nan],
+    }, index=index)
+    result = sensitivity.smooth_trade_ip(
+        panel, sensitivity.VARIANTS["trailing_2m_mean"]
+    )
+    assert result.loc[index[1], "trade"] == pytest.approx(2.0)
+    assert result.loc[index[1], "ip"] == pytest.approx(3.0)
+    assert pd.isna(result.loc[index[-1], "trade"])
+    assert pd.isna(result.loc[index[-1], "ip"])
 
 
 def test_trailing_mean_benchmark_uses_recent_window():

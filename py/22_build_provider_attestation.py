@@ -27,10 +27,12 @@ def main() -> None:
     policy = json.loads(policy_path.read_text())
     market = json.loads(market_path.read_text())
     shadow = json.loads(shadow_path.read_text())
+    run_config = json.loads((JSON / "run_config.json").read_text())
     country_targets = pd.read_csv(CSV / "residual_country_gdp_first_release.csv")
     output = {
         "schema_version": "1.0",
-        "information_date": regional["information_date"],
+        "information_date": run_config["information_date"],
+        "target_vintage_audit_information_date": regional["information_date"],
         "connector": audit["connector"],
         "target_attestation": {
             "regional_true_vintage_rows": regional["observation_count"],
@@ -40,10 +42,12 @@ def main() -> None:
             "release_date_quality": "provider_attested_ALFRED_initial_release",
         },
         "indicator_attestation": {
-            "oecd_activity": {
+            "regional_activity": {
                 "row_count": activity["row_count"],
+                "sources": activity.get("sources", [activity["source"]]),
                 "release_date_quality": activity["vintage_quality"],
                 "provider_release_dates_available": False,
+                "china": activity["coverage"]["china"],
             },
             "bis_policy_rate": {
                 "row_count": policy["row_count"],
@@ -74,7 +78,7 @@ def main() -> None:
         "unresolved_external_constraints": [
             "No compatible China quarterly ALFRED series exists in the connected catalog.",
             "Verified other-emerging first-release coverage remains below 80% PPP.",
-            "OECD activity and BIS policy-rate histories expose no observation-level release dates.",
+            "OECD/Haver activity and BIS policy-rate histories expose no observation-level release dates.",
             "The prospective cohort requires future releases and is incomplete by construction."
         ],
         "input_sha256": {

@@ -92,7 +92,7 @@
   },
   "multi_indicator_blocks": {
     "status": "development_panel_v2",
-    "source": "oecd",
+    "source": "oecd_with_haver_china_overrides",
     "frequency": "M",
     "vintage_quality": "release_lag_reconstruction",
     "region_members": {
@@ -109,13 +109,39 @@
         "series_template": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/{area}.M.PRVM.IX.BTE.Y._Z._Z.N",
         "description": "Production volume, industry excluding construction, index 2015=100, calendar and seasonally adjusted",
         "release_lag_days": 45,
-        "supported_members": ["USA", "DEU", "FRA", "ITA", "ESP", "IND", "JPN", "GBR", "CAN", "KOR", "BRA", "MEX", "TUR"]
+        "supported_members": ["USA", "DEU", "FRA", "ITA", "ESP", "CHN", "IND", "JPN", "GBR", "CAN", "KOR", "BRA", "MEX", "TUR"],
+        "member_overrides": {
+          "CHN": {
+            "source": "haver",
+            "database": "EMERGE",
+            "series_id": "H924D",
+            "description": "China: IP: Value Added [ex Construction] (SA, 2005=100)",
+            "seasonal_adjustment": "SA",
+            "transform": "provider_native_index_level",
+            "release_lag_days": 45,
+            "vintage_quality": "release_lag_reconstruction"
+          }
+        }
       },
       "retail_activity": {
         "series_template": "OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/{area}.M.TOVM.IX.G47.Y._Z._Z.N",
         "description": "Retail trade volume, index 2015=100, calendar and seasonally adjusted",
         "release_lag_days": 60,
-        "supported_members": ["USA", "DEU", "FRA", "ITA", "ESP", "JPN", "GBR", "CAN", "KOR", "BRA", "MEX", "TUR", "ZAF"]
+        "supported_members": ["USA", "DEU", "FRA", "ITA", "ESP", "CHN", "JPN", "GBR", "CAN", "KOR", "BRA", "MEX", "TUR", "ZAF"],
+        "member_overrides": {
+          "CHN": {
+            "source": "haver",
+            "database": "EMERGE",
+            "series_id": "H924TRS",
+            "deflator_series_id": "H924PC",
+            "description": "China: Retail Sales (SA, 100 Mil.Yuan), deflated by China CPI (SA, 2025=100)",
+            "seasonal_adjustment": "SA",
+            "transform": "sa_nominal_retail_deflated_by_sa_cpi",
+            "release_lag_days": 60,
+            "vintage_quality": "release_lag_reconstruction",
+            "proxy_relationship": "Explicit real-retail activity proxy; EMERGE exposes no provider-native China retail-volume index."
+          }
+        }
       }
     },
     "candidate_specs": {
@@ -125,7 +151,7 @@
     },
     "ridge_penalty": 20.0,
     "ar1_blend_weight": 0.25,
-    "coverage_rule": "Use only verified provider-native member series; do not substitute or impute structurally unavailable country indicators."
+    "coverage_rule": "Use verified provider-native member series. The China retail block is an explicitly labeled ratio of two Haver country series (SA nominal retail sales divided by SA CPI); do not otherwise substitute or impute structurally unavailable country indicators."
   },
   "publication_blockers": [
     "regional multi-indicator model selection requires prospective confirmation",

@@ -1,19 +1,20 @@
 # Global GDP Nowcast — Consolidated Handoff
 
-*Consolidates README, CLAUDE.md, and the 2026-08-21 methodology review (archived under `archive/`). Last updated 2026-08-30.*
+*Consolidates README, CLAUDE.md, and the 2026-08-21 methodology review (archived under `archive/`). Last updated 2026-09-04.*
 
 ## Bottom line
 
 Governed **research** system estimating PPP-weighted world real GDP growth from a monthly global-activity panel. Not a validated real-time product, and cannot be until eight frozen prospective first-release quarters complete (earliest 2028 Q2). The 2026-08-21 audit drove a rebuild — as-of/vintage layer, matched-origin evaluation, fail-closed target, model registry, renamed static bridge plus a genuine mixed-frequency DFM, and a no-champion gate — all in place, with the P0-5 elastic-net fixes verified and locked by tests. Remaining gates are **data- and calendar-bound only** (first-release vintages for China/most EM; the shadow cohort), not open code work.
 
-## Latest run (information_date 2026-08-30)
+## Latest run (information_date 2026-09-03)
 
-Full pipeline re-ran end-to-end after advancing `run_config.json` from 2026-08-21 (39 tests pass). Each run advances the information date; the as-of store exposes newly released data and the append-only shadow ledger extends without rewriting prior frozen forecasts.
+Full pipeline re-ran end-to-end after advancing `run_config.json` from 2026-08-21 (41 tests pass). Each run advances the information date; the as-of store exposes newly released data and the append-only shadow ledger extends without rewriting prior frozen forecasts.
 
-- **Top-down nowcast:** 2026 Q2 **3.6%** SAAR (complete, 98% coverage); Q3 3.7% (partial); Q4 3.8% / 2027 Q1 3.7% (forecast). Last published GDP 2026 Q1 **3.0%**; regional PPP 2026 Q2 **3.1%**. Status `research_candidate`.
+- **Top-down nowcast:** 2026 Q2 **3.63%** SAAR (complete, 98% coverage); Q3 **3.54%** (partial); Q4 **3.63%** / 2027 Q1 **3.61%** (forecast). Last published GDP 2026 Q1 **3.03%**. Status `research_candidate`.
 - **Shadow ledger:** the 9 rows frozen 2026-08-21 stayed intact (advancing the date created no new first forecast for those quarters).
-- **Provenance caveat:** raw refresh used FRED/OECD/CPB/yfinance/IMF fallbacks, not Haver — a valid governed run but not Haver-primary/true-vintage. Re-run stage 01 with `HAVER_API_KEY` for the authoritative source.
-- **Dashboard (Global overview):** the top-down decomposition now sums to the estimate via a baseline-pace component; the outlook line chart shades the forecast period.
+- **Provenance:** the global refresh used Haver-primary inputs. The regional activity panel now adds China industrial production (`H924D@EMERGE`) and an explicitly labeled real-retail proxy (`H924TRS/H924PC@EMERGE`); both are current through July 2026 and release-gated through June 2026. Haver does not expose observation-level release dates for these series, so this remains a latest-vintage/reconstructed-lag research run rather than a true-vintage run.
+- **Dashboard (Global overview):** the top-down decomposition now sums to the estimate via a baseline-pace component and displays broader economic categories; the underlying series-level contributions are unchanged. The bottom-up chart groups Japan with other advanced economies for legibility while retaining the seven-region data. The outlook line chart shades the forecast period.
+- **Trade/IP smoothing sensitivity:** both Haver/CPB source indexes are already SA. A causal two-month mean lowers month-to-month signal volatility about 25% and matched-origin MAE 0.77%, but the paired block-bootstrap interval crosses zero; it remains a separately identified sensitivity and does not change the production panel, display model, or frozen forecasts.
 
 ## Non-negotiable invariants
 
@@ -45,10 +46,10 @@ python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
 PYTHONPYCACHEPREFIX=/tmp/nowcast_pycache .venv/bin/python -m pytest -q tests
 ```
 
-Run order: `01_build_panel_real` → `01b_build_asof_store` → `02_estimate_static_pca` → `03_estimate_ml` → `04_backtest` → `06_estimate_dynamic_factor` → `05_export` → `09`–`22` (regional/country/attestation) → `08_build_dashboard --pdf` → `07_build_manifest` → `pytest`. `05_export` after `06` is intentional (export needs the DFM); don't "fix" the numeric order.
+Run order: `01_build_panel_real` → `01b_build_asof_store` → `02_estimate_static_pca` → `03_estimate_ml` → `04_backtest` → `06_estimate_dynamic_factor` → `05_export` → `09`–`22` (regional/country/attestation) → `23_evaluate_trade_ip_smoothing` → `08_build_dashboard --pdf` → `07_build_manifest` → `pytest`. `05_export` after `06` is intentional (export needs the DFM); don't "fix" the numeric order. Stage 23 is a sensitivity only and must not overwrite the production panel or display model.
 
-- `01_build_panel_real.py` is the **only** networked stage; needs `HAVER_API_KEY` (else FRED/OECD/CPB/yfinance/IMF fallbacks). FRED/ALFRED supplies the only true vintages currently available.
-- `.env` (git-ignored) holds Haver/FRED keys; the pipeline stages do **not** auto-load it — export the keys in the shell before running.
+- `01_build_panel_real.py` and `11_build_regional_activity_panel.py` are networked stages. Stage 01 needs `HAVER_API_KEY` for Haver-primary inputs (else governed FRED/OECD/CPB/yfinance/IMF fallbacks); stage 11 uses fail-closed Haver EMERGE overrides for China IP and CPI-deflated retail activity alongside OECD member data. FRED/ALFRED supplies the only true vintages currently available.
+- `.env` (git-ignored) holds Haver/FRED keys. The direct Haver client auto-loads it; export any additional provider keys required by other stages in the shell before running.
 - Set `NOWCAST_INFORMATION_DATE=YYYY-MM-DD` for a historical/frozen run (or edit `run_config.json` to advance the operational date).
 
 ## Architecture
@@ -86,3 +87,12 @@ Prior code/doc cleanups are complete (P0-5 verified + tested; docs consolidated 
 
 1. **Vintage coverage is the critical path.** Publication blockers trace to first-release data availability, not modeling — prioritize sourcing archived first-release vintages for China and EM over tuning factors/penalties.
 2. **Hold the "research candidate" label** until the cohort completes; the main risk is a reader treating the latest-revised sensitivity report as real-time accuracy.
+
+## Restart after clearing context
+
+- Read this file first, then confirm `git status` and `json/run_config.json`. The governed information date is 2026-09-03 even though this handoff was updated on 2026-09-04.
+- Haver was authenticated and all September 3 Haver/OECD refreshes succeeded. China IP and retail coverage is complete in `regional_activity_panel_status.json`; July 2026 provider observations are conservatively release-gated through June 2026.
+- The production top-down model still uses the existing SA three-month-annualized trade/IP signals. Smoothers are separate, non-selected sensitivities in `trade_ip_smoothing_sensitivity.json`; do not silently relabel or promote them.
+- The immutable nine-row regional shadow ledger remains unchanged. No smoothing or China refresh rewrote a frozen forecast.
+- The checked-in HTML and PDF are generated artifacts. Edit `html/dashboard_template.html`, then rebuild with `08_build_dashboard.py --pdf`; never hand-edit `html/dashboard.html`.
+- Final verification for this state: manifest verified, 41 tests passed, and `git diff --check` passed.

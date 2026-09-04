@@ -1,6 +1,6 @@
 """Direct client for Haver Analytics' HaverView REST API
-(https://api.haverview.com), used by 01_build_panel_real.py as the primary
-data source for the indicator panel and GDP target.
+(https://api.haverview.com), used by the networked refresh stages as a primary
+data source for the global panel, GDP target, and governed country overrides.
 
 Adapted from the same pattern already proven in a sibling project
 (deindustrialization-dashboard/src/haver_loader.py) - a standalone pipeline

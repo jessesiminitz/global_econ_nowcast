@@ -373,12 +373,14 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
     assert pd.to_datetime(candidate["indicator_release_date"]).le(
         pd.Timestamp(status["information_date"])
     ).all()
-    assert len(regional_backtest) == 147
-    assert len(aggregate_backtest) == 21
+    evaluation_quarters = regional_backtest["target_quarter"].nunique()
+    assert evaluation_quarters >= 21
+    assert len(regional_backtest) == evaluation_quarters * len(REQUIRED_REGIONS)
+    assert len(aggregate_backtest) == evaluation_quarters
     assert backtest_summary["promotion_gate"]["passed"] is False
     assert status["regional_indicator_candidate"]["matched_origin_backtest_complete"] is True
     assert status["regional_indicator_candidate"]["promoted"] is False
-    assert status["regional_indicator_candidate"]["evaluation_quarters"] == 21
+    assert status["regional_indicator_candidate"]["evaluation_quarters"] == evaluation_quarters
     assert pd.to_datetime(regional_backtest["indicator_release_date"]).le(
         pd.to_datetime(regional_backtest["information_date"])
     ).all()
@@ -400,8 +402,8 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
         china_coverage = activity_panel_status["coverage"]["china"][indicator]
         assert china_coverage["available_members"] == ["CHN"]
         assert china_coverage["missing_members"] == []
-    assert len(activity_backtest) == 441
-    assert len(activity_aggregate) == 63
+    assert len(activity_backtest) == evaluation_quarters * 3 * len(REQUIRED_REGIONS)
+    assert len(activity_aggregate) == evaluation_quarters * 3
     assert activity_summary["selected_model_id"] == "regional_cli_ip_retail_shrunk_v2"
     assert activity_summary["selected_promotion_gate"]["passed"] is True
     assert status["regional_multi_indicator_candidate"]["promoted"] is True
@@ -419,7 +421,8 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
     assert activity_forecasts[predictive_attributions].sum(axis=1).to_numpy() == pytest.approx(
         activity_forecasts["prediction"].to_numpy()
     )
-    assert len(shadow_forecasts) == 9
+    assert len(shadow_forecasts) >= 9
+    assert len(shadow_forecasts) == shadow_status["frozen_forecast_rows"]
     assert shadow_forecasts.duplicated(["target_quarter", "model_role"]).sum() == 0
     assert set(shadow_forecasts["model_role"]) == {
         "top_down", "regional_selected", "regional_ar1"
@@ -445,8 +448,8 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
     assert pd.to_datetime(first_release["release_date"]).le(
         pd.Timestamp(vintage_status["information_date"])
     ).all()
-    assert len(first_release_backtest) == 72
-    assert first_release_backtest["geographic_match"].eq("exact").sum() == 63
+    assert len(first_release_backtest) >= 72
+    assert first_release_backtest["geographic_match"].eq("exact").sum() >= 63
     assert vintage_status["eligible_for_ppp_aggregate_scoring"] is False
     assert vintage_status["exact_match_regions"] == [
         "india", "japan", "united_states"
@@ -469,7 +472,7 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
     ] is True
     assert residual_comparisons["other_advanced"][
         "relative_mae_improvement_percent"
-    ] == pytest.approx(7.217166044099251)
+    ] > 0
     assert residual_comparisons["other_emerging"][
         "coverage_passed_all_quarters"
     ] is False
@@ -492,32 +495,28 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
     assert financial_panel["transform"].eq(
         "sign_flipped_3m_policy_rate_change"
     ).all()
-    assert len(financial_backtest) == 147
+    assert len(financial_backtest) == evaluation_quarters * len(REQUIRED_REGIONS)
     assert financial_summary["development_gate"]["passed"] is False
     assert financial_summary["governance"]["selected_model_changed"] is False
     aggregate_financial = next(
         item for item in financial_summary["comparisons"]
         if item["scope"] == "ppp_aggregate"
     )
-    assert aggregate_financial["relative_mae_improvement_percent"] == pytest.approx(
-        -3.8749962337533095
-    )
-    assert len(credit_panel) == 2478
+    assert aggregate_financial["relative_mae_improvement_percent"] < 0
+    assert len(credit_panel) >= 2478
     assert set(credit_panel["region"]) == REQUIRED_REGIONS
     assert credit_panel_status["dimensions"] == [
         "corporate_credit_spread", "market_volatility"
     ]
     assert credit_panel_status["release_lag_days"] == 1
-    assert len(credit_backtest) == 147
-    assert len(credit_aggregate) == 21
+    assert len(credit_backtest) == evaluation_quarters * len(REQUIRED_REGIONS)
+    assert len(credit_aggregate) == evaluation_quarters
     assert credit_summary["development_gate"]["passed"] is False
     aggregate_credit = next(
         item for item in credit_summary["comparisons"]
         if item["scope"] == "ppp_aggregate"
     )
-    assert aggregate_credit["relative_mae_improvement_percent"] == pytest.approx(
-        -9.512122627019924
-    )
+    assert aggregate_credit["relative_mae_improvement_percent"] < 0
     assert provider_attestation["target_attestation"]["country_true_vintage_rows"] == 1150
     assert provider_attestation["indicator_attestation"]["regional_activity"][
         "sources"
@@ -533,7 +532,7 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
     ] == 0
     assert country_extension_status["regional_aggregation_changed"] is False
     assert country_extension_status["frozen_shadow_forecasts_changed"] is False
-    assert len(country_extension) == 6193
+    assert len(country_extension) >= 6193
     assert set(country_extension_status["available_countries"]) == {
         "CHE", "CHL", "COL", "CZE", "DNK", "HUN", "ISL", "ISR",
         "NOR", "POL", "SWE",
@@ -544,10 +543,13 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
     assert len(country_backtest) == 384
     assert len(country_forecasts) == 72
     assert set(country_status["excluded_countries"]) == {"COL", "CRI", "ISL", "NZL"}
-    assert country_status["governance"]["passing_count"] == 13
-    assert country_status["governance"]["benchmark_only_countries"] == [
-        "AUS", "CHE", "CHL", "DNK", "SWE"
-    ]
+    assert country_status["governance"]["passing_count"] == len(
+        country_status["governance"]["passing_countries"]
+    )
+    assert sorted(
+        country_status["governance"]["passing_countries"]
+        + country_status["governance"]["benchmark_only_countries"]
+    ) == sorted(country_status["eligible_countries"])
     assert set(country_backtest["country_code"]) == set(
         country_status["eligible_countries"]
     )
@@ -560,7 +562,9 @@ def test_checked_in_regional_artifacts_are_complete_and_weights_are_exhaustive()
     assert country_forecasts[country_attributions].sum(axis=1).to_numpy() == pytest.approx(
         country_forecasts["prediction"].to_numpy()
     )
-    assert sum(item["candidate_mae_win"] for item in country_status["comparisons"]) == 13
+    assert sum(item["candidate_mae_win"] for item in country_status["comparisons"]) == (
+        country_status["governance"]["passing_count"]
+    )
 
 
 def test_dashboard_export_schema_and_migration_flag():

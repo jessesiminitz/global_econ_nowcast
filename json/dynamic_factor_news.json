@@ -1,42 +1,42 @@
 {
-  "impact_target_month": "2026-09",
-  "information_date": "2026-09-03",
+  "impact_target_month": "2026-12",
+  "information_date": "2026-10-30",
   "label": "predictive release-news effects; not causal contributions",
   "model_id": "dynamic_factor_mq_v1",
   "schema_version": "1.0",
   "updates": [
     {
-      "forecast (prev)": 1.5710033530064333,
-      "impact": -0.012075038675003891,
-      "impact date": "2026-09",
+      "forecast (prev)": 1.52878669995114,
+      "impact": -0.1807574844715998,
+      "impact date": "2026-12",
       "impacted variable": "gdp_growth_saar",
-      "news": -0.13843306482165585,
-      "observed": 1.4325702881847775,
-      "update date": "2026-09",
+      "news": -0.44580282420096945,
+      "observed": 1.0829838757501704,
+      "update date": "2026-10",
       "updated variable": "ai",
-      "weight": 0.08722655017831352
+      "weight": 0.40546509501275324
     },
     {
-      "forecast (prev)": -0.13357560462535467,
-      "impact": -2.1601072726925673e-05,
-      "impact date": "2026-09",
+      "forecast (prev)": -0.1323055781116409,
+      "impact": -0.00048235421134497656,
+      "impact date": "2026-12",
       "impacted variable": "gdp_growth_saar",
-      "news": 0.13357560462535456,
+      "news": 0.13230557811164095,
       "observed": 0.0,
-      "update date": "2026-09",
+      "update date": "2026-10",
       "updated variable": "covid_stringency",
-      "weight": -0.0001617142051313274
+      "weight": -0.0036457586915795838
     },
     {
-      "forecast (prev)": 18.432610431231545,
-      "impact": -0.04826370534217643,
-      "impact date": "2026-09",
+      "forecast (prev)": 14.9257127858346,
+      "impact": -0.06741130992108968,
+      "impact date": "2026-12",
       "impacted variable": "gdp_growth_saar",
-      "news": -3.8083172456551813,
-      "observed": 14.624293185576365,
-      "update date": "2026-09",
+      "news": -2.05781418637844,
+      "observed": 12.86789859945616,
+      "update date": "2026-10",
       "updated variable": "equity",
-      "weight": 0.012673236558020303
+      "weight": 0.03275869627457825
     }
   ]
 }

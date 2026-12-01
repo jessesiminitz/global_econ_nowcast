@@ -3,13 +3,14 @@
   "completed_complete_quarters": 0,
   "completed_target_quarters": [],
   "forecast_rule": "The first forecast observed for each target-quarter/model-role pair is frozen; later updates cannot replace it. Only quarters shared by all three roles enter.",
-  "frozen_forecast_rows": 9,
+  "frozen_forecast_rows": 12,
   "frozen_target_quarters": [
     "2026-07-01",
     "2026-10-01",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-04-01"
   ],
-  "information_date": "2026-09-03",
+  "information_date": "2026-10-30",
   "methodology_frozen_on": "2026-08-21",
   "minimum_completion_target_quarter": "2028-04-01",
   "model_roles": [
@@ -20,7 +21,8 @@
   "pending_target_quarters": [
     "2026-07-01",
     "2026-10-01",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-04-01"
   ],
   "prospective_start_quarter": "2026-07-01",
   "publication_blocker": "regional prospective shadow test incomplete: 0/8 complete quarters",

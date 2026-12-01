@@ -1,4 +1,4 @@
 model_id=static_pca_bridge_v1
 n_factors=3
 ridge_alpha=20.0
-r2_sse_sst=0.8353303178453714
+r2_sse_sst=0.843983045343015

@@ -2,118 +2,118 @@
   "coverage": {
     "AU": {
       "first_reference_month": "2000-04-01",
-      "last_reference_month": "2026-07-01",
-      "last_release_gated_reference_month": "2026-06-01",
-      "observations": 316,
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-08-01",
+      "observations": 318,
       "region": "other_advanced",
       "series_id": "WS_CBPOL/M.AU"
     },
     "BR": {
       "first_reference_month": "2000-04-01",
-      "last_reference_month": "2026-08-01",
-      "last_release_gated_reference_month": "2026-06-01",
-      "observations": 317,
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-08-01",
+      "observations": 318,
       "region": "other_emerging",
       "series_id": "WS_CBPOL/M.BR"
     },
     "CA": {
       "first_reference_month": "2000-04-01",
-      "last_reference_month": "2026-08-01",
-      "last_release_gated_reference_month": "2026-06-01",
-      "observations": 317,
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-08-01",
+      "observations": 318,
       "region": "other_advanced",
       "series_id": "WS_CBPOL/M.CA"
     },
     "CN": {
       "first_reference_month": "2000-04-01",
-      "last_reference_month": "2026-08-01",
-      "last_release_gated_reference_month": "2026-06-01",
-      "observations": 317,
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-08-01",
+      "observations": 318,
       "region": "china",
       "series_id": "WS_CBPOL/M.CN"
     },
     "GB": {
       "first_reference_month": "2000-04-01",
-      "last_reference_month": "2026-07-01",
-      "last_release_gated_reference_month": "2026-06-01",
-      "observations": 316,
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-08-01",
+      "observations": 318,
       "region": "other_advanced",
       "series_id": "WS_CBPOL/M.GB"
     },
     "ID": {
       "first_reference_month": "2005-10-01",
-      "last_reference_month": "2026-06-01",
-      "last_release_gated_reference_month": "2026-06-01",
-      "observations": 249,
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-08-01",
+      "observations": 252,
       "region": "other_emerging",
       "series_id": "WS_CBPOL/M.ID"
     },
     "IN": {
       "first_reference_month": "2000-04-01",
-      "last_reference_month": "2026-06-01",
-      "last_release_gated_reference_month": "2026-06-01",
-      "observations": 315,
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-08-01",
+      "observations": 318,
       "region": "india",
       "series_id": "WS_CBPOL/M.IN"
     },
     "JP": {
       "first_reference_month": "2000-11-01",
-      "last_reference_month": "2026-08-01",
-      "last_release_gated_reference_month": "2026-06-01",
-      "observations": 211,
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-08-01",
+      "observations": 212,
       "region": "japan",
       "series_id": "WS_CBPOL/M.JP"
     },
     "KR": {
       "first_reference_month": "2000-04-01",
-      "last_reference_month": "2026-07-01",
-      "last_release_gated_reference_month": "2026-06-01",
-      "observations": 316,
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-08-01",
+      "observations": 318,
       "region": "other_advanced",
       "series_id": "WS_CBPOL/M.KR"
     },
     "MX": {
       "first_reference_month": "2000-04-01",
-      "last_reference_month": "2026-08-01",
-      "last_release_gated_reference_month": "2026-06-01",
-      "observations": 317,
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-08-01",
+      "observations": 318,
       "region": "other_emerging",
       "series_id": "WS_CBPOL/M.MX"
     },
     "TR": {
       "first_reference_month": "2002-05-01",
-      "last_reference_month": "2026-07-01",
-      "last_release_gated_reference_month": "2026-06-01",
-      "observations": 291,
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-08-01",
+      "observations": 293,
       "region": "other_emerging",
       "series_id": "WS_CBPOL/M.TR"
     },
     "US": {
       "first_reference_month": "2000-04-01",
-      "last_reference_month": "2026-08-01",
-      "last_release_gated_reference_month": "2026-06-01",
-      "observations": 317,
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-08-01",
+      "observations": 318,
       "region": "united_states",
       "series_id": "WS_CBPOL/M.US"
     },
     "XM": {
       "first_reference_month": "2000-04-01",
-      "last_reference_month": "2026-08-01",
-      "last_release_gated_reference_month": "2026-06-01",
-      "observations": 317,
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-08-01",
+      "observations": 318,
       "region": "euro_area",
       "series_id": "WS_CBPOL/M.XM"
     },
     "ZA": {
       "first_reference_month": "2000-04-01",
-      "last_reference_month": "2026-07-01",
-      "last_release_gated_reference_month": "2026-06-01",
-      "observations": 316,
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-08-01",
+      "observations": 318,
       "region": "other_emerging",
       "series_id": "WS_CBPOL/M.ZA"
     }
   },
-  "information_date": "2026-09-03",
+  "information_date": "2026-10-30",
   "member_count": 14,
   "members": [
     "AU",
@@ -141,7 +141,7 @@
     "united_states"
   ],
   "release_lag_days": 45,
-  "row_count": 4232,
+  "row_count": 4255,
   "schema_version": "1.0",
   "selection_use": "development_challenger_only",
   "source": "BIS WS_CBPOL",

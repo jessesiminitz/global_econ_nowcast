@@ -1,23 +1,23 @@
 {
   "catalog_sha256": "607b1d2694edb51681b882e7c30e2fc331145a27029b2df9561f4257d9306f69",
-  "code_commit": "9495460f28ce9d109b1d120182f7c11fac79b010",
+  "code_commit": "8609292ea67748262e693d42096a966adc861ba0",
   "country_first_release_target_available": true,
   "country_first_release_target_count": 1150,
-  "created_at": "2026-09-03T00:00:00+00:00",
+  "created_at": "2026-10-30T00:00:00+00:00",
   "first_release_target_available": false,
-  "information_date": "2026-09-03",
+  "information_date": "2026-10-30",
   "inputs": {
-    "csv/gdp_quarterly.csv": "0e16335f80c5c6f4bcc8990c3db65a3e7df4cd5bb733befa270f6a00edeebec9",
-    "csv/panel_monthly.csv": "5546308b8cdf467f60b4f6970ff1bfe16a876884131a53cacb5c761fa92ba003",
+    "csv/gdp_quarterly.csv": "5c11916e0179b0e5ebb8525b37b4684c32d02f5789bce1636121ed65f14ebce7",
+    "csv/panel_monthly.csv": "0f258e5c7df919fb03d0e87bfb6075b280392b849a895f04dbe6298e6a8886d0",
     "csv/regional_gdp_first_release.csv": "bbbd3e893cef83829a213d3d75e49871611f5736d0360cad831204453767234d",
     "csv/residual_country_gdp_first_release.csv": "efca93ae268dea58fdc3df3e330a9ee5e8edbd4f5779c8a189823679512902dd"
   },
-  "observation_count": 3888,
+  "observation_count": 3912,
   "publication_note": "The world target and indicator histories remain release-lag reconstructions; partial regional and country ALFRED first releases are stored under separate series IDs.",
   "regional_first_release_target_available": true,
   "regional_first_release_target_count": 193,
   "schema_version": "2.0",
   "store_path": "data/asof.sqlite",
-  "target_release_count": 1431,
+  "target_release_count": 1432,
   "vintage_quality": "hybrid_true_vintage_and_release_lag_reconstruction"
 }

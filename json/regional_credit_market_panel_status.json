@@ -3,58 +3,58 @@
     "china": {
       "credit_series_id": "BAA10YM",
       "first_reference_month": "1997-03-01",
-      "last_reference_month": "2026-08-01",
-      "last_release_gated_reference_month": "2026-08-01",
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-09-01",
       "market_stress_series_id": "VIXCLS",
-      "observations": 354
+      "observations": 355
     },
     "euro_area": {
       "credit_series_id": "BAA10YM",
       "first_reference_month": "1997-03-01",
-      "last_reference_month": "2026-08-01",
-      "last_release_gated_reference_month": "2026-08-01",
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-09-01",
       "market_stress_series_id": "VIXCLS",
-      "observations": 354
+      "observations": 355
     },
     "india": {
       "credit_series_id": "BAA10YM",
       "first_reference_month": "1997-03-01",
-      "last_reference_month": "2026-08-01",
-      "last_release_gated_reference_month": "2026-08-01",
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-09-01",
       "market_stress_series_id": "VIXCLS",
-      "observations": 354
+      "observations": 355
     },
     "japan": {
       "credit_series_id": "BAA10YM",
       "first_reference_month": "1997-03-01",
-      "last_reference_month": "2026-08-01",
-      "last_release_gated_reference_month": "2026-08-01",
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-09-01",
       "market_stress_series_id": "VIXCLS",
-      "observations": 354
+      "observations": 355
     },
     "other_advanced": {
       "credit_series_id": "BAA10YM",
       "first_reference_month": "1997-03-01",
-      "last_reference_month": "2026-08-01",
-      "last_release_gated_reference_month": "2026-08-01",
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-09-01",
       "market_stress_series_id": "VIXCLS",
-      "observations": 354
+      "observations": 355
     },
     "other_emerging": {
       "credit_series_id": "BAA10YM",
       "first_reference_month": "1997-03-01",
-      "last_reference_month": "2026-08-01",
-      "last_release_gated_reference_month": "2026-08-01",
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-09-01",
       "market_stress_series_id": "VIXCLS",
-      "observations": 354
+      "observations": 355
     },
     "united_states": {
       "credit_series_id": "BAA10YM",
       "first_reference_month": "1997-03-01",
-      "last_reference_month": "2026-08-01",
-      "last_release_gated_reference_month": "2026-08-01",
+      "last_reference_month": "2026-09-01",
+      "last_release_gated_reference_month": "2026-09-01",
       "market_stress_series_id": "VIXCLS",
-      "observations": 354
+      "observations": 355
     }
   },
   "dimensions": [
@@ -62,7 +62,7 @@
     "market_volatility"
   ],
   "geographic_caveat": "Moody's US Baa spread and the VIX are common global-market proxies repeated across regions; they are not locally measured financial conditions.",
-  "information_date": "2026-09-03",
+  "information_date": "2026-10-30",
   "regions": [
     "china",
     "euro_area",
@@ -74,7 +74,7 @@
   ],
   "release_lag_days": 1,
   "release_rule": "daily market observations aggregated monthly; available next calendar day",
-  "row_count": 2478,
+  "row_count": 2485,
   "schema_version": "1.0",
   "selection_use": "development_challenger_only",
   "source": "FRED/Moody's/CBOE",

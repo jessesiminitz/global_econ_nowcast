@@ -4,9 +4,9 @@
   "bottom_up_forecast_emitted": true,
   "bottom_up_forecast_rows": 4,
   "comparison_rows": 3,
-  "created_at": "2026-09-03T00:00:00+00:00",
+  "created_at": "2026-10-30T00:00:00+00:00",
   "data_status": "complete",
-  "information_date": "2026-09-03",
+  "information_date": "2026-10-30",
   "model_id": "regional_ppp_aggregate_v1",
   "note": "The orange regional forecast segment uses promoted development candidate regional_cli_ip_retail_shrunk_v2; historical values remain observed regional GDP contributions. Latest-vintage targets and reconstructed release lags still prevent production use.",
   "ppp_weights": {
@@ -20,92 +20,92 @@
   "publication_blockers": [
     "PPP weights and regional GDP histories are latest-vintage reconstructions, not archived vintages",
     "other-advanced and other-emerging GDP targets are accounting residuals rather than independently observed aggregates",
+    "regional prospective shadow test incomplete: 0/8 complete quarters",
     "Provider-attested first releases remain unavailable for China and the two derived residual blocks.",
     "FRED catalog discovery returned annual growth series only; no compatible quarterly seasonally adjusted real-GDP first-release series was found.",
-    "Other emerging country vintages fail the 80%-105% PPP reconciliation band.",
-    "regional prospective shadow test incomplete: 0/8 complete quarters"
+    "Other emerging country vintages fail the 80%-105% PPP reconciliation band."
   ],
   "regional_ar1_benchmark_rows": 28,
   "regional_credit_market_challenger": {
     "comparisons": [
       {
-        "base_model_mae": 3.0506611081625077,
-        "base_model_rmse": 3.931556849300451,
-        "challenger_mae": 3.261259527701424,
+        "base_model_mae": 2.9867746533434856,
+        "base_model_rmse": 3.8656039758797904,
+        "challenger_mae": 3.2161831383823585,
         "challenger_mae_win": false,
-        "challenger_rmse": 4.138290033053322,
-        "observations": 21,
-        "relative_mae_improvement_percent": -6.903369862205541,
+        "challenger_rmse": 4.091272453360516,
+        "observations": 22,
+        "relative_mae_improvement_percent": -7.680809959401058,
         "scope": "china"
       },
       {
-        "base_model_mae": 2.3563311137642904,
-        "base_model_rmse": 4.358529415508548,
-        "challenger_mae": 2.368090752882681,
+        "base_model_mae": 2.311555090004466,
+        "base_model_rmse": 4.383217969350456,
+        "challenger_mae": 2.323345130750949,
         "challenger_mae_win": false,
-        "challenger_rmse": 4.424753272089147,
-        "observations": 21,
-        "relative_mae_improvement_percent": -0.49906564700087713,
+        "challenger_rmse": 4.451353873013395,
+        "observations": 22,
+        "relative_mae_improvement_percent": -0.51004801042662,
         "scope": "euro_area"
       },
       {
-        "base_model_mae": 11.898982005910616,
-        "base_model_rmse": 28.04536054064077,
-        "challenger_mae": 12.081355697216114,
+        "base_model_mae": 11.264025854159962,
+        "base_model_rmse": 27.282929111199564,
+        "challenger_mae": 11.589772582507372,
         "challenger_mae_win": false,
-        "challenger_rmse": 28.50531748027277,
-        "observations": 21,
-        "relative_mae_improvement_percent": -1.5326831422629876,
+        "challenger_rmse": 27.74528143268453,
+        "observations": 22,
+        "relative_mae_improvement_percent": -2.891920993124379,
         "scope": "india"
       },
       {
-        "base_model_mae": 1.8773882719729569,
-        "base_model_rmse": 2.2861560681169983,
-        "challenger_mae": 1.886155421238446,
-        "challenger_mae_win": false,
-        "challenger_rmse": 2.3056189899976993,
-        "observations": 21,
-        "relative_mae_improvement_percent": -0.4669864724506672,
+        "base_model_mae": 1.7976378399270023,
+        "base_model_rmse": 2.212100397767204,
+        "challenger_mae": 1.79464336018117,
+        "challenger_mae_win": true,
+        "challenger_rmse": 2.2293165670542927,
+        "observations": 22,
+        "relative_mae_improvement_percent": 0.1665785888193104,
         "scope": "japan"
       },
       {
-        "base_model_mae": 1.874588771905854,
-        "base_model_rmse": 3.340325060169447,
-        "challenger_mae": 1.909009580103272,
+        "base_model_mae": 1.8100574980991058,
+        "base_model_rmse": 3.2378397909724588,
+        "challenger_mae": 1.8445455928030958,
         "challenger_mae_win": false,
-        "challenger_rmse": 3.261298767648543,
-        "observations": 21,
-        "relative_mae_improvement_percent": -1.8361791510371153,
+        "challenger_rmse": 3.151249310020698,
+        "observations": 22,
+        "relative_mae_improvement_percent": -1.9053590695438636,
         "scope": "other_advanced"
       },
       {
-        "base_model_mae": 1.3659496024102693,
-        "base_model_rmse": 1.6898905874108732,
-        "challenger_mae": 1.4727285992349626,
+        "base_model_mae": 1.3712760309530034,
+        "base_model_rmse": 1.7464207686953783,
+        "challenger_mae": 1.438450539671336,
         "challenger_mae_win": false,
-        "challenger_rmse": 1.8319686707922826,
-        "observations": 21,
-        "relative_mae_improvement_percent": -7.817198865630015,
+        "challenger_rmse": 1.849497660496538,
+        "observations": 22,
+        "relative_mae_improvement_percent": -4.898686128980756,
         "scope": "other_emerging"
       },
       {
-        "base_model_mae": 1.8753672986246845,
-        "base_model_rmse": 2.3425885110898985,
-        "challenger_mae": 1.8243679513681579,
+        "base_model_mae": 1.7193420696326478,
+        "base_model_rmse": 2.2100263914112905,
+        "challenger_mae": 1.6316946890412312,
         "challenger_mae_win": true,
-        "challenger_rmse": 2.2331666158672774,
-        "observations": 21,
-        "relative_mae_improvement_percent": 2.7194324703180777,
+        "challenger_rmse": 2.079683879123907,
+        "observations": 22,
+        "relative_mae_improvement_percent": 5.097727912290499,
         "scope": "united_states"
       },
       {
-        "base_model_mae": 1.4944685853373754,
-        "base_model_rmse": 3.222043698861021,
-        "challenger_mae": 1.6366242697969564,
+        "base_model_mae": 1.4389340297496285,
+        "base_model_rmse": 3.1112764568953755,
+        "challenger_mae": 1.5620837609378546,
         "challenger_mae_win": false,
-        "challenger_rmse": 3.3938904319211067,
-        "observations": 21,
-        "relative_mae_improvement_percent": -9.512122627019924,
+        "challenger_rmse": 3.2735099239533203,
+        "observations": 22,
+        "relative_mae_improvement_percent": -8.558400082431433,
         "scope": "ppp_aggregate"
       }
     ],
@@ -127,7 +127,7 @@
       "japan",
       "united_states"
     ],
-    "first_release_backtest_rows": 72,
+    "first_release_backtest_rows": 73,
     "observation_count": 193,
     "proxy_regions": [
       "euro_area"
@@ -141,19 +141,19 @@
     "vintage_quality": "true_vintage"
   },
   "regional_indicator_candidate": {
-    "aggregate_relative_mae_improvement_percent": -40.636691407970446,
+    "aggregate_relative_mae_improvement_percent": -38.74281038363657,
     "backtest_id": "regional_cli_vs_ar1_matched_origin_v1",
     "bottom_up_rows": 4,
     "coverage": {
       "china": {
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "member_count": 1,
         "members": [
           "CHN"
         ]
       },
       "euro_area": {
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "member_count": 4,
         "members": [
           "DEU",
@@ -163,21 +163,21 @@
         ]
       },
       "india": {
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "member_count": 1,
         "members": [
           "IND"
         ]
       },
       "japan": {
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "member_count": 1,
         "members": [
           "JPN"
         ]
       },
       "other_advanced": {
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "member_count": 4,
         "members": [
           "GBR",
@@ -187,7 +187,7 @@
         ]
       },
       "other_emerging": {
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "member_count": 5,
         "members": [
           "BRA",
@@ -198,18 +198,18 @@
         ]
       },
       "united_states": {
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "member_count": 1,
         "members": [
           "USA"
         ]
       }
     },
-    "evaluation_end": "2026-01-01",
-    "evaluation_quarters": 21,
+    "evaluation_end": "2026-04-01",
+    "evaluation_quarters": 22,
     "evaluation_start": "2021-01-01",
     "forecast_rows": 28,
-    "indicator_rows": 5406,
+    "indicator_rows": 5457,
     "matched_origin_backtest_complete": true,
     "model_id": "regional_cli_bridge_v1",
     "promoted": false,
@@ -220,39 +220,39 @@
   "regional_multi_indicator_candidate": {
     "aggregate_metrics": {
       "regional_cli_ip_retail_shrunk_v2": {
-        "ar1_bias": 0.7847211263397663,
-        "ar1_mae": 1.6664218607312544,
-        "ar1_rmse": 3.7765511987487437,
-        "candidate_bias": 0.5716025916019115,
-        "candidate_mae": 1.4944685853373754,
+        "ar1_bias": 0.7187765419579178,
+        "ar1_mae": 1.5952581374960382,
+        "ar1_rmse": 3.630489505994672,
+        "candidate_bias": 0.5012600716096345,
+        "candidate_mae": 1.4389340297496285,
         "candidate_mae_win": true,
-        "candidate_rmse": 3.222043698861021,
-        "observations": 21,
-        "relative_mae_improvement_percent": 10.318712172824172,
+        "candidate_rmse": 3.1112764568953755,
+        "observations": 22,
+        "relative_mae_improvement_percent": 9.799298563164228,
         "scope": "ppp_aggregate"
       },
       "regional_cli_ip_shrunk_v2": {
-        "ar1_bias": 0.7847211263397663,
-        "ar1_mae": 1.6664218607312544,
-        "ar1_rmse": 3.7765511987487437,
-        "candidate_bias": 0.601042501717329,
-        "candidate_mae": 1.506047744176194,
+        "ar1_bias": 0.7187765419579178,
+        "ar1_mae": 1.5952581374960382,
+        "ar1_rmse": 3.630489505994672,
+        "candidate_bias": 0.5338042321031992,
+        "candidate_mae": 1.4476265142795421,
         "candidate_mae_win": true,
-        "candidate_rmse": 3.2344595169347077,
-        "observations": 21,
-        "relative_mae_improvement_percent": 9.6238605802186,
+        "candidate_rmse": 3.1212294267859835,
+        "observations": 22,
+        "relative_mae_improvement_percent": 9.254403393812035,
         "scope": "ppp_aggregate"
       },
       "regional_cli_shrunk_v2": {
-        "ar1_bias": 0.7847211263397663,
-        "ar1_mae": 1.6664218607312544,
-        "ar1_rmse": 3.7765511987487437,
-        "candidate_bias": 0.608245502303779,
-        "candidate_mae": 1.5448749168897769,
+        "ar1_bias": 0.7187765419579178,
+        "ar1_mae": 1.5952581374960382,
+        "ar1_rmse": 3.630489505994672,
+        "candidate_bias": 0.5420456405621585,
+        "candidate_mae": 1.4880527413193236,
         "candidate_mae_win": true,
-        "candidate_rmse": 3.3743329726500835,
-        "observations": 21,
-        "relative_mae_improvement_percent": 7.2938879827308964,
+        "candidate_rmse": 3.2543105163129815,
+        "observations": 22,
+        "relative_mae_improvement_percent": 6.720253835845472,
         "scope": "ppp_aggregate"
       }
     },
@@ -260,7 +260,7 @@
     "bottom_up_rows": 4,
     "candidate_count": 3,
     "displayed_regional_model_id": "regional_cli_ip_retail_shrunk_v2",
-    "evaluation_quarters": 21,
+    "evaluation_quarters": 22,
     "feature_types": [
       "cli",
       "industrial_production",
@@ -272,26 +272,26 @@
     "promotion_gate": {
       "criteria": {
         "aggregate_loss_improvement_95pct_confidence": {
-          "actual_mean_candidate_minus_ar1": -0.17195327539387942,
+          "actual_mean_candidate_minus_ar1": -0.15632410774640973,
           "confidence_interval_95": [
-            -0.4387124159938314,
-            -0.011317042877574785
+            -0.39924185747034474,
+            -0.012856973013197291
           ],
           "passed": true,
           "threshold": "upper bound below zero"
         },
         "maximum_regional_mae_degradation": {
-          "actual_percent": 2.61627219999892,
+          "actual_percent": 6.693777328434876,
           "passed": true,
           "threshold_percent": 25.0
         },
         "minimum_evaluation_quarters": {
-          "actual": 21,
+          "actual": 22,
           "passed": true,
           "threshold": 20
         },
         "positive_aggregate_mae_improvement": {
-          "actual_percent": 10.318712172824172,
+          "actual_percent": 9.799298563164228,
           "passed": true,
           "threshold_percent": 0.0
         },
@@ -320,8 +320,8 @@
     "backtest_rows": 42,
     "comparisons": [
       {
-        "ar1_mae": 2.058480209917669,
-        "candidate_mae": 1.909916275182988,
+        "ar1_mae": 2.038402754228447,
+        "candidate_mae": 1.876795375567348,
         "candidate_mae_win": true,
         "coverage_passed_all_quarters": true,
         "coverage_threshold": 0.8,
@@ -332,11 +332,11 @@
         "minimum_ppp_coverage": 1.018679841586522,
         "observations": 21,
         "region": "other_advanced",
-        "relative_mae_improvement_percent": 7.217166044099251
+        "relative_mae_improvement_percent": 7.928137769921164
       },
       {
-        "ar1_mae": 1.4100690543411165,
-        "candidate_mae": 1.6343036006648586,
+        "ar1_mae": 1.45878893539202,
+        "candidate_mae": 1.6602348766332635,
         "candidate_mae_win": false,
         "coverage_passed_all_quarters": false,
         "coverage_threshold": 0.8,
@@ -347,7 +347,7 @@
         "minimum_ppp_coverage": 0.17486726275344097,
         "observations": 21,
         "region": "other_emerging",
-        "relative_mae_improvement_percent": -15.902380499267124
+        "relative_mae_improvement_percent": -13.809121823857883
       }
     ],
     "country_first_release_rows": 1150,
@@ -368,8 +368,8 @@
     "china": {
       "aggregation_eligible": true,
       "first_quarter": "2011-01-01",
-      "last_quarter": "2026-04-01",
-      "observation_count": 62,
+      "last_quarter": "2026-07-01",
+      "observation_count": 63,
       "series_id": "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_G20,1.1/Q..CHN...B1GQ......G1.",
       "source": "oecd",
       "status": "verified"
@@ -386,8 +386,8 @@
     "india": {
       "aggregation_eligible": true,
       "first_quarter": "2004-07-01",
-      "last_quarter": "2026-01-01",
-      "observation_count": 87,
+      "last_quarter": "2026-04-01",
+      "observation_count": 88,
       "series_id": "NAEXKP01INQ657S",
       "source": "fred",
       "status": "verified"
@@ -430,8 +430,8 @@
         "india"
       ],
       "first_quarter": "2012-04-01",
-      "last_quarter": "2026-01-01",
-      "observation_count": 56,
+      "last_quarter": "2026-04-01",
+      "observation_count": 57,
       "series_id": "WORLD_MINUS_OECD_CHINA_INDIA",
       "source": "derived",
       "status": "verified_derived"
@@ -439,8 +439,8 @@
     "united_states": {
       "aggregation_eligible": true,
       "first_quarter": "2000-04-01",
-      "last_quarter": "2026-04-01",
-      "observation_count": 105,
+      "last_quarter": "2026-07-01",
+      "observation_count": 106,
       "series_id": "GDPC1",
       "source": "fred",
       "status": "verified"
@@ -449,13 +449,13 @@
   "target_validation": {
     "complete": true,
     "counts_by_region": {
-      "china": 62,
+      "china": 63,
       "euro_area": 105,
-      "india": 87,
+      "india": 88,
       "japan": 105,
       "other_advanced": 86,
-      "other_emerging": 56,
-      "united_states": 105
+      "other_emerging": 57,
+      "united_states": 106
     },
     "loaded_regions": [
       "china",

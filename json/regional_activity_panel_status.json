@@ -5,8 +5,8 @@
         "available_members": [
           "CHN"
         ],
-        "last_provider_reference_month": "2026-07-01",
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_provider_reference_month": "2026-09-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "member_sources": [
           "haver"
         ],
@@ -19,8 +19,8 @@
         "available_members": [
           "CHN"
         ],
-        "last_provider_reference_month": "2026-07-01",
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_provider_reference_month": "2026-09-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "member_sources": [
           "haver"
         ],
@@ -38,7 +38,7 @@
           "FRA",
           "ITA"
         ],
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "missing_members": []
       },
       "retail_activity": {
@@ -48,7 +48,7 @@
           "FRA",
           "ITA"
         ],
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "missing_members": []
       }
     },
@@ -57,7 +57,7 @@
         "available_members": [
           "IND"
         ],
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "missing_members": []
       },
       "retail_activity": {
@@ -73,7 +73,7 @@
         "available_members": [
           "JPN"
         ],
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "missing_members": []
       },
       "retail_activity": {
@@ -91,7 +91,7 @@
           "GBR",
           "KOR"
         ],
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "missing_members": [
           "AUS"
         ]
@@ -102,7 +102,7 @@
           "GBR",
           "KOR"
         ],
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "missing_members": [
           "AUS"
         ]
@@ -115,7 +115,7 @@
           "MEX",
           "TUR"
         ],
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "missing_members": [
           "IDN",
           "ZAF"
@@ -128,7 +128,7 @@
           "TUR",
           "ZAF"
         ],
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "missing_members": [
           "IDN"
         ]
@@ -139,26 +139,26 @@
         "available_members": [
           "USA"
         ],
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "missing_members": []
       },
       "retail_activity": {
         "available_members": [
           "USA"
         ],
-        "last_release_gated_reference_month": "2026-06-01",
+        "last_release_gated_reference_month": "2026-08-01",
         "missing_members": []
       }
     }
   },
   "coverage_rule": "Use verified provider-native member series. The China retail block is an explicitly labeled ratio of two Haver country series (SA nominal retail sales divided by SA CPI); do not otherwise substitute or impute structurally unavailable country indicators.",
   "indicator_counts": {
-    "cli": 5406,
-    "industrial_production": 4453,
-    "retail_activity": 4335
+    "cli": 5457,
+    "industrial_production": 4481,
+    "retail_activity": 4356
   },
-  "information_date": "2026-09-03",
-  "row_count": 14194,
+  "information_date": "2026-10-30",
+  "row_count": 14294,
   "schema_version": "1.0",
   "source": "OECD and Haver",
   "sources": [
